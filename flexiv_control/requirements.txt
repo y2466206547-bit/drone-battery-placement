@@ -1,0 +1,3 @@
+numpy>=1.23
+flexivrdk==1.7.0
+-r grippers/requirements.txt
