@@ -1,0 +1,9 @@
+/.venv-teaching/
+/data/
+/third_party/
+/.specstory/
+/AI-Conversation
+/Log/
+/.vscode/
+/.cursorindexingignore
+__pycache__/
