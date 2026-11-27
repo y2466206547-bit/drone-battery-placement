@@ -1,0 +1,3 @@
+numpy>=1.23,<2
+opencv-contrib-python==4.11.0.86
+PyYAML>=6,<7

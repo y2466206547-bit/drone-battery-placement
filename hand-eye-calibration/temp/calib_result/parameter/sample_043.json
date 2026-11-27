@@ -1,0 +1,281 @@
+{
+  "sample_index": 43,
+  "time": 1787516648.2314901,
+  "mode": "both",
+  "board": {
+    "type": "AprilTag Grid",
+    "family": "tag36h11",
+    "grid_cols": 7,
+    "grid_rows": 5,
+    "tag_size_m": 0.03,
+    "gap_m": 0.005,
+    "pitch_m": 0.035,
+    "start_id": 0,
+    "id_order": "row-major"
+  },
+  "robot": {
+    "host": "192.168.1.120",
+    "time": 1787516635.2415402,
+    "controller_time": 40970.424,
+    "tcp_pose_xyz_rotvec": [
+      0.0408458039761971,
+      -0.3661126462712404,
+      0.24370181294714457,
+      0.94461396830712,
+      2.666891759899794,
+      0.28483992210711123
+    ],
+    "q_actual": [
+      1.174757480621338,
+      -0.6025016943560999,
+      -0.5429561773883265,
+      -0.2050088087665003,
+      -1.285886589680807,
+      0.2522675693035126
+    ],
+    "T_base_tcp": [
+      [
+        -0.740068216268187,
+        0.5799655168014228,
+        0.3404982152535937,
+        0.0408458039761971
+      ],
+      [
+        0.6387969436199983,
+        0.7645309952525852,
+        0.0862022164438936,
+        -0.3661126462712404
+      ],
+      [
+        -0.2103271263802482,
+        0.28130473977405646,
+        -0.9362852894760643,
+        0.24370181294714457
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "images": {
+    "wrist": {
+      "serial": "233722070710",
+      "path": "/Users/shujie/realsense-calib/calib_result/image/wrist_tcp/043_wrist_233722070710.png",
+      "capture": {
+        "serial": "233722070710",
+        "stream": "color",
+        "requested_width": 1280,
+        "requested_height": 720,
+        "requested_fps": 15,
+        "intrinsics": {
+          "width": 1280,
+          "height": 720,
+          "fx": 912.0767822,
+          "fy": 911.93573,
+          "ppx": 640.9543457,
+          "ppy": 383.7375793,
+          "model": "inverse_brown_conrady",
+          "coeffs": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "color_controls": {
+        "auto_exposure": "off",
+        "exposure": 400.0,
+        "gain": 64.0,
+        "auto_white_balance": "keep",
+        "white_balance": null,
+        "sharpness": null,
+        "warmup_frames": 30
+      },
+      "aprilgrid_detection": {
+        "family": "tag36h11",
+        "grid_cols": 7,
+        "grid_rows": 5,
+        "tag_size_m": 0.03,
+        "gap_m": 0.005,
+        "pitch_m": 0.034999999999999996,
+        "tag_count": 19,
+        "corner_count": 76,
+        "ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          17,
+          18,
+          19,
+          20,
+          27
+        ],
+        "ignored_ids": [],
+        "image_size": [
+          1280,
+          720
+        ],
+        "pnp_ok": true,
+        "pnp_method": "iterative_all_points",
+        "inlier_corner_count": 0,
+        "reprojection_rmse_px": 0.8399636745452881,
+        "reprojection_mean_px": 0.748436450958252,
+        "T_camera_board": [
+          [
+            -0.9221162967089231,
+            -0.3316508957685797,
+            0.19927172072253485,
+            0.1297015135328944
+          ],
+          [
+            0.1711136090351853,
+            -0.8114880529581736,
+            -0.558755109783442,
+            -0.07907954389889385
+          ],
+          [
+            0.3470182533337043,
+            -0.4811390892892109,
+            0.8050363399320397,
+            0.35807274037034725
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "rvec": [
+          0.4210198264433719,
+          -0.8014353109251194,
+          2.727192443087208
+        ],
+        "tvec_m": [
+          0.1297015135328944,
+          -0.07907954389889385,
+          0.35807274037034725
+        ]
+      }
+    },
+    "exterior": {
+      "serial": "922612070843",
+      "path": "/Users/shujie/realsense-calib/calib_result/image/exterior/043_exterior_922612070843.png",
+      "capture": {
+        "serial": "922612070843",
+        "stream": "color",
+        "requested_width": 1280,
+        "requested_height": 720,
+        "requested_fps": 15,
+        "intrinsics": {
+          "width": 1280,
+          "height": 720,
+          "fx": 913.6969604,
+          "fy": 914.2454224,
+          "ppx": 637.7681885,
+          "ppy": 377.0359192,
+          "model": "inverse_brown_conrady",
+          "coeffs": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "color_controls": {
+        "auto_exposure": "off",
+        "exposure": 600.0,
+        "gain": 64.0,
+        "auto_white_balance": "keep",
+        "white_balance": null,
+        "sharpness": null,
+        "warmup_frames": 30
+      },
+      "aprilgrid_detection": {
+        "family": "tag36h11",
+        "grid_cols": 7,
+        "grid_rows": 5,
+        "tag_size_m": 0.03,
+        "gap_m": 0.005,
+        "pitch_m": 0.034999999999999996,
+        "tag_count": 9,
+        "corner_count": 36,
+        "ids": [
+          7,
+          17,
+          18,
+          19,
+          21,
+          22,
+          26,
+          30,
+          32
+        ],
+        "ignored_ids": [],
+        "image_size": [
+          1280,
+          720
+        ],
+        "pnp_ok": true,
+        "pnp_method": "iterative_all_points",
+        "inlier_corner_count": 0,
+        "reprojection_rmse_px": 0.6877446174621582,
+        "reprojection_mean_px": 0.5939748287200928,
+        "T_camera_board": [
+          [
+            0.8707842148505904,
+            -0.4916087495630472,
+            -0.007462474127127333,
+            0.1419461774547729
+          ],
+          [
+            0.12024765032360057,
+            0.19822800214242453,
+            0.9727518500410451,
+            0.18745288853021144
+          ],
+          [
+            -0.47673404929655905,
+            -0.8479543009618385,
+            0.23172861222047214,
+            1.150268856497823
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "rvec": [
+          -1.3074337784068446,
+          0.3369799724599985,
+          0.43936893622596546
+        ],
+        "tvec_m": [
+          0.1419461774547729,
+          0.18745288853021144,
+          1.150268856497823
+        ]
+      }
+    }
+  }
+}

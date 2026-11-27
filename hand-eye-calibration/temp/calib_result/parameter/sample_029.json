@@ -1,0 +1,235 @@
+{
+  "sample_index": 29,
+  "time": 1787516063.306103,
+  "mode": "both",
+  "board": {
+    "type": "AprilTag Grid",
+    "family": "tag36h11",
+    "grid_cols": 7,
+    "grid_rows": 5,
+    "tag_size_m": 0.03,
+    "gap_m": 0.005,
+    "pitch_m": 0.035,
+    "start_id": 0,
+    "id_order": "row-major"
+  },
+  "robot": {
+    "host": "192.168.1.120",
+    "time": 1787516050.6568232,
+    "controller_time": 40385.816,
+    "tcp_pose_xyz_rotvec": [
+      -0.07366352586578433,
+      -0.4484516057780113,
+      0.2652494111698178,
+      0.8004872007470907,
+      -2.697825010124389,
+      0.09552135141870487
+    ],
+    "q_actual": [
+      1.281578779220581,
+      -0.5845544973956507,
+      -0.4434903303729456,
+      -0.7831643263446253,
+      -1.804943863545553,
+      -0.8953965345965784
+    ],
+    "T_base_tcp": [
+      [
+        -0.7899728382414654,
+        -0.5413092773301126,
+        -0.2879707990701051,
+        -0.07366352586578433
+      ],
+      [
+        -0.5195870445062413,
+        0.8403664956771971,
+        -0.15431609159286414,
+        -0.4484516057780113
+      ],
+      [
+        0.32553374329244716,
+        0.027720375530991728,
+        -0.9451239933249117,
+        0.2652494111698178
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "images": {
+    "wrist": {
+      "serial": "233722070710",
+      "path": "/Users/shujie/realsense-calib/calib_result/image/wrist_tcp/029_wrist_233722070710.png",
+      "capture": {
+        "serial": "233722070710",
+        "stream": "color",
+        "requested_width": 1280,
+        "requested_height": 720,
+        "requested_fps": 15,
+        "intrinsics": {
+          "width": 1280,
+          "height": 720,
+          "fx": 912.0767822,
+          "fy": 911.93573,
+          "ppx": 640.9543457,
+          "ppy": 383.7375793,
+          "model": "inverse_brown_conrady",
+          "coeffs": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "color_controls": {
+        "auto_exposure": "off",
+        "exposure": 400.0,
+        "gain": 64.0,
+        "auto_white_balance": "keep",
+        "white_balance": null,
+        "sharpness": null,
+        "warmup_frames": 30
+      },
+      "aprilgrid_detection": {
+        "family": "tag36h11",
+        "grid_cols": 7,
+        "grid_rows": 5,
+        "tag_size_m": 0.03,
+        "gap_m": 0.005,
+        "pitch_m": 0.034999999999999996,
+        "tag_count": 6,
+        "corner_count": 24,
+        "ids": [
+          0,
+          7,
+          8,
+          14,
+          15,
+          21
+        ],
+        "ignored_ids": [],
+        "image_size": [
+          1280,
+          720
+        ],
+        "pnp_ok": false
+      }
+    },
+    "exterior": {
+      "serial": "922612070843",
+      "path": "/Users/shujie/realsense-calib/calib_result/image/exterior/029_exterior_922612070843.png",
+      "capture": {
+        "serial": "922612070843",
+        "stream": "color",
+        "requested_width": 1280,
+        "requested_height": 720,
+        "requested_fps": 15,
+        "intrinsics": {
+          "width": 1280,
+          "height": 720,
+          "fx": 913.6969604,
+          "fy": 914.2454224,
+          "ppx": 637.7681885,
+          "ppy": 377.0359192,
+          "model": "inverse_brown_conrady",
+          "coeffs": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "color_controls": {
+        "auto_exposure": "off",
+        "exposure": 600.0,
+        "gain": 64.0,
+        "auto_white_balance": "keep",
+        "white_balance": null,
+        "sharpness": null,
+        "warmup_frames": 30
+      },
+      "aprilgrid_detection": {
+        "family": "tag36h11",
+        "grid_cols": 7,
+        "grid_rows": 5,
+        "tag_size_m": 0.03,
+        "gap_m": 0.005,
+        "pitch_m": 0.034999999999999996,
+        "tag_count": 16,
+        "corner_count": 64,
+        "ids": [
+          7,
+          14,
+          18,
+          19,
+          21,
+          22,
+          23,
+          24,
+          26,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "ignored_ids": [],
+        "image_size": [
+          1280,
+          720
+        ],
+        "pnp_ok": true,
+        "pnp_method": "iterative_all_points",
+        "inlier_corner_count": 0,
+        "reprojection_rmse_px": 0.7355207800865173,
+        "reprojection_mean_px": 0.6630804538726807,
+        "T_camera_board": [
+          [
+            0.8851530674257829,
+            -0.46522492003612037,
+            -0.008355896368009347,
+            0.15756173709962704
+          ],
+          [
+            0.11394809177475607,
+            0.19932040454487548,
+            0.9732868070168006,
+            0.19649157180310084
+          ],
+          [
+            -0.45113177632219525,
+            -0.8624599411621694,
+            0.22944055936762386,
+            1.1071635464956908
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "rvec": [
+          -1.3134063783748486,
+          0.3167891570551584,
+          0.41437607265248755
+        ],
+        "tvec_m": [
+          0.15756173709962704,
+          0.19649157180310084,
+          1.1071635464956908
+        ]
+      }
+    }
+  }
+}

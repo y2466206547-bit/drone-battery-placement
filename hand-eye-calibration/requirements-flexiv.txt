@@ -1,0 +1,2 @@
+-r requirements.txt
+-r ../flexiv_control/requirements.txt

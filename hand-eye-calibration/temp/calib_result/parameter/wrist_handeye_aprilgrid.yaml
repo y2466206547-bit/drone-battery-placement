@@ -1,0 +1,147 @@
+stage: wrist_eye_in_hand
+method: park
+valid_samples: 23
+used_samples:
+- sample: sample_000.json
+  tags: 26
+  reprojection_rmse_px: 0.7006564736366272
+- sample: sample_002.json
+  tags: 18
+  reprojection_rmse_px: 0.6509846448898315
+- sample: sample_003.json
+  tags: 27
+  reprojection_rmse_px: 0.8706228733062744
+- sample: sample_004.json
+  tags: 32
+  reprojection_rmse_px: 0.9746994972229004
+- sample: sample_005.json
+  tags: 24
+  reprojection_rmse_px: 1.2511500120162964
+- sample: sample_006.json
+  tags: 24
+  reprojection_rmse_px: 1.5828979015350342
+- sample: sample_007.json
+  tags: 16
+  reprojection_rmse_px: 0.8285252451896667
+- sample: sample_008.json
+  tags: 31
+  reprojection_rmse_px: 1.0283342599868774
+- sample: sample_009.json
+  tags: 20
+  reprojection_rmse_px: 1.3439271450042725
+- sample: sample_011.json
+  tags: 14
+  reprojection_rmse_px: 1.0621248483657837
+- sample: sample_012.json
+  tags: 18
+  reprojection_rmse_px: 0.9152766466140747
+- sample: sample_013.json
+  tags: 18
+  reprojection_rmse_px: 0.8918349146842957
+- sample: sample_014.json
+  tags: 32
+  reprojection_rmse_px: 0.8933760523796082
+- sample: sample_015.json
+  tags: 26
+  reprojection_rmse_px: 1.106591820716858
+- sample: sample_016.json
+  tags: 26
+  reprojection_rmse_px: 1.1065080165863037
+- sample: sample_017.json
+  tags: 12
+  reprojection_rmse_px: 1.5089820623397827
+- sample: sample_018.json
+  tags: 16
+  reprojection_rmse_px: 2.441243886947632
+- sample: sample_019.json
+  tags: 34
+  reprojection_rmse_px: 0.9316037893295288
+- sample: sample_020.json
+  tags: 19
+  reprojection_rmse_px: 0.743405282497406
+- sample: sample_021.json
+  tags: 18
+  reprojection_rmse_px: 1.2978150844573975
+- sample: sample_022.json
+  tags: 17
+  reprojection_rmse_px: 1.0628803968429565
+- sample: sample_023.json
+  tags: 27
+  reprojection_rmse_px: 0.673804759979248
+- sample: sample_024.json
+  tags: 20
+  reprojection_rmse_px: 0.978615939617157
+board:
+  type: AprilTag Grid
+  family: tag36h11
+  grid_cols: 7
+  grid_rows: 5
+  tag_size_m: 0.03
+  gap_m: 0.005
+  pitch_m: 0.034999999999999996
+  start_id: 0
+  id_order: row-major
+conventions:
+  T_base_tcp: UR realtime Tool vector actual, active TCP pose in robot base
+  T_wrist_board: AprilGrid board frame in wrist camera frame from solvePnP
+  result: T_tcp_wrist_camera maps wrist camera coordinates into active TCP coordinates
+T_tcp_wrist_camera:
+- - 0.9995250023066695
+  - -0.030751661104054806
+  - 0.0020261054249360866
+  - -0.034097518336495276
+- - 0.028454394248142445
+  - 0.946110864661935
+  - 0.32259042021828543
+  - -0.09448171343070967
+- - -0.011837111633452413
+  - -0.32237953891024684
+  - 0.9465364840724229
+  - -0.12623012822170984
+- - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+T_wrist_camera_tcp:
+- - 0.9995250023066695
+  - 0.028454394248142445
+  - -0.011837111633452413
+  - 0.03527554189786918
+- - -0.030751661104054806
+  - 0.946110864661935
+  - -0.32237953891024684
+  - 0.04764760972760053
+- - 0.0020261054249360866
+  - 0.32259042021828543
+  - 0.9465364840724229
+  - 0.15002940255642305
+- - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+T_base_board_mean:
+- - 0.04759480474357065
+  - -0.9988232431471257
+  - -0.009320059574866939
+  - 0.005523678442347415
+- - -0.9988664281344014
+  - -0.04759991393907911
+  - 0.00032701531209465936
+  - -0.42052571945512335
+- - -0.0007702645282559561
+  - 0.009293930387619732
+  - -0.9999565138297295
+  - -0.0119164385588568
+- - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+fixed_board_consistency:
+  translation_error_m:
+    mean: 0.0031568149593418347
+    max: 0.00906609743349166
+    std: 0.0018999908621045753
+  rotation_error_deg:
+    mean: 0.9539282902399426
+    max: 2.760941255185259
+    std: 0.5464208277672181

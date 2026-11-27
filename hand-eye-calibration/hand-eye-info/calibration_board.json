@@ -1,0 +1,20 @@
+{
+  "apriltag_36h11_7x5_30mm": {
+    "type": "apriltag_grid",
+    "dictionary": "DICT_APRILTAG_36h11",
+    "columns": 7,
+    "rows": 5,
+    "marker_length_m": 0.03,
+    "marker_separation_m": 0.005,
+    "ids": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34],
+    "description": "Dimensions from printed label; verify actual black tag outer width is 30 mm. IDs row-major with heading upright. Origin: outer top-left corner of tag 0; +X right, +Y down, +Z into board."
+  },
+  "charuco_5x5_40mm": {
+    "type": "charuco",
+    "dictionary": "DICT_6X6_250",
+    "columns": 5,
+    "rows": 5,
+    "square_length_m": 0.04,
+    "marker_length_m": 0.03
+  }
+}

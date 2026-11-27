@@ -1,0 +1,1719 @@
+{
+  "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation",
+  "validation": {
+    "archived_files_identical": 240,
+    "offline_tests_passed": 5,
+    "datasets_recomputed": 4,
+    "python": "3.10.12",
+    "opencv": "4.11.0",
+    "rdk": "1.7.0; imported and constructed without connection",
+    "orbbec": "Bundled CPython 3.10 runtime imported without creating a device",
+    "hardware": "Not connected"
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "df23472043187315b29e23f393f5aa212c5e210c2b97ac988af933655ccbca7f",
+      "source": null,
+      "source_sha256": null
+    },
+    {
+      "path": "README.md",
+      "sha256": "b2ae842e4cd4f59d9ad2c54b5cd9655d95e2ae9be7125e5cb0018d0ba30be9cf",
+      "source": null,
+      "source_sha256": null
+    },
+    {
+      "path": "RESULTS_INDEX.json",
+      "sha256": "a5494aee348b80637b7abff6c3c95f9fe8928dffb0c5532b947d585c97ab123a",
+      "source": null,
+      "source_sha256": null
+    },
+    {
+      "path": "calibrate.py",
+      "sha256": "e9a45e5680eb22bb9236fe0bf18ace09a9554780c6fe7ac449c9abe73b3be790",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/calibrate.py",
+      "source_sha256": "df7f653eefda15ee0eacaa054e9953d4bc938a9fa381e7a3b3072ffe48fa1740"
+    },
+    {
+      "path": "calibration_io.py",
+      "sha256": "64b152ed7a454c18be7ccd19d0afc2e40791fa5de768e5c669be4f292b4d89f2",
+      "source": null,
+      "source_sha256": null
+    },
+    {
+      "path": "camera_interface.py",
+      "sha256": "f5a81347cc117c1808cd10825b488441f2dadc33392ebd3e984309b59373bd40",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/camera_interface.py",
+      "source_sha256": "f5a81347cc117c1808cd10825b488441f2dadc33392ebd3e984309b59373bd40"
+    },
+    {
+      "path": "capture.py",
+      "sha256": "94b869ee60cb99b50eb9c791ad4472c59b42e70a13d5821090f7d16f9b883eff",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/capture.py",
+      "source_sha256": "8e95e92c87e73e44d58850260deb58ac0f85211274044d3db18282f578ca72c0"
+    },
+    {
+      "path": "captures/orbbec-gemini305/image_000.png",
+      "sha256": "19ff9de2649663dd7fb1bf23eb6a617f2f9944530d9c94193dec78c32be6a6ef",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305/image_000.png",
+      "source_sha256": "19ff9de2649663dd7fb1bf23eb6a617f2f9944530d9c94193dec78c32be6a6ef"
+    },
+    {
+      "path": "captures/orbbec-gemini305/image_001.png",
+      "sha256": "a83894c8033c18578f5e9bb8f5c523a82fbf91deb62f79533af036c8b6cbfdf4",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305/image_001.png",
+      "source_sha256": "a83894c8033c18578f5e9bb8f5c523a82fbf91deb62f79533af036c8b6cbfdf4"
+    },
+    {
+      "path": "captures/orbbec-gemini305/image_002.png",
+      "sha256": "fab337200e88cfac693f39fe4c6bb08c1314f04646076a36ef0f2beae2355a82",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305/image_002.png",
+      "source_sha256": "fab337200e88cfac693f39fe4c6bb08c1314f04646076a36ef0f2beae2355a82"
+    },
+    {
+      "path": "captures/orbbec-gemini305/image_003.png",
+      "sha256": "24d544267f6bc60c4ce649b46e9c446c11a95c8ae0c5b8eef512b5a26599e1cc",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305/image_003.png",
+      "source_sha256": "24d544267f6bc60c4ce649b46e9c446c11a95c8ae0c5b8eef512b5a26599e1cc"
+    },
+    {
+      "path": "captures/orbbec-gemini305/image_004.png",
+      "sha256": "cefaa70ef064ad9999098661fe1faa49a2dd0b2175f1c25718c2f68ccc08c646",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305/image_004.png",
+      "source_sha256": "cefaa70ef064ad9999098661fe1faa49a2dd0b2175f1c25718c2f68ccc08c646"
+    },
+    {
+      "path": "captures/orbbec-gemini305/image_005.png",
+      "sha256": "11fd29416565d6d47452c66a1645697fe30c195447181d1f1d56968b06e62c52",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305/image_005.png",
+      "source_sha256": "11fd29416565d6d47452c66a1645697fe30c195447181d1f1d56968b06e62c52"
+    },
+    {
+      "path": "captures/orbbec-gemini305/image_006.png",
+      "sha256": "6005111e86a2db4781afe0b8928b2978117ef8e77669d6720014bf25ab0352e1",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305/image_006.png",
+      "source_sha256": "6005111e86a2db4781afe0b8928b2978117ef8e77669d6720014bf25ab0352e1"
+    },
+    {
+      "path": "captures/orbbec-gemini305/image_007.png",
+      "sha256": "63f5f1bcc385e8fe284d2cf32d87cbccc69e5ab786e23d65ddd93f19a6d69b5a",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305/image_007.png",
+      "source_sha256": "63f5f1bcc385e8fe284d2cf32d87cbccc69e5ab786e23d65ddd93f19a6d69b5a"
+    },
+    {
+      "path": "captures/orbbec-gemini305/image_008.png",
+      "sha256": "653e7aa1ada596b85a8f2ef5bbe4bd6f4b802064afa35167d9737cdfb55f1b50",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305/image_008.png",
+      "source_sha256": "653e7aa1ada596b85a8f2ef5bbe4bd6f4b802064afa35167d9737cdfb55f1b50"
+    },
+    {
+      "path": "captures/orbbec-gemini305/pose_000.json",
+      "sha256": "12e9e2508d36decc96e583b944bb293707f1d11fe773be3fa7b91148a6231576",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305/pose_000.json",
+      "source_sha256": "12e9e2508d36decc96e583b944bb293707f1d11fe773be3fa7b91148a6231576"
+    },
+    {
+      "path": "captures/orbbec-gemini305/pose_001.json",
+      "sha256": "967c13d8a019593af6d59372ceb70bde685b79ae5b136dcf566330178f527a91",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305/pose_001.json",
+      "source_sha256": "967c13d8a019593af6d59372ceb70bde685b79ae5b136dcf566330178f527a91"
+    },
+    {
+      "path": "captures/orbbec-gemini305/pose_002.json",
+      "sha256": "972f4f9e0e52d82db999b9da3814d9d3577707af4b39ee25c041953a249c7f05",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305/pose_002.json",
+      "source_sha256": "972f4f9e0e52d82db999b9da3814d9d3577707af4b39ee25c041953a249c7f05"
+    },
+    {
+      "path": "captures/orbbec-gemini305/pose_003.json",
+      "sha256": "3dfd80994bc967440029c7cdb0f0c99ad28b8616b108c44b0e150b680b33a916",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305/pose_003.json",
+      "source_sha256": "3dfd80994bc967440029c7cdb0f0c99ad28b8616b108c44b0e150b680b33a916"
+    },
+    {
+      "path": "captures/orbbec-gemini305/pose_004.json",
+      "sha256": "f01bbd5e2c35ed3603834087982315636203619736f704d3372bcb0a444e8229",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305/pose_004.json",
+      "source_sha256": "f01bbd5e2c35ed3603834087982315636203619736f704d3372bcb0a444e8229"
+    },
+    {
+      "path": "captures/orbbec-gemini305/pose_005.json",
+      "sha256": "55bcd13e9056fdb63b399e1d21981ff572222ead4c2ecc7f48560d5e53d4cf1e",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305/pose_005.json",
+      "source_sha256": "55bcd13e9056fdb63b399e1d21981ff572222ead4c2ecc7f48560d5e53d4cf1e"
+    },
+    {
+      "path": "captures/orbbec-gemini305/pose_006.json",
+      "sha256": "2ce9c19e03a866970a8ad9720ff24aabf731dafda1523daed96c9d36ba8ffca9",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305/pose_006.json",
+      "source_sha256": "2ce9c19e03a866970a8ad9720ff24aabf731dafda1523daed96c9d36ba8ffca9"
+    },
+    {
+      "path": "captures/orbbec-gemini305/pose_007.json",
+      "sha256": "64305062c78b8650ad7d3da1b45ba8395ec08a87f4535205d92800f3b580634a",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305/pose_007.json",
+      "source_sha256": "64305062c78b8650ad7d3da1b45ba8395ec08a87f4535205d92800f3b580634a"
+    },
+    {
+      "path": "captures/orbbec-gemini305/pose_008.json",
+      "sha256": "9fa81c58908a7dbc478748968576368ef4254cad87fda12477cf41d084d9e0c1",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305/pose_008.json",
+      "source_sha256": "9fa81c58908a7dbc478748968576368ef4254cad87fda12477cf41d084d9e0c1"
+    },
+    {
+      "path": "captures/orbbec-gemini305_backup_5coeff/image_000.png",
+      "sha256": "19ff9de2649663dd7fb1bf23eb6a617f2f9944530d9c94193dec78c32be6a6ef",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305_backup_5coeff/image_000.png",
+      "source_sha256": "19ff9de2649663dd7fb1bf23eb6a617f2f9944530d9c94193dec78c32be6a6ef"
+    },
+    {
+      "path": "captures/orbbec-gemini305_backup_5coeff/image_001.png",
+      "sha256": "a83894c8033c18578f5e9bb8f5c523a82fbf91deb62f79533af036c8b6cbfdf4",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305_backup_5coeff/image_001.png",
+      "source_sha256": "a83894c8033c18578f5e9bb8f5c523a82fbf91deb62f79533af036c8b6cbfdf4"
+    },
+    {
+      "path": "captures/orbbec-gemini305_backup_5coeff/image_002.png",
+      "sha256": "fab337200e88cfac693f39fe4c6bb08c1314f04646076a36ef0f2beae2355a82",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305_backup_5coeff/image_002.png",
+      "source_sha256": "fab337200e88cfac693f39fe4c6bb08c1314f04646076a36ef0f2beae2355a82"
+    },
+    {
+      "path": "captures/orbbec-gemini305_backup_5coeff/image_003.png",
+      "sha256": "24d544267f6bc60c4ce649b46e9c446c11a95c8ae0c5b8eef512b5a26599e1cc",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305_backup_5coeff/image_003.png",
+      "source_sha256": "24d544267f6bc60c4ce649b46e9c446c11a95c8ae0c5b8eef512b5a26599e1cc"
+    },
+    {
+      "path": "captures/orbbec-gemini305_backup_5coeff/image_004.png",
+      "sha256": "cefaa70ef064ad9999098661fe1faa49a2dd0b2175f1c25718c2f68ccc08c646",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305_backup_5coeff/image_004.png",
+      "source_sha256": "cefaa70ef064ad9999098661fe1faa49a2dd0b2175f1c25718c2f68ccc08c646"
+    },
+    {
+      "path": "captures/orbbec-gemini305_backup_5coeff/image_005.png",
+      "sha256": "11fd29416565d6d47452c66a1645697fe30c195447181d1f1d56968b06e62c52",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305_backup_5coeff/image_005.png",
+      "source_sha256": "11fd29416565d6d47452c66a1645697fe30c195447181d1f1d56968b06e62c52"
+    },
+    {
+      "path": "captures/orbbec-gemini305_backup_5coeff/image_006.png",
+      "sha256": "6005111e86a2db4781afe0b8928b2978117ef8e77669d6720014bf25ab0352e1",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305_backup_5coeff/image_006.png",
+      "source_sha256": "6005111e86a2db4781afe0b8928b2978117ef8e77669d6720014bf25ab0352e1"
+    },
+    {
+      "path": "captures/orbbec-gemini305_backup_5coeff/image_007.png",
+      "sha256": "63f5f1bcc385e8fe284d2cf32d87cbccc69e5ab786e23d65ddd93f19a6d69b5a",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305_backup_5coeff/image_007.png",
+      "source_sha256": "63f5f1bcc385e8fe284d2cf32d87cbccc69e5ab786e23d65ddd93f19a6d69b5a"
+    },
+    {
+      "path": "captures/orbbec-gemini305_backup_5coeff/image_008.png",
+      "sha256": "653e7aa1ada596b85a8f2ef5bbe4bd6f4b802064afa35167d9737cdfb55f1b50",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305_backup_5coeff/image_008.png",
+      "source_sha256": "653e7aa1ada596b85a8f2ef5bbe4bd6f4b802064afa35167d9737cdfb55f1b50"
+    },
+    {
+      "path": "captures/orbbec-gemini305_backup_5coeff/pose_000.json",
+      "sha256": "eec4469a9326b12ad5d477fa400c375c6b4e5be04d1dd2d9388a195cd41567cc",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305_backup_5coeff/pose_000.json",
+      "source_sha256": "eec4469a9326b12ad5d477fa400c375c6b4e5be04d1dd2d9388a195cd41567cc"
+    },
+    {
+      "path": "captures/orbbec-gemini305_backup_5coeff/pose_001.json",
+      "sha256": "82cf559e764066c21226717d65c10fe480bb691a9278093409a88886aba20511",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305_backup_5coeff/pose_001.json",
+      "source_sha256": "82cf559e764066c21226717d65c10fe480bb691a9278093409a88886aba20511"
+    },
+    {
+      "path": "captures/orbbec-gemini305_backup_5coeff/pose_002.json",
+      "sha256": "f9db02f28182536298a7c776d34d380196e8c8a338479d1021a6505268935867",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305_backup_5coeff/pose_002.json",
+      "source_sha256": "f9db02f28182536298a7c776d34d380196e8c8a338479d1021a6505268935867"
+    },
+    {
+      "path": "captures/orbbec-gemini305_backup_5coeff/pose_003.json",
+      "sha256": "73509e50a6e20970a4b346138320a02917993a9bb57d50d7c0521bb9efd572d5",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305_backup_5coeff/pose_003.json",
+      "source_sha256": "73509e50a6e20970a4b346138320a02917993a9bb57d50d7c0521bb9efd572d5"
+    },
+    {
+      "path": "captures/orbbec-gemini305_backup_5coeff/pose_004.json",
+      "sha256": "fe0b18beda5579b03d9452635bcd49e26b9bb166ab55e17e01934971d13d5ac6",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305_backup_5coeff/pose_004.json",
+      "source_sha256": "fe0b18beda5579b03d9452635bcd49e26b9bb166ab55e17e01934971d13d5ac6"
+    },
+    {
+      "path": "captures/orbbec-gemini305_backup_5coeff/pose_005.json",
+      "sha256": "e89bc6b5cfa46f05d756ab16eca836aafb30de6a52360306e0e92bb4e97e8109",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305_backup_5coeff/pose_005.json",
+      "source_sha256": "e89bc6b5cfa46f05d756ab16eca836aafb30de6a52360306e0e92bb4e97e8109"
+    },
+    {
+      "path": "captures/orbbec-gemini305_backup_5coeff/pose_006.json",
+      "sha256": "2a4ebc7cdd5829483a89533527ca8c97bc209d93e12d489308efba7a35144ce2",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305_backup_5coeff/pose_006.json",
+      "source_sha256": "2a4ebc7cdd5829483a89533527ca8c97bc209d93e12d489308efba7a35144ce2"
+    },
+    {
+      "path": "captures/orbbec-gemini305_backup_5coeff/pose_007.json",
+      "sha256": "830e7cf0f682f393cfb96e2639a7b852297e4a69a7fc311c724d86aadeed81b7",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305_backup_5coeff/pose_007.json",
+      "source_sha256": "830e7cf0f682f393cfb96e2639a7b852297e4a69a7fc311c724d86aadeed81b7"
+    },
+    {
+      "path": "captures/orbbec-gemini305_backup_5coeff/pose_008.json",
+      "sha256": "af122a4c0665df55845f4951fe78fa6c461223b5d045ca4a6acb119ec6946906",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/orbbec-gemini305_backup_5coeff/pose_008.json",
+      "source_sha256": "af122a4c0665df55845f4951fe78fa6c461223b5d045ca4a6acb119ec6946906"
+    },
+    {
+      "path": "captures/realsense-d435i/image_000.png",
+      "sha256": "bdca15692b362b1387a67c4c58084b204e86045820bc8a6b1441a3d77f6809eb",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/realsense-d435i/image_000.png",
+      "source_sha256": "bdca15692b362b1387a67c4c58084b204e86045820bc8a6b1441a3d77f6809eb"
+    },
+    {
+      "path": "captures/realsense-d435i/image_001.png",
+      "sha256": "25ed8ece8c2a0e068a174508e934a81cfcd1da8b568acc67f562f41049a1f87a",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/realsense-d435i/image_001.png",
+      "source_sha256": "25ed8ece8c2a0e068a174508e934a81cfcd1da8b568acc67f562f41049a1f87a"
+    },
+    {
+      "path": "captures/realsense-d435i/image_002.png",
+      "sha256": "b50a3023984dc772ee7b75038ac05531eff6998ccd65aa09b5d392842716d144",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/realsense-d435i/image_002.png",
+      "source_sha256": "b50a3023984dc772ee7b75038ac05531eff6998ccd65aa09b5d392842716d144"
+    },
+    {
+      "path": "captures/realsense-d435i/image_003.png",
+      "sha256": "a54a327ce1575b077bb5ee3a079e58874910379b51744aaa44f47584cbf9cf54",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/realsense-d435i/image_003.png",
+      "source_sha256": "a54a327ce1575b077bb5ee3a079e58874910379b51744aaa44f47584cbf9cf54"
+    },
+    {
+      "path": "captures/realsense-d435i/image_004.png",
+      "sha256": "e7a27b12d7b0a5a38a2ab1844d88819bb7592b5192dfb32ef6f9e0e8dd3d9b00",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/realsense-d435i/image_004.png",
+      "source_sha256": "e7a27b12d7b0a5a38a2ab1844d88819bb7592b5192dfb32ef6f9e0e8dd3d9b00"
+    },
+    {
+      "path": "captures/realsense-d435i/image_005.png",
+      "sha256": "e4cc6673fa91cf5a94ae6e65424d4418476139a57cddd6f7d084394730385faf",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/realsense-d435i/image_005.png",
+      "source_sha256": "e4cc6673fa91cf5a94ae6e65424d4418476139a57cddd6f7d084394730385faf"
+    },
+    {
+      "path": "captures/realsense-d435i/image_006.png",
+      "sha256": "928ba1654166590f9a7647ed6d420aaaf96eea444c1d91e547ec37b821826847",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/realsense-d435i/image_006.png",
+      "source_sha256": "928ba1654166590f9a7647ed6d420aaaf96eea444c1d91e547ec37b821826847"
+    },
+    {
+      "path": "captures/realsense-d435i/image_007.png",
+      "sha256": "8a9a2a5ca844fdfc883ea594a39e4cd2fd1af3ed32e6a73b3514fb4aaf2c72fe",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/realsense-d435i/image_007.png",
+      "source_sha256": "8a9a2a5ca844fdfc883ea594a39e4cd2fd1af3ed32e6a73b3514fb4aaf2c72fe"
+    },
+    {
+      "path": "captures/realsense-d435i/image_008.png",
+      "sha256": "7cda184e1853b5581fa62f83b279204a962cdf9e8ede697d427a13e08bef439a",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/realsense-d435i/image_008.png",
+      "source_sha256": "7cda184e1853b5581fa62f83b279204a962cdf9e8ede697d427a13e08bef439a"
+    },
+    {
+      "path": "captures/realsense-d435i/image_009.png",
+      "sha256": "94b1fb50bcaed1fcc36378f1db69417f1d0a278083c5acb526f62f2715ed124d",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/realsense-d435i/image_009.png",
+      "source_sha256": "94b1fb50bcaed1fcc36378f1db69417f1d0a278083c5acb526f62f2715ed124d"
+    },
+    {
+      "path": "captures/realsense-d435i/pose_000.json",
+      "sha256": "d271a3dc6ad604c6943fcd9eeab6b259cc23acf2b717678bf46f73f161ea1223",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/realsense-d435i/pose_000.json",
+      "source_sha256": "d271a3dc6ad604c6943fcd9eeab6b259cc23acf2b717678bf46f73f161ea1223"
+    },
+    {
+      "path": "captures/realsense-d435i/pose_001.json",
+      "sha256": "21c8d24180eaa0b6457e54a6130f217d17d0f42e6a8d205b905c6c46b8a1a149",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/realsense-d435i/pose_001.json",
+      "source_sha256": "21c8d24180eaa0b6457e54a6130f217d17d0f42e6a8d205b905c6c46b8a1a149"
+    },
+    {
+      "path": "captures/realsense-d435i/pose_002.json",
+      "sha256": "ca2959667d8eb545cdf9776bf5d7748ef40c8722524269f0838efd42d3d27db8",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/realsense-d435i/pose_002.json",
+      "source_sha256": "ca2959667d8eb545cdf9776bf5d7748ef40c8722524269f0838efd42d3d27db8"
+    },
+    {
+      "path": "captures/realsense-d435i/pose_003.json",
+      "sha256": "8b4994e9273492b99f9b1c1ed532e42928639b19abbb3e8953ab01ba504ec9a7",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/realsense-d435i/pose_003.json",
+      "source_sha256": "8b4994e9273492b99f9b1c1ed532e42928639b19abbb3e8953ab01ba504ec9a7"
+    },
+    {
+      "path": "captures/realsense-d435i/pose_004.json",
+      "sha256": "c00e9517e1b2314f97e4ebe466ef37408ea83dc60251e411653e9e637683f499",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/realsense-d435i/pose_004.json",
+      "source_sha256": "c00e9517e1b2314f97e4ebe466ef37408ea83dc60251e411653e9e637683f499"
+    },
+    {
+      "path": "captures/realsense-d435i/pose_005.json",
+      "sha256": "5a1a10109eadddd31481014bb6c5ff4eec51e0765c95cb499395a07833d02306",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/realsense-d435i/pose_005.json",
+      "source_sha256": "5a1a10109eadddd31481014bb6c5ff4eec51e0765c95cb499395a07833d02306"
+    },
+    {
+      "path": "captures/realsense-d435i/pose_006.json",
+      "sha256": "b3564f6e096f58637bc74e0b35115c7d75abf13e8584e64370f0c509cb7198a8",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/realsense-d435i/pose_006.json",
+      "source_sha256": "b3564f6e096f58637bc74e0b35115c7d75abf13e8584e64370f0c509cb7198a8"
+    },
+    {
+      "path": "captures/realsense-d435i/pose_007.json",
+      "sha256": "d6ec171bd9356257c98085d0e8043b9b1473b6ad596751298d52530c48b1c6a0",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/realsense-d435i/pose_007.json",
+      "source_sha256": "d6ec171bd9356257c98085d0e8043b9b1473b6ad596751298d52530c48b1c6a0"
+    },
+    {
+      "path": "captures/realsense-d435i/pose_008.json",
+      "sha256": "7cbab2382f3816e3ee45f24e9e384017d5387b1eaee54135ce30af08d872e697",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/realsense-d435i/pose_008.json",
+      "source_sha256": "7cbab2382f3816e3ee45f24e9e384017d5387b1eaee54135ce30af08d872e697"
+    },
+    {
+      "path": "captures/realsense-d435i/pose_009.json",
+      "sha256": "65472afe8df1895958da029d8e9c3f983e216d168efec3ece8ea0f5574c8ee66",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/realsense-d435i/pose_009.json",
+      "source_sha256": "65472afe8df1895958da029d8e9c3f983e216d168efec3ece8ea0f5574c8ee66"
+    },
+    {
+      "path": "captures/ur3-orbbec-gemini305/image_000.png",
+      "sha256": "d24fd2208e998a406561d58c136689047941e1ee9fee7edae1c7be8025fb9fe1",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/ur3-orbbec-gemini305/image_000.png",
+      "source_sha256": "d24fd2208e998a406561d58c136689047941e1ee9fee7edae1c7be8025fb9fe1"
+    },
+    {
+      "path": "captures/ur3-orbbec-gemini305/image_001.png",
+      "sha256": "bb1b266fde246968a16674e29259f33ba096dd421c7ffafa72461e66dc4746be",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/ur3-orbbec-gemini305/image_001.png",
+      "source_sha256": "bb1b266fde246968a16674e29259f33ba096dd421c7ffafa72461e66dc4746be"
+    },
+    {
+      "path": "captures/ur3-orbbec-gemini305/image_002.png",
+      "sha256": "144ff409e2d5b9bc5e804e2621148b093c5a864252a6b2b3854187d2640a70d2",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/ur3-orbbec-gemini305/image_002.png",
+      "source_sha256": "144ff409e2d5b9bc5e804e2621148b093c5a864252a6b2b3854187d2640a70d2"
+    },
+    {
+      "path": "captures/ur3-orbbec-gemini305/image_003.png",
+      "sha256": "4716fb4b331c4586580af6ee38eb9a63f6abee7c81d58f11d0699774e971a4aa",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/ur3-orbbec-gemini305/image_003.png",
+      "source_sha256": "4716fb4b331c4586580af6ee38eb9a63f6abee7c81d58f11d0699774e971a4aa"
+    },
+    {
+      "path": "captures/ur3-orbbec-gemini305/image_004.png",
+      "sha256": "08f4ba884bdf9a7fadfe133d3f53c70c573831407b3bf1bff089be3e7024dfd9",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/ur3-orbbec-gemini305/image_004.png",
+      "source_sha256": "08f4ba884bdf9a7fadfe133d3f53c70c573831407b3bf1bff089be3e7024dfd9"
+    },
+    {
+      "path": "captures/ur3-orbbec-gemini305/image_005.png",
+      "sha256": "b6d6666ef2dee3b1870e724c66260456b6b9fbc271223b7c8240a7e58563cb50",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/ur3-orbbec-gemini305/image_005.png",
+      "source_sha256": "b6d6666ef2dee3b1870e724c66260456b6b9fbc271223b7c8240a7e58563cb50"
+    },
+    {
+      "path": "captures/ur3-orbbec-gemini305/image_006.png",
+      "sha256": "69b2b0954a61bb6c7ab7f858349e038e1b41a8f4e2eb37f19d8a8e1e7549b53b",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/ur3-orbbec-gemini305/image_006.png",
+      "source_sha256": "69b2b0954a61bb6c7ab7f858349e038e1b41a8f4e2eb37f19d8a8e1e7549b53b"
+    },
+    {
+      "path": "captures/ur3-orbbec-gemini305/image_007.png",
+      "sha256": "7328356db2c1f575128a7a454bfc20ea63f656d944edbd3313da1921dc840e8b",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/ur3-orbbec-gemini305/image_007.png",
+      "source_sha256": "7328356db2c1f575128a7a454bfc20ea63f656d944edbd3313da1921dc840e8b"
+    },
+    {
+      "path": "captures/ur3-orbbec-gemini305/image_008.png",
+      "sha256": "fb63ae9c43499000de64ab792219f227e9d4d8cb407c332f24b0b6e0f9c8b623",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/ur3-orbbec-gemini305/image_008.png",
+      "source_sha256": "fb63ae9c43499000de64ab792219f227e9d4d8cb407c332f24b0b6e0f9c8b623"
+    },
+    {
+      "path": "captures/ur3-orbbec-gemini305/image_009.png",
+      "sha256": "848a0a3bf57cf122a72379e41a66aa57ecfb831bc10a3bf2945ba399ef569ae2",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/ur3-orbbec-gemini305/image_009.png",
+      "source_sha256": "848a0a3bf57cf122a72379e41a66aa57ecfb831bc10a3bf2945ba399ef569ae2"
+    },
+    {
+      "path": "captures/ur3-orbbec-gemini305/image_010.png",
+      "sha256": "9fc9fe4257bc55f4ff0397ff0be5a4ae51ed0727bc8f2fba613eac5e1cfc067b",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/ur3-orbbec-gemini305/image_010.png",
+      "source_sha256": "9fc9fe4257bc55f4ff0397ff0be5a4ae51ed0727bc8f2fba613eac5e1cfc067b"
+    },
+    {
+      "path": "captures/ur3-orbbec-gemini305/pose_000.json",
+      "sha256": "0167181507fd04b0b99890832e5fbd2a836b30e3e219ead64a5b4aa8cb553352",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/ur3-orbbec-gemini305/pose_000.json",
+      "source_sha256": "0167181507fd04b0b99890832e5fbd2a836b30e3e219ead64a5b4aa8cb553352"
+    },
+    {
+      "path": "captures/ur3-orbbec-gemini305/pose_001.json",
+      "sha256": "a55fa1f79031f67dfb9f29a547867086abb77002ee6a54784495da5006a2013f",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/ur3-orbbec-gemini305/pose_001.json",
+      "source_sha256": "a55fa1f79031f67dfb9f29a547867086abb77002ee6a54784495da5006a2013f"
+    },
+    {
+      "path": "captures/ur3-orbbec-gemini305/pose_002.json",
+      "sha256": "152e896f46f7bced945624ab64f7161d6fa7046611e76331210cc02cc16e80fe",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/ur3-orbbec-gemini305/pose_002.json",
+      "source_sha256": "152e896f46f7bced945624ab64f7161d6fa7046611e76331210cc02cc16e80fe"
+    },
+    {
+      "path": "captures/ur3-orbbec-gemini305/pose_003.json",
+      "sha256": "195062e8123fff6ac2539558c9776147b97eb612864e92565ee5b41a3b422d55",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/ur3-orbbec-gemini305/pose_003.json",
+      "source_sha256": "195062e8123fff6ac2539558c9776147b97eb612864e92565ee5b41a3b422d55"
+    },
+    {
+      "path": "captures/ur3-orbbec-gemini305/pose_004.json",
+      "sha256": "cedfe33eda67c3a115be5b5abbe969ffc1e59f72faa2743235180459be6fd33b",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/ur3-orbbec-gemini305/pose_004.json",
+      "source_sha256": "cedfe33eda67c3a115be5b5abbe969ffc1e59f72faa2743235180459be6fd33b"
+    },
+    {
+      "path": "captures/ur3-orbbec-gemini305/pose_005.json",
+      "sha256": "9ff992cec61b4f85d6d1ed30dbee5542cf8007d1fb35d6968ce28fcc1a4692ca",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/ur3-orbbec-gemini305/pose_005.json",
+      "source_sha256": "9ff992cec61b4f85d6d1ed30dbee5542cf8007d1fb35d6968ce28fcc1a4692ca"
+    },
+    {
+      "path": "captures/ur3-orbbec-gemini305/pose_006.json",
+      "sha256": "1689afbc906da54e14c5573e1c536fd959ce05d63c1121cd369efb47024f01d3",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/ur3-orbbec-gemini305/pose_006.json",
+      "source_sha256": "1689afbc906da54e14c5573e1c536fd959ce05d63c1121cd369efb47024f01d3"
+    },
+    {
+      "path": "captures/ur3-orbbec-gemini305/pose_007.json",
+      "sha256": "f9daf9dcacc082c2990bc776d39c9c455e89eb8dd1ca08e35b0deed0c4bfe0be",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/ur3-orbbec-gemini305/pose_007.json",
+      "source_sha256": "f9daf9dcacc082c2990bc776d39c9c455e89eb8dd1ca08e35b0deed0c4bfe0be"
+    },
+    {
+      "path": "captures/ur3-orbbec-gemini305/pose_008.json",
+      "sha256": "317204f06aa810ae7082dce7ad5e9521a3cea017e0cc55288b1bd83fb87487b6",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/ur3-orbbec-gemini305/pose_008.json",
+      "source_sha256": "317204f06aa810ae7082dce7ad5e9521a3cea017e0cc55288b1bd83fb87487b6"
+    },
+    {
+      "path": "captures/ur3-orbbec-gemini305/pose_009.json",
+      "sha256": "7c4298ead66a033e957937a2cb548d50fd1d1113970b50d0e1162b8cb6d87dd9",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/ur3-orbbec-gemini305/pose_009.json",
+      "source_sha256": "7c4298ead66a033e957937a2cb548d50fd1d1113970b50d0e1162b8cb6d87dd9"
+    },
+    {
+      "path": "captures/ur3-orbbec-gemini305/pose_010.json",
+      "sha256": "c0bfe75d3124c23aaf6aba70e20691336fb7e720b4a8286a39d12f261233443a",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/captures/ur3-orbbec-gemini305/pose_010.json",
+      "source_sha256": "c0bfe75d3124c23aaf6aba70e20691336fb7e720b4a8286a39d12f261233443a"
+    },
+    {
+      "path": "hand-eye-info/calibration_board.json",
+      "sha256": "9041b5d50fa382609d383fae65fd2b2d2108167b07c881ca7de17463a5931499",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/hand-eye-info/calibration_board.json",
+      "source_sha256": "9041b5d50fa382609d383fae65fd2b2d2108167b07c881ca7de17463a5931499"
+    },
+    {
+      "path": "hand-eye-info/franka-orbbec-gemini305.json",
+      "sha256": "d9b60d1b8b5bb0c623377a54564a84c1f457b680ce8e8b294b836e593387638c",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/hand-eye-info/franka-orbbec-gemini305.json",
+      "source_sha256": "d9b60d1b8b5bb0c623377a54564a84c1f457b680ce8e8b294b836e593387638c"
+    },
+    {
+      "path": "hand-eye-info/franka-realsensed435i.json",
+      "sha256": "2c7f2a8c30c3c496fc287b8ce5a8b29af1b1143f8319bf3c561fb53e085b3aa5",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/hand-eye-info/franka-realsensed435i.json",
+      "source_sha256": "2c7f2a8c30c3c496fc287b8ce5a8b29af1b1143f8319bf3c561fb53e085b3aa5"
+    },
+    {
+      "path": "hand-eye-info/ur3-orbbec-gemini305.json",
+      "sha256": "c2b656cc4910beab8ad67696747b95ddf364643b03dbf40876b8923b364af5cf",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/hand-eye-info/ur3-orbbec-gemini305.json",
+      "source_sha256": "c2b656cc4910beab8ad67696747b95ddf364643b03dbf40876b8923b364af5cf"
+    },
+    {
+      "path": "hand-eye-info/ur3-realsensed435i.json",
+      "sha256": "0e93e9e536ffa8a72199f1e33bacad8526ae4418b109970ddb9d747d9dab1ba5",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/hand-eye-info/ur3-realsensed435i.json",
+      "source_sha256": "0e93e9e536ffa8a72199f1e33bacad8526ae4418b109970ddb9d747d9dab1ba5"
+    },
+    {
+      "path": "requirements-flexiv.txt",
+      "sha256": "86f90867d5159fdeaf10141c19c950f72982e0298a21f0857d3f89e557ae38f6",
+      "source": null,
+      "source_sha256": null
+    },
+    {
+      "path": "requirements-realsense.txt",
+      "sha256": "0dab5e0c60f746224dd18f74da03d8248dbb2b035d810282cfb451edf3949249",
+      "source": null,
+      "source_sha256": null
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "eea4eb931567b45ecd8b2ea3142f50da0fa9d20967bb50a587388b60fb870a07",
+      "source": null,
+      "source_sha256": null
+    },
+    {
+      "path": "robot_state.json",
+      "sha256": "e44b44b1b9b78c100694f227a44c1d74cc7f546c06c5c106a2dd9934f45c86df",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/robot_state.json",
+      "source_sha256": "e44b44b1b9b78c100694f227a44c1d74cc7f546c06c5c106a2dd9934f45c86df"
+    },
+    {
+      "path": "save_state.py",
+      "sha256": "1d50e9d04bc6e7dd41076f06c170f4cbaa0ef7074a5d50285a69b8188bf6722f",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/save_state.py",
+      "source_sha256": "923edbcd560ec6474f5367f1b78a3d5c674227d856058b792871c51f0ca3a08a"
+    },
+    {
+      "path": "temp/calib_result/image/check/025_exterior_detected_tags.png",
+      "sha256": "05ab03ce7250db3a8b163b4e8c7757890fdfa22e868a797bb8fdc3637b7dacf0",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/check/025_exterior_detected_tags.png",
+      "source_sha256": "05ab03ce7250db3a8b163b4e8c7757890fdfa22e868a797bb8fdc3637b7dacf0"
+    },
+    {
+      "path": "temp/calib_result/image/check/025_wrist_detected_tags.png",
+      "sha256": "decf3a9d2e2091affccb31539ce35bebcf3f8ebbad0e026403cdc510cb4da69a",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/check/025_wrist_detected_tags.png",
+      "source_sha256": "decf3a9d2e2091affccb31539ce35bebcf3f8ebbad0e026403cdc510cb4da69a"
+    },
+    {
+      "path": "temp/calib_result/image/check/exterior_sharpness_1280x720_20260823_235638.png",
+      "sha256": "ef2abf60d908ef41f6b2e140993c2ffea025b9b85d884caebadca1c7df569bbc",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/check/exterior_sharpness_1280x720_20260823_235638.png",
+      "source_sha256": "ef2abf60d908ef41f6b2e140993c2ffea025b9b85d884caebadca1c7df569bbc"
+    },
+    {
+      "path": "temp/calib_result/image/check/exterior_sharpness_1280x720_20260824_002113.png",
+      "sha256": "2746585c6cddc04205e3ca8de55b773a53bab685526e9ec3aa7e953c541ad1c9",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/check/exterior_sharpness_1280x720_20260824_002113.png",
+      "source_sha256": "2746585c6cddc04205e3ca8de55b773a53bab685526e9ec3aa7e953c541ad1c9"
+    },
+    {
+      "path": "temp/calib_result/image/check/exterior_sharpness_1280x720_20260824_002150.png",
+      "sha256": "1034662f5b2a31d04f9d3fd79d1adc01524762dc586478b5726e1293a130db8f",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/check/exterior_sharpness_1280x720_20260824_002150.png",
+      "source_sha256": "1034662f5b2a31d04f9d3fd79d1adc01524762dc586478b5726e1293a130db8f"
+    },
+    {
+      "path": "temp/calib_result/image/check/exterior_sharpness_1280x720_20260824_002306.png",
+      "sha256": "6c67c0a31baa6439929b15e29b34a28f2980401608d9556bdfb9c17bf9ddc4ce",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/check/exterior_sharpness_1280x720_20260824_002306.png",
+      "source_sha256": "6c67c0a31baa6439929b15e29b34a28f2980401608d9556bdfb9c17bf9ddc4ce"
+    },
+    {
+      "path": "temp/calib_result/image/check/exterior_sharpness_1280x720_20260824_004942.png",
+      "sha256": "fb890a4e5422deece24d30bdd541d17a0589a6a5a237b20015d0a613e07081e5",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/check/exterior_sharpness_1280x720_20260824_004942.png",
+      "source_sha256": "fb890a4e5422deece24d30bdd541d17a0589a6a5a237b20015d0a613e07081e5"
+    },
+    {
+      "path": "temp/calib_result/image/check/exterior_sharpness_1280x720_20260824_010430.png",
+      "sha256": "f5fdd55b0510b513e9597f99aea83317701c9bf5ac5513c027d28d440de24795",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/check/exterior_sharpness_1280x720_20260824_010430.png",
+      "source_sha256": "f5fdd55b0510b513e9597f99aea83317701c9bf5ac5513c027d28d440de24795"
+    },
+    {
+      "path": "temp/calib_result/image/check/exterior_sharpness_1280x720_latest.png",
+      "sha256": "f5fdd55b0510b513e9597f99aea83317701c9bf5ac5513c027d28d440de24795",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/check/exterior_sharpness_1280x720_latest.png",
+      "source_sha256": "f5fdd55b0510b513e9597f99aea83317701c9bf5ac5513c027d28d440de24795"
+    },
+    {
+      "path": "temp/calib_result/image/check/wrist_sharpness_1280x720_20260824_012215.png",
+      "sha256": "845e6015fd14a7cc41f4fbb5d58861f9b08b70e8dcd0f1e495a389df5cd5653a",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/check/wrist_sharpness_1280x720_20260824_012215.png",
+      "source_sha256": "845e6015fd14a7cc41f4fbb5d58861f9b08b70e8dcd0f1e495a389df5cd5653a"
+    },
+    {
+      "path": "temp/calib_result/image/check/wrist_sharpness_1280x720_20260824_012659.png",
+      "sha256": "3f9bdaf9706dc482c07667485498b0e1a1eb2d95bfd7cb0b0ef42190a78b76e4",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/check/wrist_sharpness_1280x720_20260824_012659.png",
+      "source_sha256": "3f9bdaf9706dc482c07667485498b0e1a1eb2d95bfd7cb0b0ef42190a78b76e4"
+    },
+    {
+      "path": "temp/calib_result/image/check/wrist_sharpness_1280x720_latest.png",
+      "sha256": "3f9bdaf9706dc482c07667485498b0e1a1eb2d95bfd7cb0b0ef42190a78b76e4",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/check/wrist_sharpness_1280x720_latest.png",
+      "source_sha256": "3f9bdaf9706dc482c07667485498b0e1a1eb2d95bfd7cb0b0ef42190a78b76e4"
+    },
+    {
+      "path": "temp/calib_result/image/exterior/025_exterior_922612070843.png",
+      "sha256": "f8ceb91ecf7b2fc9285af05a414584088d95e30c2123ba603c9015feb65f420b",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/exterior/025_exterior_922612070843.png",
+      "source_sha256": "f8ceb91ecf7b2fc9285af05a414584088d95e30c2123ba603c9015feb65f420b"
+    },
+    {
+      "path": "temp/calib_result/image/exterior/026_exterior_922612070843.png",
+      "sha256": "13568d37496223d29b06ecf3946e3eb078992fa5f8ed99ab32324be2d44ed2b0",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/exterior/026_exterior_922612070843.png",
+      "source_sha256": "13568d37496223d29b06ecf3946e3eb078992fa5f8ed99ab32324be2d44ed2b0"
+    },
+    {
+      "path": "temp/calib_result/image/exterior/027_exterior_922612070843.png",
+      "sha256": "1819726e054ab1828f3f55580a2b1b3ae2e77dc03a021536ffb3f548f608ff44",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/exterior/027_exterior_922612070843.png",
+      "source_sha256": "1819726e054ab1828f3f55580a2b1b3ae2e77dc03a021536ffb3f548f608ff44"
+    },
+    {
+      "path": "temp/calib_result/image/exterior/028_exterior_922612070843.png",
+      "sha256": "21c6740ffd620d00a4799ed7e6ea3be782515d564bf41bab9da78869aa1e3d72",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/exterior/028_exterior_922612070843.png",
+      "source_sha256": "21c6740ffd620d00a4799ed7e6ea3be782515d564bf41bab9da78869aa1e3d72"
+    },
+    {
+      "path": "temp/calib_result/image/exterior/029_exterior_922612070843.png",
+      "sha256": "bf63c8c0bfb4fdf8dd52d2b81af617bc82cbf3475295e08605de64c559c63eb6",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/exterior/029_exterior_922612070843.png",
+      "source_sha256": "bf63c8c0bfb4fdf8dd52d2b81af617bc82cbf3475295e08605de64c559c63eb6"
+    },
+    {
+      "path": "temp/calib_result/image/exterior/030_exterior_922612070843.png",
+      "sha256": "cddfdecbc62b719001cf3de7bd228a022029a7b6fbdcac4f5d4ac8d4e45db05c",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/exterior/030_exterior_922612070843.png",
+      "source_sha256": "cddfdecbc62b719001cf3de7bd228a022029a7b6fbdcac4f5d4ac8d4e45db05c"
+    },
+    {
+      "path": "temp/calib_result/image/exterior/031_exterior_922612070843.png",
+      "sha256": "3d676c8aa0cc7bd24f4cd2abefe9d6632d147c1feea21e45c5b5c5b31f4ba26d",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/exterior/031_exterior_922612070843.png",
+      "source_sha256": "3d676c8aa0cc7bd24f4cd2abefe9d6632d147c1feea21e45c5b5c5b31f4ba26d"
+    },
+    {
+      "path": "temp/calib_result/image/exterior/032_exterior_922612070843.png",
+      "sha256": "a8ff4037284e3cc1b614bf99fa32f9ece094fec05b531a523322a7e5473e1109",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/exterior/032_exterior_922612070843.png",
+      "source_sha256": "a8ff4037284e3cc1b614bf99fa32f9ece094fec05b531a523322a7e5473e1109"
+    },
+    {
+      "path": "temp/calib_result/image/exterior/033_exterior_922612070843.png",
+      "sha256": "87ae89c1a34dcaf98860c08d0180224ee681e15093cfde5523c3b4b38be56793",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/exterior/033_exterior_922612070843.png",
+      "source_sha256": "87ae89c1a34dcaf98860c08d0180224ee681e15093cfde5523c3b4b38be56793"
+    },
+    {
+      "path": "temp/calib_result/image/exterior/034_exterior_922612070843.png",
+      "sha256": "fee4099c961949cf17c30c2e1796725ff04a688a1921fcf92880e18e84fc7b68",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/exterior/034_exterior_922612070843.png",
+      "source_sha256": "fee4099c961949cf17c30c2e1796725ff04a688a1921fcf92880e18e84fc7b68"
+    },
+    {
+      "path": "temp/calib_result/image/exterior/035_exterior_922612070843.png",
+      "sha256": "b7b9d43206343a1f4c581b363455a46006f59e713c899c43c52719eb1ad00c22",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/exterior/035_exterior_922612070843.png",
+      "source_sha256": "b7b9d43206343a1f4c581b363455a46006f59e713c899c43c52719eb1ad00c22"
+    },
+    {
+      "path": "temp/calib_result/image/exterior/036_exterior_922612070843.png",
+      "sha256": "5d6080b6388c93e38deb3e220c009c7aa80fecc09ce26850e790446c9ff391e0",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/exterior/036_exterior_922612070843.png",
+      "source_sha256": "5d6080b6388c93e38deb3e220c009c7aa80fecc09ce26850e790446c9ff391e0"
+    },
+    {
+      "path": "temp/calib_result/image/exterior/037_exterior_922612070843.png",
+      "sha256": "8b70c27be676ecf22cd7ddadd9830f8047c99cae2c34a0dd6f46922d336c4c8b",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/exterior/037_exterior_922612070843.png",
+      "source_sha256": "8b70c27be676ecf22cd7ddadd9830f8047c99cae2c34a0dd6f46922d336c4c8b"
+    },
+    {
+      "path": "temp/calib_result/image/exterior/038_exterior_922612070843.png",
+      "sha256": "407581ff4a87f04fb1cb87eb87c7c6a3c38d74f016fd077c3e7ee8a14a41bca8",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/exterior/038_exterior_922612070843.png",
+      "source_sha256": "407581ff4a87f04fb1cb87eb87c7c6a3c38d74f016fd077c3e7ee8a14a41bca8"
+    },
+    {
+      "path": "temp/calib_result/image/exterior/039_exterior_922612070843.png",
+      "sha256": "7469e507e5f7475b8db6574f96deac29dd33fdc4ee71dc976110a6ee2019c707",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/exterior/039_exterior_922612070843.png",
+      "source_sha256": "7469e507e5f7475b8db6574f96deac29dd33fdc4ee71dc976110a6ee2019c707"
+    },
+    {
+      "path": "temp/calib_result/image/exterior/040_exterior_922612070843.png",
+      "sha256": "3adfd074860fe3df02e953d0ee559c7f6a721d2ab21f5ae1afb1955d3c79c2cd",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/exterior/040_exterior_922612070843.png",
+      "source_sha256": "3adfd074860fe3df02e953d0ee559c7f6a721d2ab21f5ae1afb1955d3c79c2cd"
+    },
+    {
+      "path": "temp/calib_result/image/exterior/041_exterior_922612070843.png",
+      "sha256": "36f93ef9b8738b5e9f631b10879943330cee4fb8175677a7acd3d8d69e1aa8eb",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/exterior/041_exterior_922612070843.png",
+      "source_sha256": "36f93ef9b8738b5e9f631b10879943330cee4fb8175677a7acd3d8d69e1aa8eb"
+    },
+    {
+      "path": "temp/calib_result/image/exterior/042_exterior_922612070843.png",
+      "sha256": "f85752106a7a6ad6fbcd35b36dccc49b4c67a9000a9ebe13bdb9971a37d29256",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/exterior/042_exterior_922612070843.png",
+      "source_sha256": "f85752106a7a6ad6fbcd35b36dccc49b4c67a9000a9ebe13bdb9971a37d29256"
+    },
+    {
+      "path": "temp/calib_result/image/exterior/043_exterior_922612070843.png",
+      "sha256": "1ccd36f0417817a3a51b8e10a8521669ff87d928aff5ed5f342d0983ef25a88e",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/exterior/043_exterior_922612070843.png",
+      "source_sha256": "1ccd36f0417817a3a51b8e10a8521669ff87d928aff5ed5f342d0983ef25a88e"
+    },
+    {
+      "path": "temp/calib_result/image/test/test_1.png",
+      "sha256": "9c3fd9bd735b50f2e18d70f10a2136546268fc816b067f3258ba41ada2cf4f23",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/test/test_1.png",
+      "source_sha256": "9c3fd9bd735b50f2e18d70f10a2136546268fc816b067f3258ba41ada2cf4f23"
+    },
+    {
+      "path": "temp/calib_result/image/test/test_2.png",
+      "sha256": "18dc1b349dadc224a5faadd71eeef4619fbb56490b24c11ed2c7129e9f7f7d6e",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/test/test_2.png",
+      "source_sha256": "18dc1b349dadc224a5faadd71eeef4619fbb56490b24c11ed2c7129e9f7f7d6e"
+    },
+    {
+      "path": "temp/calib_result/image/test/test_252943060794.png",
+      "sha256": "9c3fd9bd735b50f2e18d70f10a2136546268fc816b067f3258ba41ada2cf4f23",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/test/test_252943060794.png",
+      "source_sha256": "9c3fd9bd735b50f2e18d70f10a2136546268fc816b067f3258ba41ada2cf4f23"
+    },
+    {
+      "path": "temp/calib_result/image/test/test_923123023957.png",
+      "sha256": "18dc1b349dadc224a5faadd71eeef4619fbb56490b24c11ed2c7129e9f7f7d6e",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/test/test_923123023957.png",
+      "source_sha256": "18dc1b349dadc224a5faadd71eeef4619fbb56490b24c11ed2c7129e9f7f7d6e"
+    },
+    {
+      "path": "temp/calib_result/image/test/test_avf_0rgb_0.png",
+      "sha256": "d80a5d8bdebf75c0e410a16c4a980b056cae3e7f6127147f353fb305a3c6d6eb",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/test/test_avf_0rgb_0.png",
+      "source_sha256": "d80a5d8bdebf75c0e410a16c4a980b056cae3e7f6127147f353fb305a3c6d6eb"
+    },
+    {
+      "path": "temp/calib_result/image/test/test_avf_bgr0_0.png",
+      "sha256": "b644190f701a2e7d7b432eadf731b381ad63f379eb1d2301a3a06ac240abe808",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/test/test_avf_bgr0_0.png",
+      "source_sha256": "b644190f701a2e7d7b432eadf731b381ad63f379eb1d2301a3a06ac240abe808"
+    },
+    {
+      "path": "temp/calib_result/image/test/test_avf_bgr0_1.png",
+      "sha256": "10b10cea173c2e1162a63362ce703d92f6e7b77e49cb8eb32891583cffd1cb52",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/test/test_avf_bgr0_1.png",
+      "source_sha256": "10b10cea173c2e1162a63362ce703d92f6e7b77e49cb8eb32891583cffd1cb52"
+    },
+    {
+      "path": "temp/calib_result/image/test/test_depth_226523130989.png",
+      "sha256": "90aaf1c2dad4faabf90bd450b11c65c338f06fb6748e1dcabc3dfccf00d90e76",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/test/test_depth_226523130989.png",
+      "source_sha256": "90aaf1c2dad4faabf90bd450b11c65c338f06fb6748e1dcabc3dfccf00d90e76"
+    },
+    {
+      "path": "temp/calib_result/image/test/test_rgb_233722070710.png",
+      "sha256": "692736f6783ac27126103d5f9dacadd08e8bd70d24c3040724930b4065dc17f0",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/test/test_rgb_233722070710.png",
+      "source_sha256": "692736f6783ac27126103d5f9dacadd08e8bd70d24c3040724930b4065dc17f0"
+    },
+    {
+      "path": "temp/calib_result/image/test/test_rgb_233722070710.ppm",
+      "sha256": "e0294e7947ca0ab487d45ae8ce0c1515a2d288c964c6f1df222afe0a7c891be0",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/test/test_rgb_233722070710.ppm",
+      "source_sha256": "e0294e7947ca0ab487d45ae8ce0c1515a2d288c964c6f1df222afe0a7c891be0"
+    },
+    {
+      "path": "temp/calib_result/image/test/test_rgb_922612070843.png",
+      "sha256": "8cbeb98f490fe26af309613e7b9b24f0424358b9bc8f9c07fd3cb866a7075ba1",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/test/test_rgb_922612070843.png",
+      "source_sha256": "8cbeb98f490fe26af309613e7b9b24f0424358b9bc8f9c07fd3cb866a7075ba1"
+    },
+    {
+      "path": "temp/calib_result/image/test/test_rgb_922612070843.ppm",
+      "sha256": "3ec51e30f1c13c3cbb1f59219accf6f1c77a300177294e92d23045b6546633d9",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/test/test_rgb_922612070843.ppm",
+      "source_sha256": "3ec51e30f1c13c3cbb1f59219accf6f1c77a300177294e92d23045b6546633d9"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/000_wrist_233722070710.png",
+      "sha256": "7ea551849049a9ed09e1b5307f8c1bbfe0ac9ec56611cf167139818f2e11f0cd",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/000_wrist_233722070710.png",
+      "source_sha256": "7ea551849049a9ed09e1b5307f8c1bbfe0ac9ec56611cf167139818f2e11f0cd"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/001_wrist_233722070710.png",
+      "sha256": "b5594a9b8603f3df6a9c0c41503d150ead12d9142f4fc81d08795b14fbc8540d",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/001_wrist_233722070710.png",
+      "source_sha256": "b5594a9b8603f3df6a9c0c41503d150ead12d9142f4fc81d08795b14fbc8540d"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/002_wrist_233722070710.png",
+      "sha256": "7bb6ca3014e437206244bbe0ebca9eeb8328295b66245a38a3247963429404d9",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/002_wrist_233722070710.png",
+      "source_sha256": "7bb6ca3014e437206244bbe0ebca9eeb8328295b66245a38a3247963429404d9"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/003_wrist_233722070710.png",
+      "sha256": "06df49ba7cdfcd21af0dc1a6efda5782f6ecc2fc1655d0773d30f042f53abd2e",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/003_wrist_233722070710.png",
+      "source_sha256": "06df49ba7cdfcd21af0dc1a6efda5782f6ecc2fc1655d0773d30f042f53abd2e"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/004_wrist_233722070710.png",
+      "sha256": "7532f6aec72d7854c59365f4a31e34e7f882c17716b1c9865fdb905b4348df8f",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/004_wrist_233722070710.png",
+      "source_sha256": "7532f6aec72d7854c59365f4a31e34e7f882c17716b1c9865fdb905b4348df8f"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/005_wrist_233722070710.png",
+      "sha256": "35c414b8f381b93ac886da84af449b49d325f72c4bb3a70eb187af4eb2d1a6a2",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/005_wrist_233722070710.png",
+      "source_sha256": "35c414b8f381b93ac886da84af449b49d325f72c4bb3a70eb187af4eb2d1a6a2"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/006_wrist_233722070710.png",
+      "sha256": "3e20322ec68b447e0c995c591ad889c05c627d4255a2abf63b6ec3617a121347",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/006_wrist_233722070710.png",
+      "source_sha256": "3e20322ec68b447e0c995c591ad889c05c627d4255a2abf63b6ec3617a121347"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/007_wrist_233722070710.png",
+      "sha256": "8f036e798d53c1aa66bf5913892239e57929ae6493f1203f9c4c330a2bd52082",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/007_wrist_233722070710.png",
+      "source_sha256": "8f036e798d53c1aa66bf5913892239e57929ae6493f1203f9c4c330a2bd52082"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/008_wrist_233722070710.png",
+      "sha256": "fdc4f04d9d4e6b3f916da59ed668966fcaee1a4e4bcbbcc84dfd9e2a4febb366",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/008_wrist_233722070710.png",
+      "source_sha256": "fdc4f04d9d4e6b3f916da59ed668966fcaee1a4e4bcbbcc84dfd9e2a4febb366"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/009_wrist_233722070710.png",
+      "sha256": "dd85790ef9e6c500ae8f0fc751e8ff18dd9648d9ec74f8438181fd68f4d528ae",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/009_wrist_233722070710.png",
+      "source_sha256": "dd85790ef9e6c500ae8f0fc751e8ff18dd9648d9ec74f8438181fd68f4d528ae"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/010_wrist_233722070710.png",
+      "sha256": "f35259cef4034c4ad90ce0209be457630e89567d93f44659fdadc848fbb87b21",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/010_wrist_233722070710.png",
+      "source_sha256": "f35259cef4034c4ad90ce0209be457630e89567d93f44659fdadc848fbb87b21"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/011_wrist_233722070710.png",
+      "sha256": "1ec949f0d981be676df8e00d7f06fb4345135f0913956c86f98e865405bfa3d0",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/011_wrist_233722070710.png",
+      "source_sha256": "1ec949f0d981be676df8e00d7f06fb4345135f0913956c86f98e865405bfa3d0"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/012_wrist_233722070710.png",
+      "sha256": "031b915e8bc505f6a4a2838643f77a9c34e01d8e89e9d2bff88272ced2279ecb",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/012_wrist_233722070710.png",
+      "source_sha256": "031b915e8bc505f6a4a2838643f77a9c34e01d8e89e9d2bff88272ced2279ecb"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/013_wrist_233722070710.png",
+      "sha256": "7bb07fb986c7210c94c1df97f04a29049a7ee8bb34a70c0ebc8cec7771f2da32",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/013_wrist_233722070710.png",
+      "source_sha256": "7bb07fb986c7210c94c1df97f04a29049a7ee8bb34a70c0ebc8cec7771f2da32"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/014_wrist_233722070710.png",
+      "sha256": "668ee2d90184484f57fdeb8621ab13bdf435c9539cf7c3e722919e510b28a3e0",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/014_wrist_233722070710.png",
+      "source_sha256": "668ee2d90184484f57fdeb8621ab13bdf435c9539cf7c3e722919e510b28a3e0"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/015_wrist_233722070710.png",
+      "sha256": "5518447b34fa12bdffe1a8f8907de6d5d666936c25212df747da56b438d7f533",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/015_wrist_233722070710.png",
+      "source_sha256": "5518447b34fa12bdffe1a8f8907de6d5d666936c25212df747da56b438d7f533"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/016_wrist_233722070710.png",
+      "sha256": "2431c6c618e5d066646712bda2a3a562d561a090b13c7e6a345f4e7131b7cd46",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/016_wrist_233722070710.png",
+      "source_sha256": "2431c6c618e5d066646712bda2a3a562d561a090b13c7e6a345f4e7131b7cd46"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/017_wrist_233722070710.png",
+      "sha256": "78e9becca3070178db9493a3a1db51a5c56bbbc1ce0b032f129ebf771f2750a3",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/017_wrist_233722070710.png",
+      "source_sha256": "78e9becca3070178db9493a3a1db51a5c56bbbc1ce0b032f129ebf771f2750a3"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/018_wrist_233722070710.png",
+      "sha256": "bef996bc1fb4daf5d4e5ccb71406c90e44044d5b817e24509d4fc9cbad2ff1ae",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/018_wrist_233722070710.png",
+      "source_sha256": "bef996bc1fb4daf5d4e5ccb71406c90e44044d5b817e24509d4fc9cbad2ff1ae"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/019_wrist_233722070710.png",
+      "sha256": "b3d156aa44a84f3b907cd67d5139a8b26d127e741d879c9130f746ed3bc27752",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/019_wrist_233722070710.png",
+      "source_sha256": "b3d156aa44a84f3b907cd67d5139a8b26d127e741d879c9130f746ed3bc27752"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/020_wrist_233722070710.png",
+      "sha256": "26c2e5931b9e5372ccf0eea02d7b3ef29e247bd22ec37c691dd811b0e2f52430",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/020_wrist_233722070710.png",
+      "source_sha256": "26c2e5931b9e5372ccf0eea02d7b3ef29e247bd22ec37c691dd811b0e2f52430"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/021_wrist_233722070710.png",
+      "sha256": "b9a13e36654c75a69c0296594e69932ed38c787e8824ff06f00ab57838a925d1",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/021_wrist_233722070710.png",
+      "source_sha256": "b9a13e36654c75a69c0296594e69932ed38c787e8824ff06f00ab57838a925d1"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/022_wrist_233722070710.png",
+      "sha256": "e3d7f2e1363a9c489883228106c185ade62b9eacde8e6ed54e1d2c71d9c55663",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/022_wrist_233722070710.png",
+      "source_sha256": "e3d7f2e1363a9c489883228106c185ade62b9eacde8e6ed54e1d2c71d9c55663"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/023_wrist_233722070710.png",
+      "sha256": "f36dd4f7362216442b52924d3b27b600c41f2397a5507ee0ae2c48ace7cd6849",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/023_wrist_233722070710.png",
+      "source_sha256": "f36dd4f7362216442b52924d3b27b600c41f2397a5507ee0ae2c48ace7cd6849"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/024_wrist_233722070710.png",
+      "sha256": "1a550537fc256c50b836b2a4d7d7ab71b9f839e08ae91193fcc2f35c89c6d1a0",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/024_wrist_233722070710.png",
+      "source_sha256": "1a550537fc256c50b836b2a4d7d7ab71b9f839e08ae91193fcc2f35c89c6d1a0"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/025_wrist_233722070710.png",
+      "sha256": "9825a14814de4da71ae176904cb606cfb7cfb7edd8cbdfb8c95175c3cf76c64f",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/025_wrist_233722070710.png",
+      "source_sha256": "9825a14814de4da71ae176904cb606cfb7cfb7edd8cbdfb8c95175c3cf76c64f"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/026_wrist_233722070710.png",
+      "sha256": "8ce63ae8161d03fa3ebe09d8e2bd9e5531869ce74cdc10367ccd7befb5230198",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/026_wrist_233722070710.png",
+      "source_sha256": "8ce63ae8161d03fa3ebe09d8e2bd9e5531869ce74cdc10367ccd7befb5230198"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/027_wrist_233722070710.png",
+      "sha256": "775e9d2897c73a6610fbbd17f5b5073f4ec6063b92777d13196a1eae473589fa",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/027_wrist_233722070710.png",
+      "source_sha256": "775e9d2897c73a6610fbbd17f5b5073f4ec6063b92777d13196a1eae473589fa"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/028_wrist_233722070710.png",
+      "sha256": "138e90f01f322e4854a1ddbd58459b9bb362b2b1f10ce3f994dee70e4c6c2ebb",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/028_wrist_233722070710.png",
+      "source_sha256": "138e90f01f322e4854a1ddbd58459b9bb362b2b1f10ce3f994dee70e4c6c2ebb"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/029_wrist_233722070710.png",
+      "sha256": "948e8cae49e10282311df53fa4c0c91eb2bac88c1f94dad2f9e252759ee7382f",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/029_wrist_233722070710.png",
+      "source_sha256": "948e8cae49e10282311df53fa4c0c91eb2bac88c1f94dad2f9e252759ee7382f"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/030_wrist_233722070710.png",
+      "sha256": "de1476a4b865a71619ceeca61d2bbc3c225d7e0b0b939b1c191aea69dff8dec7",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/030_wrist_233722070710.png",
+      "source_sha256": "de1476a4b865a71619ceeca61d2bbc3c225d7e0b0b939b1c191aea69dff8dec7"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/031_wrist_233722070710.png",
+      "sha256": "0cf269e103e0ca90ef70e20f18780acce6809c12bef3088ca5c651a97489680c",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/031_wrist_233722070710.png",
+      "source_sha256": "0cf269e103e0ca90ef70e20f18780acce6809c12bef3088ca5c651a97489680c"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/032_wrist_233722070710.png",
+      "sha256": "a85f17e3fa3d650a6a240ed4c419bdb2a0a11e53f75c5a03b1d5ce67d8609f6c",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/032_wrist_233722070710.png",
+      "source_sha256": "a85f17e3fa3d650a6a240ed4c419bdb2a0a11e53f75c5a03b1d5ce67d8609f6c"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/033_wrist_233722070710.png",
+      "sha256": "6a9ff3b4b457e7d6af29670b37f314c7d2f857ea2d6ff1594c9e69a76baa0f45",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/033_wrist_233722070710.png",
+      "source_sha256": "6a9ff3b4b457e7d6af29670b37f314c7d2f857ea2d6ff1594c9e69a76baa0f45"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/034_wrist_233722070710.png",
+      "sha256": "81ca3e5c042fc065b904f420e6d9e1ea829325ad54da70f368288645c1561c92",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/034_wrist_233722070710.png",
+      "source_sha256": "81ca3e5c042fc065b904f420e6d9e1ea829325ad54da70f368288645c1561c92"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/035_wrist_233722070710.png",
+      "sha256": "917fb7fc3b1592e55445a51822895e215c51ee7138f967fd9a1761a73763c6e6",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/035_wrist_233722070710.png",
+      "source_sha256": "917fb7fc3b1592e55445a51822895e215c51ee7138f967fd9a1761a73763c6e6"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/036_wrist_233722070710.png",
+      "sha256": "b384db2ba0e32fab7f5f08058529ca33c553a8049189280143a4f657e2a7a0d8",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/036_wrist_233722070710.png",
+      "source_sha256": "b384db2ba0e32fab7f5f08058529ca33c553a8049189280143a4f657e2a7a0d8"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/037_wrist_233722070710.png",
+      "sha256": "be8118008f01b57c6efa28a4ac814dcb9a723aee411858a29a423af059b4a1dd",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/037_wrist_233722070710.png",
+      "source_sha256": "be8118008f01b57c6efa28a4ac814dcb9a723aee411858a29a423af059b4a1dd"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/038_wrist_233722070710.png",
+      "sha256": "f0c6ceaef543cfdd1411407c649bf1b15d98e8b11fd6dc4c14df265b230615ed",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/038_wrist_233722070710.png",
+      "source_sha256": "f0c6ceaef543cfdd1411407c649bf1b15d98e8b11fd6dc4c14df265b230615ed"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/039_wrist_233722070710.png",
+      "sha256": "b690390a020d956d10effef018226017f0147170c046851ded8f2e25b72e33f5",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/039_wrist_233722070710.png",
+      "source_sha256": "b690390a020d956d10effef018226017f0147170c046851ded8f2e25b72e33f5"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/040_wrist_233722070710.png",
+      "sha256": "ef354a87f5aafdff935b33acd128e20b7ba329fda80fe7da4085ebbbeb678ff5",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/040_wrist_233722070710.png",
+      "source_sha256": "ef354a87f5aafdff935b33acd128e20b7ba329fda80fe7da4085ebbbeb678ff5"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/041_wrist_233722070710.png",
+      "sha256": "d61fed7bf61e276dfb81cc55a56c1cd4d7a52ccc02bc07c3cc81985584b9e2ea",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/041_wrist_233722070710.png",
+      "source_sha256": "d61fed7bf61e276dfb81cc55a56c1cd4d7a52ccc02bc07c3cc81985584b9e2ea"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/042_wrist_233722070710.png",
+      "sha256": "1e6c566788c3774c6745cd7a313ab3bb431de92368c0b5f9b628be147f39d7ea",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/042_wrist_233722070710.png",
+      "source_sha256": "1e6c566788c3774c6745cd7a313ab3bb431de92368c0b5f9b628be147f39d7ea"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/043_wrist_233722070710.png",
+      "sha256": "5dfb3abdf3e87d8908838103b7fa2f4ac7a5656cfaf06b8525d887e994655639",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/043_wrist_233722070710.png",
+      "source_sha256": "5dfb3abdf3e87d8908838103b7fa2f4ac7a5656cfaf06b8525d887e994655639"
+    },
+    {
+      "path": "temp/calib_result/image/wrist_tcp/044_wrist_233722070710.png",
+      "sha256": "eed80de4e0809e7850ac6e987c228d6c2782376eca6ac1d9d70b8f6c6a1eff54",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/image/wrist_tcp/044_wrist_233722070710.png",
+      "source_sha256": "eed80de4e0809e7850ac6e987c228d6c2782376eca6ac1d9d70b8f6c6a1eff54"
+    },
+    {
+      "path": "temp/calib_result/parameter/exterior_to_base_aprilgrid.yaml",
+      "sha256": "41a967af14467bd7fc478b9194a02139e71789f48da3680baf84573d7fd5c1bd",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/exterior_to_base_aprilgrid.yaml",
+      "source_sha256": "41a967af14467bd7fc478b9194a02139e71789f48da3680baf84573d7fd5c1bd"
+    },
+    {
+      "path": "temp/calib_result/parameter/exterior_to_base_aprilgrid_strict.yaml",
+      "sha256": "9c8addb16123a05869a60b50a98947f6d87eb487ca64d04026ecf337b819a812",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/exterior_to_base_aprilgrid_strict.yaml",
+      "source_sha256": "9c8addb16123a05869a60b50a98947f6d87eb487ca64d04026ecf337b819a812"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_000.json",
+      "sha256": "f9f92fbe86c427b601689c5a6b9600317d46bc5a795fb88a31fbeeadc60bd2a3",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_000.json",
+      "source_sha256": "f9f92fbe86c427b601689c5a6b9600317d46bc5a795fb88a31fbeeadc60bd2a3"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_001.json",
+      "sha256": "cd70c2610f6e1ca2ebda7a1253099d48ceaa4009c3d071f2541debcbe988d63e",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_001.json",
+      "source_sha256": "cd70c2610f6e1ca2ebda7a1253099d48ceaa4009c3d071f2541debcbe988d63e"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_002.json",
+      "sha256": "28a8828142edd78ca26af7c92de403d2402c4920c4d52b110f4a03a78115dbe5",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_002.json",
+      "source_sha256": "28a8828142edd78ca26af7c92de403d2402c4920c4d52b110f4a03a78115dbe5"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_003.json",
+      "sha256": "43f6fd88208205eb82de2a24dab281163aba31e7e1e03579012dc396c3102659",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_003.json",
+      "source_sha256": "43f6fd88208205eb82de2a24dab281163aba31e7e1e03579012dc396c3102659"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_004.json",
+      "sha256": "638c7cd71b9af8d51864484bd15d7b1168cd89bca96faad7e67f3cff41598160",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_004.json",
+      "source_sha256": "638c7cd71b9af8d51864484bd15d7b1168cd89bca96faad7e67f3cff41598160"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_005.json",
+      "sha256": "9e7ccef7fc809a815f7bdbf3ee1c8ec7f8755b2242b695320ddfd673e5aae8c3",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_005.json",
+      "source_sha256": "9e7ccef7fc809a815f7bdbf3ee1c8ec7f8755b2242b695320ddfd673e5aae8c3"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_006.json",
+      "sha256": "9bf9c76a68bf569de1431b2636019584df5bae751a6dc4edbd3aaae9fb67a787",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_006.json",
+      "source_sha256": "9bf9c76a68bf569de1431b2636019584df5bae751a6dc4edbd3aaae9fb67a787"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_007.json",
+      "sha256": "aa0ac2badf116dfdafd48124e78b864087d4a1b636d577bc33accb882a3829d0",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_007.json",
+      "source_sha256": "aa0ac2badf116dfdafd48124e78b864087d4a1b636d577bc33accb882a3829d0"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_008.json",
+      "sha256": "9a25cc951769d06183f600fc46a04b6c631266d8e08695b381f6bb231b7d097b",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_008.json",
+      "source_sha256": "9a25cc951769d06183f600fc46a04b6c631266d8e08695b381f6bb231b7d097b"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_009.json",
+      "sha256": "d25eba29cb950acbb816409f8e0b55bc2cd3d3d88c6cfb07495fcb3a989e7817",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_009.json",
+      "source_sha256": "d25eba29cb950acbb816409f8e0b55bc2cd3d3d88c6cfb07495fcb3a989e7817"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_010.json",
+      "sha256": "c8940c57bfc20d2bd6d5bd1578a490b993edbc3b3fe4c2e483d2e2605851ffa6",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_010.json",
+      "source_sha256": "c8940c57bfc20d2bd6d5bd1578a490b993edbc3b3fe4c2e483d2e2605851ffa6"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_011.json",
+      "sha256": "07cccd8120be6ca90dd6274912d98ed537fecea0780d1ad886fcee881664b82b",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_011.json",
+      "source_sha256": "07cccd8120be6ca90dd6274912d98ed537fecea0780d1ad886fcee881664b82b"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_012.json",
+      "sha256": "aa71afd1e6d73c06eeadd7ba1f70b6d020d764fc6309d67556ae6a21726cda2b",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_012.json",
+      "source_sha256": "aa71afd1e6d73c06eeadd7ba1f70b6d020d764fc6309d67556ae6a21726cda2b"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_013.json",
+      "sha256": "e45b8018ca576b81db8adc45f35160a5309e8e36e77affdf0dd2d6df93f5bfc6",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_013.json",
+      "source_sha256": "e45b8018ca576b81db8adc45f35160a5309e8e36e77affdf0dd2d6df93f5bfc6"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_014.json",
+      "sha256": "c058896c13eb0c7aa43777e303b82824163aeeeb0d0ae8aa30b8ed157e816272",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_014.json",
+      "source_sha256": "c058896c13eb0c7aa43777e303b82824163aeeeb0d0ae8aa30b8ed157e816272"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_015.json",
+      "sha256": "774097b2b44233956a7334f1262ebd5ab1b301406da2bc8d915acdd0f39482ad",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_015.json",
+      "source_sha256": "774097b2b44233956a7334f1262ebd5ab1b301406da2bc8d915acdd0f39482ad"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_016.json",
+      "sha256": "c0813eb6c2292d9c7e2d51ccf2fa71bbe5f2eeef930c03b4a51adc7703679f5b",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_016.json",
+      "source_sha256": "c0813eb6c2292d9c7e2d51ccf2fa71bbe5f2eeef930c03b4a51adc7703679f5b"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_017.json",
+      "sha256": "39e4988fbc810c7631a7116b9c51b9981ff74b09511cd3f334790dadea6c3c5e",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_017.json",
+      "source_sha256": "39e4988fbc810c7631a7116b9c51b9981ff74b09511cd3f334790dadea6c3c5e"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_018.json",
+      "sha256": "9d6467734e5413ad146a59f71ee8a87c3865fc93c72844e023930f85416fdb84",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_018.json",
+      "source_sha256": "9d6467734e5413ad146a59f71ee8a87c3865fc93c72844e023930f85416fdb84"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_019.json",
+      "sha256": "03d8e49ac252c9868b2d51ee7a842d6c5b85ae330a013c531467d1cebdd877fb",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_019.json",
+      "source_sha256": "03d8e49ac252c9868b2d51ee7a842d6c5b85ae330a013c531467d1cebdd877fb"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_020.json",
+      "sha256": "eda57820251c91c438ef365832429da083b030af69df500be431b2aa246850cd",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_020.json",
+      "source_sha256": "eda57820251c91c438ef365832429da083b030af69df500be431b2aa246850cd"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_021.json",
+      "sha256": "ed6e7b010b7a8af9d718367feccc63f7d83a6c94ce03e825fd4a40f83c9001ba",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_021.json",
+      "source_sha256": "ed6e7b010b7a8af9d718367feccc63f7d83a6c94ce03e825fd4a40f83c9001ba"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_022.json",
+      "sha256": "8fd67b58726e269ee5fe52989f6e8523dbfd3a4910e433f3c2c603e39ba3447a",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_022.json",
+      "source_sha256": "8fd67b58726e269ee5fe52989f6e8523dbfd3a4910e433f3c2c603e39ba3447a"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_023.json",
+      "sha256": "2c3789427acb56a2f4e5749f2049c282a1e358c0eb285db23cd89fb1d354f3eb",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_023.json",
+      "source_sha256": "2c3789427acb56a2f4e5749f2049c282a1e358c0eb285db23cd89fb1d354f3eb"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_024.json",
+      "sha256": "73396ccf05637e07cec269be5c367a18fbcceba9805104422cea3b0db6070cb3",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_024.json",
+      "source_sha256": "73396ccf05637e07cec269be5c367a18fbcceba9805104422cea3b0db6070cb3"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_025.json",
+      "sha256": "cb4f9a372eeced15f4c5b5c0e930f943657799672d389fcdab42ade9bb0bb332",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_025.json",
+      "source_sha256": "cb4f9a372eeced15f4c5b5c0e930f943657799672d389fcdab42ade9bb0bb332"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_026.json",
+      "sha256": "fa5f1ee997937c459f6da05c4e1793719a4c41859c503a744a52808e9e988f25",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_026.json",
+      "source_sha256": "fa5f1ee997937c459f6da05c4e1793719a4c41859c503a744a52808e9e988f25"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_027.json",
+      "sha256": "0df3c753bdd9f55411f7cd0ebf50da355c4f64bc50b1db1e8ad49bc15668b060",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_027.json",
+      "source_sha256": "0df3c753bdd9f55411f7cd0ebf50da355c4f64bc50b1db1e8ad49bc15668b060"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_028.json",
+      "sha256": "3e6eb041cf87ebd818624e39e329faaca8e21c3b7b0887972d310cc82e2c26d8",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_028.json",
+      "source_sha256": "3e6eb041cf87ebd818624e39e329faaca8e21c3b7b0887972d310cc82e2c26d8"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_029.json",
+      "sha256": "9e433f63cb92040b811e13e73bd848d9f5dc42cf2ad18170ffbc422f822395f5",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_029.json",
+      "source_sha256": "9e433f63cb92040b811e13e73bd848d9f5dc42cf2ad18170ffbc422f822395f5"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_030.json",
+      "sha256": "652eb7f0761159c969e9971f9c0076db3ba18e399dd9ae3d7f671e2bea2f49c4",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_030.json",
+      "source_sha256": "652eb7f0761159c969e9971f9c0076db3ba18e399dd9ae3d7f671e2bea2f49c4"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_031.json",
+      "sha256": "0576daba7d8914c986588430a4c1893a83f16b8acb39eeeffd1e2d5750b77100",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_031.json",
+      "source_sha256": "0576daba7d8914c986588430a4c1893a83f16b8acb39eeeffd1e2d5750b77100"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_032.json",
+      "sha256": "abb444b65bf590373d3488bb57ce19c47a45c2c1e77649b77ef151ec5e92834a",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_032.json",
+      "source_sha256": "abb444b65bf590373d3488bb57ce19c47a45c2c1e77649b77ef151ec5e92834a"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_033.json",
+      "sha256": "94f77fabb5bdc779c5a09bbcf5794e21afebe35cd158b6309b93c89bb981ba1f",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_033.json",
+      "source_sha256": "94f77fabb5bdc779c5a09bbcf5794e21afebe35cd158b6309b93c89bb981ba1f"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_034.json",
+      "sha256": "504aa313a98468b6f6dac5a46af3b8bcf76df8a0873bd42196016ec8b001ef5a",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_034.json",
+      "source_sha256": "504aa313a98468b6f6dac5a46af3b8bcf76df8a0873bd42196016ec8b001ef5a"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_035.json",
+      "sha256": "9f304983c014e1a6ead4c2118500d00d8bf08f3f99d78db7b8fa87e6343ed2e5",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_035.json",
+      "source_sha256": "9f304983c014e1a6ead4c2118500d00d8bf08f3f99d78db7b8fa87e6343ed2e5"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_036.json",
+      "sha256": "e848593acdcb20125dd2734f2f97015989df5d9d35bc687940f11e61a6a21db0",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_036.json",
+      "source_sha256": "e848593acdcb20125dd2734f2f97015989df5d9d35bc687940f11e61a6a21db0"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_037.json",
+      "sha256": "3b8882d2b5255e98533800fee1978f3c791d7707ae2a96ff15dedca4ba1d80a9",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_037.json",
+      "source_sha256": "3b8882d2b5255e98533800fee1978f3c791d7707ae2a96ff15dedca4ba1d80a9"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_038.json",
+      "sha256": "0ccdd62e7b94c3f0edf7031790426e6c69568c72930357a88e6b7f8c828d7e49",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_038.json",
+      "source_sha256": "0ccdd62e7b94c3f0edf7031790426e6c69568c72930357a88e6b7f8c828d7e49"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_039.json",
+      "sha256": "db9ff38e0f07273af90f0d2b19aa9516aebfe2aa93f7dedc1bffdf3ede8d9431",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_039.json",
+      "source_sha256": "db9ff38e0f07273af90f0d2b19aa9516aebfe2aa93f7dedc1bffdf3ede8d9431"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_040.json",
+      "sha256": "0ec6b8b55107b5591af3bdf88f18624bd4ebefd072e8a7961fa1919708d8cf80",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_040.json",
+      "source_sha256": "0ec6b8b55107b5591af3bdf88f18624bd4ebefd072e8a7961fa1919708d8cf80"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_041.json",
+      "sha256": "07091d3f5c0a277acf30568b0dbd1edc799f0c3dd8c5c6e9a6f5213227330a68",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_041.json",
+      "source_sha256": "07091d3f5c0a277acf30568b0dbd1edc799f0c3dd8c5c6e9a6f5213227330a68"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_042.json",
+      "sha256": "888ab75f1905232de0adb7f64651a17002208a70b1693b8e0c705dfac9dcb6cf",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_042.json",
+      "source_sha256": "888ab75f1905232de0adb7f64651a17002208a70b1693b8e0c705dfac9dcb6cf"
+    },
+    {
+      "path": "temp/calib_result/parameter/sample_043.json",
+      "sha256": "7e52a12da5121e685ddd2309183db925c8702f23f64da320a8b02ad15f8e0189",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/sample_043.json",
+      "source_sha256": "7e52a12da5121e685ddd2309183db925c8702f23f64da320a8b02ad15f8e0189"
+    },
+    {
+      "path": "temp/calib_result/parameter/wrist_handeye_aprilgrid.yaml",
+      "sha256": "6caa24c30e36af99523a004cfcd90dfcdd599d1b0932d78abfdc03e9d982a2c2",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/calib_result/parameter/wrist_handeye_aprilgrid.yaml",
+      "source_sha256": "6caa24c30e36af99523a004cfcd90dfcdd599d1b0932d78abfdc03e9d982a2c2"
+    },
+    {
+      "path": "temp/ur3-orbbec-gemini305/image_000.png",
+      "sha256": "df74bedbc01c77b328b62acf0044307e2d26e0ea4d58a8f89c17d6a8a6d886ec",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/ur3-orbbec-gemini305/image_000.png",
+      "source_sha256": "df74bedbc01c77b328b62acf0044307e2d26e0ea4d58a8f89c17d6a8a6d886ec"
+    },
+    {
+      "path": "temp/ur3-orbbec-gemini305/image_001.png",
+      "sha256": "3063020b1a4895ba895a45231ac21b6011f2e00790285ecfb24a0e254f345e46",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/ur3-orbbec-gemini305/image_001.png",
+      "source_sha256": "3063020b1a4895ba895a45231ac21b6011f2e00790285ecfb24a0e254f345e46"
+    },
+    {
+      "path": "temp/ur3-orbbec-gemini305/image_002.png",
+      "sha256": "b192242f0f5672d0fdc8e6d5c52e766259a97980ce653c920fd1932a203ed16e",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/ur3-orbbec-gemini305/image_002.png",
+      "source_sha256": "b192242f0f5672d0fdc8e6d5c52e766259a97980ce653c920fd1932a203ed16e"
+    },
+    {
+      "path": "temp/ur3-orbbec-gemini305/image_003.png",
+      "sha256": "1943aa7bcba6b1a0751c2d7126d076b9a3ccd4bfca8754cd48767e4df0aa10e2",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/ur3-orbbec-gemini305/image_003.png",
+      "source_sha256": "1943aa7bcba6b1a0751c2d7126d076b9a3ccd4bfca8754cd48767e4df0aa10e2"
+    },
+    {
+      "path": "temp/ur3-orbbec-gemini305/image_004.png",
+      "sha256": "6aaa3a8847af45ab396144c78b9fdc0579f80a98240561fba3ae17efe03c282f",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/ur3-orbbec-gemini305/image_004.png",
+      "source_sha256": "6aaa3a8847af45ab396144c78b9fdc0579f80a98240561fba3ae17efe03c282f"
+    },
+    {
+      "path": "temp/ur3-orbbec-gemini305/image_005.png",
+      "sha256": "11b580c281803c3b9488019b09885817156c7db4d364f001590d4fd03a29010c",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/ur3-orbbec-gemini305/image_005.png",
+      "source_sha256": "11b580c281803c3b9488019b09885817156c7db4d364f001590d4fd03a29010c"
+    },
+    {
+      "path": "temp/ur3-orbbec-gemini305/image_006.png",
+      "sha256": "e5711bf65e0332e88a214146cbf244695b9a1cfd5abdf0c777103095bfdbacda",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/ur3-orbbec-gemini305/image_006.png",
+      "source_sha256": "e5711bf65e0332e88a214146cbf244695b9a1cfd5abdf0c777103095bfdbacda"
+    },
+    {
+      "path": "temp/ur3-orbbec-gemini305/image_007.png",
+      "sha256": "99e21c04933ab7e441f5a0bd24bb891c2bfbcbdf821ef6a97dc4031f5e1eb504",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/ur3-orbbec-gemini305/image_007.png",
+      "source_sha256": "99e21c04933ab7e441f5a0bd24bb891c2bfbcbdf821ef6a97dc4031f5e1eb504"
+    },
+    {
+      "path": "temp/ur3-orbbec-gemini305/image_008.png",
+      "sha256": "3203c8133ae9318afe62d6e3a4400ffa4aea587a2b99d174db4503cbd0b1fda1",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/ur3-orbbec-gemini305/image_008.png",
+      "source_sha256": "3203c8133ae9318afe62d6e3a4400ffa4aea587a2b99d174db4503cbd0b1fda1"
+    },
+    {
+      "path": "temp/ur3-orbbec-gemini305/image_009.png",
+      "sha256": "b8a022625c57fe05f3b63ac0de149acc96baf289e7f85367d35cdac80555e8e3",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/ur3-orbbec-gemini305/image_009.png",
+      "source_sha256": "b8a022625c57fe05f3b63ac0de149acc96baf289e7f85367d35cdac80555e8e3"
+    },
+    {
+      "path": "temp/ur3-orbbec-gemini305/image_010.png",
+      "sha256": "2807299c31c589402586b9a826db3dcc5c6b71d821f6293c5027f5ab968b309c",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/ur3-orbbec-gemini305/image_010.png",
+      "source_sha256": "2807299c31c589402586b9a826db3dcc5c6b71d821f6293c5027f5ab968b309c"
+    },
+    {
+      "path": "temp/ur3-orbbec-gemini305/pose_000.json",
+      "sha256": "e700c7ba85e04340fedbfc8a1095ae0d65f6f6cbd09a493f9f0f07292b0780bd",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/ur3-orbbec-gemini305/pose_000.json",
+      "source_sha256": "e700c7ba85e04340fedbfc8a1095ae0d65f6f6cbd09a493f9f0f07292b0780bd"
+    },
+    {
+      "path": "temp/ur3-orbbec-gemini305/pose_001.json",
+      "sha256": "1e0f90cb8a12c112e8ce45d111ac5e0a1a5302a16e92159a6e5c9ec085d6b9df",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/ur3-orbbec-gemini305/pose_001.json",
+      "source_sha256": "1e0f90cb8a12c112e8ce45d111ac5e0a1a5302a16e92159a6e5c9ec085d6b9df"
+    },
+    {
+      "path": "temp/ur3-orbbec-gemini305/pose_002.json",
+      "sha256": "fb1856e43d0a1caad3c8fdca6a36c275ad7d4a929314baf50e549187ae5725fc",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/ur3-orbbec-gemini305/pose_002.json",
+      "source_sha256": "fb1856e43d0a1caad3c8fdca6a36c275ad7d4a929314baf50e549187ae5725fc"
+    },
+    {
+      "path": "temp/ur3-orbbec-gemini305/pose_003.json",
+      "sha256": "f5c330d781c610e4bbad1bd0fb993a34adb61a94e505e2c9cd8f4275a3c6816e",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/ur3-orbbec-gemini305/pose_003.json",
+      "source_sha256": "f5c330d781c610e4bbad1bd0fb993a34adb61a94e505e2c9cd8f4275a3c6816e"
+    },
+    {
+      "path": "temp/ur3-orbbec-gemini305/pose_004.json",
+      "sha256": "cc7edf6f1dc8fcaade6d007bab07664ccada94f7404fe869a42107f69548432c",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/ur3-orbbec-gemini305/pose_004.json",
+      "source_sha256": "cc7edf6f1dc8fcaade6d007bab07664ccada94f7404fe869a42107f69548432c"
+    },
+    {
+      "path": "temp/ur3-orbbec-gemini305/pose_005.json",
+      "sha256": "ce5fee41e288f141be7e635fac9a124430eef1434e17eeb0a54506f0184c0a50",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/ur3-orbbec-gemini305/pose_005.json",
+      "source_sha256": "ce5fee41e288f141be7e635fac9a124430eef1434e17eeb0a54506f0184c0a50"
+    },
+    {
+      "path": "temp/ur3-orbbec-gemini305/pose_006.json",
+      "sha256": "7e001beec8792eceda93708ce95d665056d4f442040b39a0a6a0362d39c2139b",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/ur3-orbbec-gemini305/pose_006.json",
+      "source_sha256": "7e001beec8792eceda93708ce95d665056d4f442040b39a0a6a0362d39c2139b"
+    },
+    {
+      "path": "temp/ur3-orbbec-gemini305/pose_007.json",
+      "sha256": "140b4eb80c00e8295f12956447f4b08785fd9d80a008c61918c9d78d9dcd3473",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/ur3-orbbec-gemini305/pose_007.json",
+      "source_sha256": "140b4eb80c00e8295f12956447f4b08785fd9d80a008c61918c9d78d9dcd3473"
+    },
+    {
+      "path": "temp/ur3-orbbec-gemini305/pose_008.json",
+      "sha256": "7d5fd83777701aaf3cc15438e7b7c4270b70b7f6dac9e69cf41edbdac62c33ac",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/ur3-orbbec-gemini305/pose_008.json",
+      "source_sha256": "7d5fd83777701aaf3cc15438e7b7c4270b70b7f6dac9e69cf41edbdac62c33ac"
+    },
+    {
+      "path": "temp/ur3-orbbec-gemini305/pose_009.json",
+      "sha256": "023c6c87a918b34f65d9d9df81707a829f7254c2b93b3faebed72003234d329e",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/ur3-orbbec-gemini305/pose_009.json",
+      "source_sha256": "023c6c87a918b34f65d9d9df81707a829f7254c2b93b3faebed72003234d329e"
+    },
+    {
+      "path": "temp/ur3-orbbec-gemini305/pose_010.json",
+      "sha256": "6770b86af1f36e5648318f5c0d300c46255a4ed98310fed084844e99684b2503",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/temp/ur3-orbbec-gemini305/pose_010.json",
+      "source_sha256": "6770b86af1f36e5648318f5c0d300c46255a4ed98310fed084844e99684b2503"
+    },
+    {
+      "path": "tests/test_calibration.py",
+      "sha256": "c4cfedc852d6da71bcbc5b981d072694f89feaa8b422f1c6cfe24fe863f0fd58",
+      "source": null,
+      "source_sha256": null
+    },
+    {
+      "path": "third_party/pyorbbecsdk/OrbbecSDKConfig.md",
+      "sha256": "a185d3c3292ae6c337a16afdb3ed3d76e302bee9359f2f6f7280ece70d607ac9",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/third_party/pyorbbecsdk/OrbbecSDKConfig.md",
+      "source_sha256": "a185d3c3292ae6c337a16afdb3ed3d76e302bee9359f2f6f7280ece70d607ac9"
+    },
+    {
+      "path": "third_party/pyorbbecsdk/OrbbecSDKConfig.xml",
+      "sha256": "b316d046896fdd4dfc06bf7fe2089d005bfdf05cc1ca80a045c9ebcd20abf6fd",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/third_party/pyorbbecsdk/OrbbecSDKConfig.xml",
+      "source_sha256": "b316d046896fdd4dfc06bf7fe2089d005bfdf05cc1ca80a045c9ebcd20abf6fd"
+    },
+    {
+      "path": "third_party/pyorbbecsdk/__init__.py",
+      "sha256": "3feb34d40d38bd9bf65d488d7b2a4b951b03baa26946b9218673239a3e11f261",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/third_party/pyorbbecsdk/__init__.py",
+      "source_sha256": "3feb34d40d38bd9bf65d488d7b2a4b951b03baa26946b9218673239a3e11f261"
+    },
+    {
+      "path": "third_party/pyorbbecsdk/__init__.pyi",
+      "sha256": "43fef6b66e70c4f304c33fb37103e5d1471e7140e543a1516193d3aff85c8f44",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/third_party/pyorbbecsdk/__init__.pyi",
+      "source_sha256": "43fef6b66e70c4f304c33fb37103e5d1471e7140e543a1516193d3aff85c8f44"
+    },
+    {
+      "path": "third_party/pyorbbecsdk/config/OrbbecSDKConfig.md",
+      "sha256": "a185d3c3292ae6c337a16afdb3ed3d76e302bee9359f2f6f7280ece70d607ac9",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/third_party/pyorbbecsdk/config/OrbbecSDKConfig.md",
+      "source_sha256": "a185d3c3292ae6c337a16afdb3ed3d76e302bee9359f2f6f7280ece70d607ac9"
+    },
+    {
+      "path": "third_party/pyorbbecsdk/config/OrbbecSDKConfig.xml",
+      "sha256": "b316d046896fdd4dfc06bf7fe2089d005bfdf05cc1ca80a045c9ebcd20abf6fd",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/third_party/pyorbbecsdk/config/OrbbecSDKConfig.xml",
+      "source_sha256": "b316d046896fdd4dfc06bf7fe2089d005bfdf05cc1ca80a045c9ebcd20abf6fd"
+    },
+    {
+      "path": "third_party/pyorbbecsdk/config/firmware_compatibility_pid.json",
+      "sha256": "ecec51b03b31c60c161d46ebe54403cd641c29dff8b97a37699e297ae130cf2b",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/third_party/pyorbbecsdk/config/firmware_compatibility_pid.json",
+      "source_sha256": "ecec51b03b31c60c161d46ebe54403cd641c29dff8b97a37699e297ae130cf2b"
+    },
+    {
+      "path": "third_party/pyorbbecsdk/config/multi_device_sync_config.json",
+      "sha256": "dc8b6fd3b2abd5e3165d8c7f8097a34a6f3d7c2c45276508ab23e1a85b7e7963",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/third_party/pyorbbecsdk/config/multi_device_sync_config.json",
+      "source_sha256": "dc8b6fd3b2abd5e3165d8c7f8097a34a6f3d7c2c45276508ab23e1a85b7e7963"
+    },
+    {
+      "path": "third_party/pyorbbecsdk/extensions/depthengine/libdepthengine.so",
+      "sha256": "3ce4071478bc1253a6c860a2aafc7ca3b63b86ce2e7b856145451f88ac28226c",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/third_party/pyorbbecsdk/extensions/depthengine/libdepthengine.so",
+      "source_sha256": "3ce4071478bc1253a6c860a2aafc7ca3b63b86ce2e7b856145451f88ac28226c"
+    },
+    {
+      "path": "third_party/pyorbbecsdk/extensions/depthengine/libdepthengine.so.2.0",
+      "sha256": "3ce4071478bc1253a6c860a2aafc7ca3b63b86ce2e7b856145451f88ac28226c",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/third_party/pyorbbecsdk/extensions/depthengine/libdepthengine.so.2.0",
+      "source_sha256": "3ce4071478bc1253a6c860a2aafc7ca3b63b86ce2e7b856145451f88ac28226c"
+    },
+    {
+      "path": "third_party/pyorbbecsdk/extensions/filters/libFilterProcessor.so",
+      "sha256": "5ef5e76a2821243a3d97cf674d79a79a5b4049f2318864b8fab3d5954fcd9b40",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/third_party/pyorbbecsdk/extensions/filters/libFilterProcessor.so",
+      "source_sha256": "5ef5e76a2821243a3d97cf674d79a79a5b4049f2318864b8fab3d5954fcd9b40"
+    },
+    {
+      "path": "third_party/pyorbbecsdk/extensions/filters/libob_priv_filter.so",
+      "sha256": "891a8f1e5c487ad7f9ac65f8f434bbbb9fbc42826853c38b8ba8604aeb20fde2",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/third_party/pyorbbecsdk/extensions/filters/libob_priv_filter.so",
+      "source_sha256": "891a8f1e5c487ad7f9ac65f8f434bbbb9fbc42826853c38b8ba8604aeb20fde2"
+    },
+    {
+      "path": "third_party/pyorbbecsdk/extensions/firmwareupdater/libfirmwareupdater.so",
+      "sha256": "e176919b17fe8ccf90d67649e7acc4e366c0f00a709c59c056c96e9c998ea638",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/third_party/pyorbbecsdk/extensions/firmwareupdater/libfirmwareupdater.so",
+      "source_sha256": "e176919b17fe8ccf90d67649e7acc4e366c0f00a709c59c056c96e9c998ea638"
+    },
+    {
+      "path": "third_party/pyorbbecsdk/extensions/frameprocessor/libob_frame_processor.so",
+      "sha256": "4f68a0d89e6c6a4aeb2afec190eff9d61c55dc7e2355d282fbb34a3530dd1d0b",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/third_party/pyorbbecsdk/extensions/frameprocessor/libob_frame_processor.so",
+      "source_sha256": "4f68a0d89e6c6a4aeb2afec190eff9d61c55dc7e2355d282fbb34a3530dd1d0b"
+    },
+    {
+      "path": "third_party/pyorbbecsdk/libOrbbecSDK.so",
+      "sha256": "96df94751c3fc7dc72a95b75d40a5a89a768a03767de8e197ab4cde9a8a89b28",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/third_party/pyorbbecsdk/libOrbbecSDK.so",
+      "source_sha256": "96df94751c3fc7dc72a95b75d40a5a89a768a03767de8e197ab4cde9a8a89b28"
+    },
+    {
+      "path": "third_party/pyorbbecsdk/libOrbbecSDK.so.2",
+      "sha256": "96df94751c3fc7dc72a95b75d40a5a89a768a03767de8e197ab4cde9a8a89b28",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/third_party/pyorbbecsdk/libOrbbecSDK.so.2",
+      "source_sha256": "96df94751c3fc7dc72a95b75d40a5a89a768a03767de8e197ab4cde9a8a89b28"
+    },
+    {
+      "path": "third_party/pyorbbecsdk/libOrbbecSDK.so.2.8.6",
+      "sha256": "96df94751c3fc7dc72a95b75d40a5a89a768a03767de8e197ab4cde9a8a89b28",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/third_party/pyorbbecsdk/libOrbbecSDK.so.2.8.6",
+      "source_sha256": "96df94751c3fc7dc72a95b75d40a5a89a768a03767de8e197ab4cde9a8a89b28"
+    },
+    {
+      "path": "third_party/pyorbbecsdk/pyorbbecsdk.cpython-310-x86_64-linux-gnu.so",
+      "sha256": "38a87362644a34a73e64247624c7235e724c5c7f2b49ac6ca127bdf92e7a6232",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/third_party/pyorbbecsdk/pyorbbecsdk.cpython-310-x86_64-linux-gnu.so",
+      "source_sha256": "38a87362644a34a73e64247624c7235e724c5c7f2b49ac6ca127bdf92e7a6232"
+    },
+    {
+      "path": "third_party/pyorbbecsdk/pyorbbecsdk.pyi",
+      "sha256": "e7ea1873dbe641ef18ba865cfdf9fcb66792f4c2743e238afea000c81c6d6f6d",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/third_party/pyorbbecsdk/pyorbbecsdk.pyi",
+      "source_sha256": "e7ea1873dbe641ef18ba865cfdf9fcb66792f4c2743e238afea000c81c6d6f6d"
+    },
+    {
+      "path": "third_party/pyorbbecsdk/shared/99-obsensor-libusb.rules",
+      "sha256": "6d6c11e4ad46f5976f4220f733c39c07b7ef469fffa0aa8d75ae7cb4e0385847",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/third_party/pyorbbecsdk/shared/99-obsensor-libusb.rules",
+      "source_sha256": "6d6c11e4ad46f5976f4220f733c39c07b7ef469fffa0aa8d75ae7cb4e0385847"
+    },
+    {
+      "path": "third_party/pyorbbecsdk/shared/install_udev_rules.sh",
+      "sha256": "7c074d794fed03316781f1ae03289a755efe173d5cf24adf2f43a23c59e8ba6b",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/third_party/pyorbbecsdk/shared/install_udev_rules.sh",
+      "source_sha256": "7c074d794fed03316781f1ae03289a755efe173d5cf24adf2f43a23c59e8ba6b"
+    },
+    {
+      "path": "third_party/pyorbbecsdk/shared/setup_env.py",
+      "sha256": "e8664d251075d8880f0e0bfee9797be765f4bb926f6071b49f30c9854a2c0855",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/third_party/pyorbbecsdk/shared/setup_env.py",
+      "source_sha256": "e8664d251075d8880f0e0bfee9797be765f4bb926f6071b49f30c9854a2c0855"
+    },
+    {
+      "path": "utils.py",
+      "sha256": "9ba4a03af0f097da48169678e12dca2c6e6e50ad7140e93548c8f97d7a2e6d3f",
+      "source": "/home/yjk/Documents/Projects/VLMasAM/hand-eye-caliberation/utils.py",
+      "source_sha256": "41c629190a9f15afc2e930108f63ac1f770a4cac071ad039f99e2036b008bd28"
+    },
+    {
+      "path": "verification/orbbec-gemini305.json",
+      "sha256": "1b3136143e22e94f878a95e96b904672131e49f964fa763a9a2303cdc4cacb56",
+      "source": null,
+      "source_sha256": null
+    },
+    {
+      "path": "verification/orbbec-gemini305.log",
+      "sha256": "158abf09bceda87e3ff1a2e1112fb909e82ab308463ed1c3730edb9a644e40cf",
+      "source": null,
+      "source_sha256": null
+    },
+    {
+      "path": "verification/orbbec-gemini305_backup_5coeff.json",
+      "sha256": "9534af382f184e8b309ae9c6465fca6e0424c62ffaa9a08c64d6346407b67822",
+      "source": null,
+      "source_sha256": null
+    },
+    {
+      "path": "verification/orbbec-gemini305_backup_5coeff.log",
+      "sha256": "b3161a39ba69092057a516c62f16703bc655160ed47e506522c67dfda5ef737b",
+      "source": null,
+      "source_sha256": null
+    },
+    {
+      "path": "verification/realsense-d435i.json",
+      "sha256": "e690989fbad3d23158feae8ae2c51b859790ea86460edef0c8552726f2a3d464",
+      "source": null,
+      "source_sha256": null
+    },
+    {
+      "path": "verification/realsense-d435i.log",
+      "sha256": "c3b219d75843101976ac560cd4b1062306cdb2bc24d53fa0966119799731aff0",
+      "source": null,
+      "source_sha256": null
+    },
+    {
+      "path": "verification/ur3-orbbec-gemini305.json",
+      "sha256": "7fde3bd65615341ee244fdbd761875e01fb669f29070b4d3bc66185a023d23f5",
+      "source": null,
+      "source_sha256": null
+    },
+    {
+      "path": "verification/ur3-orbbec-gemini305.log",
+      "sha256": "33e3c5e38b325000a8568823047aaa5f814d81719e3983daaca491b5c43321ab",
+      "source": null,
+      "source_sha256": null
+    }
+  ]
+}

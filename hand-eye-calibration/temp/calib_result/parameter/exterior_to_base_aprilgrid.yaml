@@ -1,0 +1,145 @@
+stage: exterior_eye_to_hand
+valid_samples: 17
+used_samples:
+- sample: sample_025.json
+  wrist_tags: 20
+  exterior_tags: 31
+  wrist_reprojection_rmse_px: 0.9748431444168091
+  exterior_reprojection_rmse_px: 0.6135053038597107
+- sample: sample_026.json
+  wrist_tags: 10
+  exterior_tags: 35
+  wrist_reprojection_rmse_px: 0.7428616881370544
+  exterior_reprojection_rmse_px: 0.7111117243766785
+- sample: sample_027.json
+  wrist_tags: 29
+  exterior_tags: 28
+  wrist_reprojection_rmse_px: 0.9033640623092651
+  exterior_reprojection_rmse_px: 0.6742880344390869
+- sample: sample_028.json
+  wrist_tags: 8
+  exterior_tags: 33
+  wrist_reprojection_rmse_px: 0.5472835898399353
+  exterior_reprojection_rmse_px: 0.6067928671836853
+- sample: sample_030.json
+  wrist_tags: 13
+  exterior_tags: 26
+  wrist_reprojection_rmse_px: 0.7885575294494629
+  exterior_reprojection_rmse_px: 0.7743875980377197
+- sample: sample_031.json
+  wrist_tags: 17
+  exterior_tags: 27
+  wrist_reprojection_rmse_px: 1.0086878538131714
+  exterior_reprojection_rmse_px: 0.6977992653846741
+- sample: sample_032.json
+  wrist_tags: 16
+  exterior_tags: 30
+  wrist_reprojection_rmse_px: 0.9730699062347412
+  exterior_reprojection_rmse_px: 0.6808940172195435
+- sample: sample_034.json
+  wrist_tags: 11
+  exterior_tags: 25
+  wrist_reprojection_rmse_px: 1.7217435836791992
+  exterior_reprojection_rmse_px: 0.5744788646697998
+- sample: sample_035.json
+  wrist_tags: 28
+  exterior_tags: 35
+  wrist_reprojection_rmse_px: 0.9530877470970154
+  exterior_reprojection_rmse_px: 0.6754370331764221
+- sample: sample_036.json
+  wrist_tags: 26
+  exterior_tags: 21
+  wrist_reprojection_rmse_px: 0.9671761393547058
+  exterior_reprojection_rmse_px: 0.7274311184883118
+- sample: sample_037.json
+  wrist_tags: 27
+  exterior_tags: 12
+  wrist_reprojection_rmse_px: 0.9949096441268921
+  exterior_reprojection_rmse_px: 0.5247223973274231
+- sample: sample_038.json
+  wrist_tags: 21
+  exterior_tags: 32
+  wrist_reprojection_rmse_px: 0.9518626928329468
+  exterior_reprojection_rmse_px: 0.6006139516830444
+- sample: sample_039.json
+  wrist_tags: 30
+  exterior_tags: 35
+  wrist_reprojection_rmse_px: 1.0632505416870117
+  exterior_reprojection_rmse_px: 0.6985329985618591
+- sample: sample_040.json
+  wrist_tags: 28
+  exterior_tags: 30
+  wrist_reprojection_rmse_px: 1.2158104181289673
+  exterior_reprojection_rmse_px: 0.5782679319381714
+- sample: sample_041.json
+  wrist_tags: 35
+  exterior_tags: 23
+  wrist_reprojection_rmse_px: 1.0136827230453491
+  exterior_reprojection_rmse_px: 0.5178539752960205
+- sample: sample_042.json
+  wrist_tags: 32
+  exterior_tags: 23
+  wrist_reprojection_rmse_px: 0.9660403728485107
+  exterior_reprojection_rmse_px: 0.497609406709671
+- sample: sample_043.json
+  wrist_tags: 19
+  exterior_tags: 9
+  wrist_reprojection_rmse_px: 0.8399636745452881
+  exterior_reprojection_rmse_px: 0.6877446174621582
+board:
+  type: AprilTag Grid
+  family: tag36h11
+  grid_cols: 7
+  grid_rows: 5
+  tag_size_m: 0.03
+  gap_m: 0.005
+  pitch_m: 0.034999999999999996
+  start_id: 0
+  id_order: row-major
+wrist_result: /Users/shujie/realsense-calib/calib_result/parameter/wrist_handeye_aprilgrid.yaml
+conventions:
+  T_base_exterior_camera: maps exterior camera coordinates into robot base coordinates
+  T_exterior_camera_base: inverse of T_base_exterior_camera
+T_base_exterior_camera:
+- - 0.9928301691051826
+  - 0.017654611080824015
+  - -0.11822254447506439
+  - 0.02264199614064677
+- - 0.11901028278718587
+  - -0.23843135592801634
+  - 0.9638397382870465
+  - -1.4075970739682242
+- - -0.01117174585674879
+  - -0.9709988688036217
+  - -0.23882292368321664
+  - 0.44526943109519757
+- - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+T_exterior_camera_base:
+- - 0.9928301691051826
+  - 0.11901028278718587
+  - -0.01117174585674879
+  - 0.15001330588815118
+- - 0.017654611080824015
+  - -0.23843135592801634
+  - -0.9709988688036217
+  - 0.09634109932376038
+- - -0.11822254447506439
+  - 0.9638397382870465
+  - -0.23882292368321664
+  - 1.465715337143805
+- - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+sample_consistency:
+  translation_error_m:
+    mean: 0.014397380939745715
+    max: 0.03480354845035739
+    std: 0.008277489555280838
+  rotation_error_deg:
+    mean: 1.122436770719439
+    max: 3.3104635490980736
+    std: 0.7405822796289189

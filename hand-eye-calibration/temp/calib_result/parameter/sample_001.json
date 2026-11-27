@@ -1,0 +1,125 @@
+{
+  "sample_index": 1,
+  "time": 1787510697.242607,
+  "mode": "wrist",
+  "board": {
+    "type": "AprilTag Grid",
+    "family": "tag36h11",
+    "grid_cols": 7,
+    "grid_rows": 5,
+    "tag_size_m": 0.03,
+    "gap_m": 0.005,
+    "pitch_m": 0.035,
+    "start_id": 0,
+    "id_order": "row-major"
+  },
+  "robot": {
+    "host": "192.168.1.120",
+    "time": 1787510689.1446111,
+    "controller_time": 35024.08,
+    "tcp_pose_xyz_rotvec": [
+      -0.003139462563214082,
+      -0.39706594374632886,
+      0.2658191668531439,
+      0.1449665723503393,
+      2.7927853470922552,
+      -0.035645859490147806
+    ],
+    "q_actual": [
+      1.0710560083389282,
+      -0.8130047957049769,
+      -0.11719304720033819,
+      -0.511123005543844,
+      -1.249190632496969,
+      -0.4163778463946741
+    ],
+    "T_base_tcp": [
+      [
+        -0.9359209529220286,
+        0.10478077628977103,
+        0.3362632284411053,
+        -0.003139462563214082
+      ],
+      [
+        0.09616421465417069,
+        0.9944693954155631,
+        -0.042226359087071556,
+        -0.39706594374632886
+      ],
+      [
+        -0.3388280001733454,
+        -0.007184044955084887,
+        -0.940820905271888,
+        0.2658191668531439
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "color_controls": {
+    "auto_exposure": "off",
+    "exposure": 400.0,
+    "gain": 64.0,
+    "auto_white_balance": "keep",
+    "white_balance": null,
+    "sharpness": null,
+    "warmup_frames": 30
+  },
+  "images": {
+    "wrist": {
+      "serial": "233722070710",
+      "path": "/Users/shujie/realsense-calib/calib_result/image/001_wrist_233722070710.png",
+      "capture": {
+        "serial": "233722070710",
+        "stream": "color",
+        "requested_width": 1280,
+        "requested_height": 720,
+        "requested_fps": 15,
+        "intrinsics": {
+          "width": 1280,
+          "height": 720,
+          "fx": 912.0767822,
+          "fy": 911.93573,
+          "ppx": 640.9543457,
+          "ppy": 383.7375793,
+          "model": "inverse_brown_conrady",
+          "coeffs": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "aprilgrid_detection": {
+        "family": "tag36h11",
+        "grid_cols": 7,
+        "grid_rows": 5,
+        "tag_size_m": 0.03,
+        "gap_m": 0.005,
+        "pitch_m": 0.034999999999999996,
+        "tag_count": 6,
+        "corner_count": 24,
+        "ids": [
+          15,
+          14,
+          8,
+          7,
+          1,
+          0
+        ],
+        "ignored_ids": [],
+        "image_size": [
+          1280,
+          720
+        ],
+        "pnp_ok": false
+      }
+    }
+  }
+}

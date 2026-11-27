@@ -1,0 +1,156 @@
+{
+  "historical_results": [
+    {
+      "path": "hand-eye-info/franka-orbbec-gemini305.json",
+      "transform_keys": [
+        "T_gripper_to_camera"
+      ],
+      "method": "HORAUD",
+      "samples": 9,
+      "metadata": {
+        "rot_err_deg": 0.43386141286733926,
+        "trans_err_m": 0.006660902068397904
+      }
+    },
+    {
+      "path": "hand-eye-info/franka-realsensed435i.json",
+      "transform_keys": [
+        "T_gripper_to_camera"
+      ],
+      "method": "DANIILIDIS",
+      "samples": 10,
+      "metadata": {
+        "rot_err_deg": 1.121993584598736,
+        "trans_err_m": 0.008003966182323035
+      }
+    },
+    {
+      "path": "hand-eye-info/ur3-orbbec-gemini305.json",
+      "transform_keys": [
+        "T_gripper_to_camera"
+      ],
+      "method": "DANIILIDIS",
+      "samples": 11,
+      "metadata": {
+        "rot_err_deg": 0.0789064762515737,
+        "trans_err_m": 0.004975542314912434
+      }
+    },
+    {
+      "path": "hand-eye-info/ur3-realsensed435i.json",
+      "transform_keys": [
+        "T_gripper_to_camera"
+      ],
+      "method": "PARK",
+      "samples": 23,
+      "metadata": {
+        "rot_err_deg": 0.9539282902399426,
+        "trans_err_m": 0.0031568149593418347
+      }
+    },
+    {
+      "path": "temp/calib_result/parameter/exterior_to_base_aprilgrid.yaml",
+      "transform_keys": [
+        "T_base_exterior_camera",
+        "T_exterior_camera_base"
+      ],
+      "method": null,
+      "samples": 17,
+      "metadata": {
+        "stage": "exterior_eye_to_hand",
+        "conventions": {
+          "T_base_exterior_camera": "maps exterior camera coordinates into robot base coordinates",
+          "T_exterior_camera_base": "inverse of T_base_exterior_camera"
+        }
+      }
+    },
+    {
+      "path": "temp/calib_result/parameter/exterior_to_base_aprilgrid_strict.yaml",
+      "transform_keys": [
+        "T_base_exterior_camera",
+        "T_exterior_camera_base"
+      ],
+      "method": null,
+      "samples": 9,
+      "metadata": {
+        "stage": "exterior_eye_to_hand",
+        "conventions": {
+          "T_base_exterior_camera": "maps exterior camera coordinates into robot base coordinates",
+          "T_exterior_camera_base": "inverse of T_base_exterior_camera"
+        }
+      }
+    },
+    {
+      "path": "temp/calib_result/parameter/wrist_handeye_aprilgrid.yaml",
+      "transform_keys": [
+        "T_tcp_wrist_camera",
+        "T_wrist_camera_tcp",
+        "T_base_board_mean"
+      ],
+      "method": "park",
+      "samples": 23,
+      "metadata": {
+        "stage": "wrist_eye_in_hand",
+        "fixed_board_consistency": {
+          "translation_error_m": {
+            "mean": 0.0031568149593418347,
+            "max": 0.00906609743349166,
+            "std": 0.0018999908621045753
+          },
+          "rotation_error_deg": {
+            "mean": 0.9539282902399426,
+            "max": 2.760941255185259,
+            "std": 0.5464208277672181
+          }
+        },
+        "conventions": {
+          "T_base_tcp": "UR realtime Tool vector actual, active TCP pose in robot base",
+          "T_wrist_board": "AprilGrid board frame in wrist camera frame from solvePnP",
+          "result": "T_tcp_wrist_camera maps wrist camera coordinates into active TCP coordinates"
+        }
+      }
+    }
+  ],
+  "datasets": [
+    {
+      "path": "captures/flexiv-orbbec-gemini305",
+      "image_pose_pairs": 0,
+      "total_files": 0
+    },
+    {
+      "path": "captures/orbbec-gemini305",
+      "image_pose_pairs": 9,
+      "total_files": 18
+    },
+    {
+      "path": "captures/orbbec-gemini305_backup_5coeff",
+      "image_pose_pairs": 9,
+      "total_files": 18
+    },
+    {
+      "path": "captures/realsense-d435i",
+      "image_pose_pairs": 10,
+      "total_files": 20
+    },
+    {
+      "path": "captures/ur3-orbbec-gemini305",
+      "image_pose_pairs": 11,
+      "total_files": 22
+    },
+    {
+      "path": "temp/calib_result",
+      "image_pose_pairs": 0,
+      "total_files": 135
+    },
+    {
+      "path": "temp/ur3-orbbec-gemini305",
+      "image_pose_pairs": 11,
+      "total_files": 22
+    }
+  ],
+  "notes": [
+    "No Flexiv calibration results exist in the source.",
+    "Historical files kept unchanged.",
+    "temp sample format differs from captures/pose format."
+  ]
+}
