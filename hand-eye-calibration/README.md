@@ -2,7 +2,10 @@
 
 从 VLMasAM 的 `hand-eye-caliberation/` 提取，原始标定结果和数据保持字节不变。
 现场采集使用相邻 `../flexiv_control/` 的 Flexiv RDK 1.7 后端；离线求解可读取历史 Franka / UR3 数据。
-本目录目前没有 Flexiv 标定结果；其他机械臂的结果不能作为 Flexiv 的外参。
+
+## Flexiv Rizon 4 + Robotiq 2F-85 + Orbbec Gemini 305
+
+[查看这套硬件的标定矩阵、原始采样和 TCP 参考](flexiv-rizon4-robotiq-2f85-orbbec-gemini305/)。
 
 ## 文件
 
@@ -12,7 +15,7 @@
 - `camera_interface.py`：RealSense、Orbbec 等相机后端。
 - `calibration_io.py`：新旧标定结果的明确方向读取。
 - `hand-eye-info/`：4 个历史手眼 JSON 结果和标定板参数。
-- `captures/`：约 47 MB 图像/位姿及 5 畸变系数历史备份；空 Flexiv 目录保留。
+- `captures/`：历史图像与位姿备份，以及 2026 年 11 月 27 日的 Flexiv 腕部标定采样。
 - `temp/`：约 97 MB 历史采集资料，含腕部手眼、固定相机普通/严格筛选结果 3 个 YAML。
 - `robot_state.json`：历史状态快照，不代表当前机器人状态。
 - `third_party/pyorbbecsdk/`：从原项目复制的 Linux x86_64 CPython 3.10 Orbbec 运行库、配置及扩展。
@@ -99,4 +102,4 @@ python -m unittest discover -s tests -v
 
 包含矩阵方向兼容、无效旋转拒绝、新采样格式、参考系混用拒绝、只读连接参数，以及已知外参的合成手眼求解。
 4 组 captures 数据已复算到 verification/；其中 5 畸变系数备份残差较大，仅保留作历史资料。
-所有实机连接、相机取流和实际标定精度仍需现场验证。本次未运行机器人或相机采集。
+上述离线测试与历史数据复算用于验证求解和读取逻辑。不同安装与 TCP 下的实际标定精度需在现场验证。
