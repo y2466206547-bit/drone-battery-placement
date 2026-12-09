@@ -1,4 +1,4 @@
-# 新手眼标定
+# New hand-eye calibration
 
 这是 2026-11-27 在 Flexiv Rizon 4、Robotiq 2F-85 和 Orbbec Gemini 305 上采集的腕部手眼标定，迁移自提交 `fe3b107`。结果只对应当时的相机安装和 TCP（沿法兰 Z 轴偏移 150 mm），不能直接当作其他装配的外参。
 
