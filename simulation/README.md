@@ -2,18 +2,20 @@
 
 这是无人机自动换电项目的仿真源码入口，和实机控制、手眼标定、实机 LfD 并列。它包含 Isaac Sim 的完整换电流程，以及用于训练、比较和验证局部插入策略的实验代码。历史候选、正式通过版本和失败反例保留原步骤编号；此目录不是新增实验步骤。
 
-| 目录 | 内容 |
-| --- | --- |
-| [control/](control/) | 完整换电主程序 `pick_place_ik.py`、数值 IK、物理抓取、碰撞和位置—力混合/导纳控制，含步骤 0–20 的阶段版本和诊断 |
-| [vision/](vision/) | 单腕部 RGB-D、标定与时序门、盒口定位、视觉残差；步骤 21–24、28 |
-| [lfd/](lfd/) | 仿真示教采样、行为克隆、shadow 评估、受限学习闭环与泛化；步骤 25–26、30.3–30.4 |
-| [reinforcement_learning/environment/](reinforcement_learning/environment/) | 步骤 30.2 的局部插入环境、专家轨迹生成与 Isaac 校准 |
-| [reinforcement_learning/sac/](reinforcement_learning/sac/) | 步骤 30.5–30.6：从零训练 SAC、LfD 初始化、示教回放、训练及评估 |
-| [reinforcement_learning/qdr/](reinforcement_learning/qdr/) | 步骤 31.1–31.5：示教 critic/replay、Q-filter、训练、消融与封存评估代码 |
-| [reinforcement_learning/isaac_integration/](reinforcement_learning/isaac_integration/) | 步骤 30.7：有界视觉—力觉学习输出与完整换电控制的集成 |
-| [validation/](validation/) | 步骤 27、29、30.8–30.9 的安全、系统鲁棒性和统一比较，以及 31.7 只读证据整理 |
-| [asset_tools/](asset_tools/) | 仿真模型转换、资产检查、夹爪展开 URDF 构建 |
-| [history/](history/) | 原始步骤 0–14 和结果归档中留存的早期仿真快照 |
+第一次阅读，可以先看完整换电主程序，再按「先看哪个文件」进入想了解的部分。下面的链接用于阅读源码；要执行脚本，请先看下方的校验与运行说明。
+
+| 目录 | 内容 | 先看哪个文件 |
+| --- | --- | --- |
+| [control/](control/) | 完整换电、数值 IK、物理抓取、碰撞和位置—力混合/导纳控制；早期步骤 0–14 原始快照另见 `history/` | [换电主程序](control/pick_place_ik.py) · [位置—力混合控制阶段](control/steps/stage_06_hybrid_force_position_insertion.py) |
+| [vision/](vision/) | 单腕部 RGB-D、标定与时序门、盒口定位、视觉残差；步骤 21–24、28 | [腕部视觉基线](vision/steps/stage_07_eye_in_hand_visual_preentry.py) · [步骤 28.8 采用版本](vision/steps/experiments/step_28_8_quality_residual_preentry_adopted.py) |
+| [lfd/](lfd/) | 仿真示教采样、行为克隆、旁路评估、受限学习闭环与泛化；步骤 25–26、30.3–30.4 | [行为克隆训练](lfd/tools/train_step_25_3_behavior_cloning.py) · [泛化 LfD 模型](lfd/steps/step_30_3_generalized_lfd.py) · [训练入口](lfd/tools/train_step_30_3_generalized_lfd.py) |
+| [reinforcement_learning/environment/](reinforcement_learning/environment/) | 步骤 30.2：局部插入环境、专家轨迹生成与 Isaac 校准 | [局部插入环境](reinforcement_learning/environment/steps/step_30_2_local_insertion_env.py) · [示教生成](reinforcement_learning/environment/tools/collect_step_30_2_expert_demonstrations.py) |
+| [reinforcement_learning/sac/](reinforcement_learning/sac/) | 步骤 30.5–30.6：从零训练 SAC、LfD 初始化、示教回放及评估 | [SAC 实现](reinforcement_learning/sac/steps/step_30_5_safe_residual_sac.py) · [从零训练](reinforcement_learning/sac/tools/train_step_30_5_scratch_sac.py) · [LfD 初始化](reinforcement_learning/sac/steps/step_30_6_lfd_sac_initialization.py) |
+| [reinforcement_learning/qdr/](reinforcement_learning/qdr/) | 步骤 31.1–31.5：示教 critic/replay、Q-filter、训练、消融与封存评估代码 | [QDR 实现](reinforcement_learning/qdr/steps/step_31_2_qdr_sac.py) · [封存矩阵结果分析](reinforcement_learning/qdr/tools/analyze_step_31_5_sealed.py) |
+| [reinforcement_learning/isaac_integration/](reinforcement_learning/isaac_integration/) | 步骤 30.7：有界视觉—力觉学习输出与完整换电控制的集成 | [完整 Isaac 集成 v9](reinforcement_learning/isaac_integration/steps/step_30_7_visual_force_compliance_integration_v9.py) |
+| [validation/](validation/) | 步骤 27、29、30.8–30.9 的安全、系统鲁棒性和统一比较，以及 31.7 只读证据整理 | [五组统一消融协议](validation/protocols/step_29_unified_ablation_protocol.json) · [消融结果分析](validation/tools/analyze_step_29_unified_ablation.py) |
+| [asset_tools/](asset_tools/) | 仿真模型转换、资产检查、夹爪展开 URDF 构建 | [Parrot CAD 转换](asset_tools/tools/prepare_parrot_anafi_ai_step_asset.py) · [USD 检查](asset_tools/tools/inspect_usd.py) |
+| [history/](history/) | 原始步骤 0–14 和结果归档中留存的早期仿真快照 | [步骤 0：UR5 定点抓放原型](history/legacy/step_00_ur5_virtual_pick_place.py) |
 
 算法与实验源码是分类目录中的普通文件，内容与原项目一致。各子目录内 `steps/` 是算法、阶段或候选，`tools/` 是运行、训练、分析与审计脚本，`protocols/` 是轻量的实验协议或参数。逐文件旧路径、兼容运行路径与 SHA-256 对照见 [code-index.tsv](code-index.tsv)。共享研究合同另见 [reinforcement_learning/contract/](reinforcement_learning/contract/)。
 
