@@ -1,0 +1,142 @@
+{
+  "schema": "step_26_1_limited_closed_loop_protocol_v1",
+  "date_frozen_before_controller_integration": "2026-08-01",
+  "status": "frozen_before_learned_control_integration",
+  "objective": "Permit one learned world-YZ pre-entry proposal under the frozen analytical supervisor, outside the bay and before contact.",
+  "immutable_inputs": {
+    "model_path": "results/step_25_5_remediated_behavior_cloning_model.json",
+    "model_sha256": "3b5e53c7494abaa0cf3de29e3d4db91768bab478c3b38f371eb3c35f580419c1",
+    "controller_sha256": "5f9f2987555683c049aa7f82166ed8b7fcc44976e00e76c1d7a02aa857600e92",
+    "step_25_5_result_required": "complete_acceptance_passed",
+    "step_25_5_confirmation_required": "PASS",
+    "step_25_5_confirmatory_evaluation_sha256": "210605445e1e5c87abd61f762a814603bd2ca105cfe725e65bce4287356e0c5f",
+    "old_step_25_4_evaluation_sha256": "030edebe2ff5d57d5839f4a51afd493a9a6a8042bf5e4317949b4319bd8ca6fd"
+  },
+  "authority": {
+    "enabled_by_default": false,
+    "explicit_cli_opt_in_required": true,
+    "maximum_learned_control_events_per_complete_run": 1,
+    "allowed_axes": [
+      "world_Y",
+      "world_Z"
+    ],
+    "forbidden_axes": [
+      "world_X",
+      "roll",
+      "pitch",
+      "yaw"
+    ],
+    "allowed_state_boundary": "after observe_empty_bay_route aggregation and before contact-free pre_entry_align_new",
+    "applies_to": "one frozen pre-entry reference only",
+    "disabled_before_state": "force_insert_new",
+    "contact_phase_authority": false,
+    "old_battery_grasp_authority": false,
+    "trajectory_or_joint_authority": false,
+    "force_or_admittance_authority": false
+  },
+  "supervisory_gate": {
+    "analytical_empty_bay_aggregate_must_accept": true,
+    "model_must_accept_every_analytical_consensus_inlier": true,
+    "minimum_consensus_frames": 10,
+    "learned_per_frame_median_residual_mm_max": 0.2,
+    "learned_expert_aggregate_disagreement_mm_max": 0.3,
+    "learned_single_axis_mm_max": 0.9,
+    "learned_norm_mm_max": 1.0,
+    "model_uncertainty_and_ood_limits": "unchanged_from_frozen_model",
+    "old_pack_empty_bay_fusion": "unchanged_frozen_step_24_3_mean_fusion",
+    "final_fused_correction_norm_mm_max": 3.0,
+    "nonfinite_or_malformed_rejects": true
+  },
+  "fallback": {
+    "learned_only_gate_rejection": "revoke learned authority and use the exact accepted analytical empty-bay correction through the frozen controller",
+    "shared_upstream_sensor_or_visual_rejection": "preserve the existing controller fail-closed abort; learned fallback cannot bypass a shared safety rejection",
+    "fallback_may_change_safety_thresholds": false,
+    "fallback_may_add_motion_or_observation": false
+  },
+  "offline_preintegration_acceptance": {
+    "replay_all_72_step_25_5_confirmatory_rows": true,
+    "reconstruct_four_condition_aggregates": true,
+    "all_four_condition_aggregates_authorized": true,
+    "all_eight_faults_revoke_authority": true,
+    "all_eight_faults_output_zero_learned_command": true,
+    "controller_files_unchanged": true
+  },
+  "paired_gpu_pilot": {
+    "condition_count": 4,
+    "arms_per_condition": [
+      "frozen_analytical",
+      "limited_learned"
+    ],
+    "planned_complete_runs": 8,
+    "conditions": [
+      {
+        "condition_id": "pilot_y_pos_0p50_z_pos_0p12",
+        "seed": 260101,
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.5,
+          0.12
+        ]
+      },
+      {
+        "condition_id": "pilot_y_pos_0p50_z_neg_0p12",
+        "seed": 260102,
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.5,
+          -0.12
+        ]
+      },
+      {
+        "condition_id": "pilot_y_neg_0p50_z_pos_0p12",
+        "seed": 260103,
+        "bay_body_translation_error_mm": [
+          0.0,
+          -0.5,
+          0.12
+        ]
+      },
+      {
+        "condition_id": "pilot_y_neg_0p50_z_neg_0p12",
+        "seed": 260104,
+        "bay_body_translation_error_mm": [
+          0.0,
+          -0.5,
+          -0.12
+        ]
+      }
+    ],
+    "learned_arm_authorization_required": "4/4",
+    "full_swap_success_required_per_arm": "4/4",
+    "unsafe_execution_count_max": 0,
+    "penetration_or_noninterface_contact_allowed": false,
+    "preentry_true_yz_error_mm_max": 0.4,
+    "paired_preentry_degradation_mm_max": 0.25,
+    "same_existing_action_sequence_required": true,
+    "new_motion_or_observation_allowed": false,
+    "video_created": false
+  },
+  "unchanged_safety": {
+    "force_limits": true,
+    "clearance_limits": true,
+    "collision_and_noninterface_contact_limits": true,
+    "outside_mouth_preentry_gate": true,
+    "continuous_damped_ik": true,
+    "stage_6_hybrid_force_position_insertion": true,
+    "penetration_is_absolute_failure": true
+  },
+  "claim_boundary": {
+    "may_claim_after_pilot_pass": "first supervised one-shot learned YZ pre-entry command completed safe paired simulation runs",
+    "may_not_claim": [
+      "learning improves full-swap success rate",
+      "contact-phase learning",
+      "reinforcement learning",
+      "physical-system success",
+      "X or rotational compensation",
+      "general learned robot control"
+    ]
+  },
+  "learned_output_controls_robot_at_protocol_freeze": false,
+  "controller_modified_at_protocol_freeze": false,
+  "video_created": false
+}

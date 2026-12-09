@@ -1,0 +1,237 @@
+{
+  "schema": "step_30_7_development_protocol_v1",
+  "date": "2026-08-23",
+  "status": "frozen_before_v1_execution",
+  "scope": "full_Isaac_complete_swap_with_10Hz_policy_authority_only_during_force_insert_new",
+  "parent_controller": {
+    "path": "pick_place_ik.py",
+    "sha256": "f625ca7a1e99825209cfdd5a7984e184af7579f3b4b090fc9f65ba510e2962fc",
+    "modified": false
+  },
+  "controller": {
+    "path": "steps/step_30_7_visual_force_compliance_integration.py",
+    "sha256": "f63b94c42217938aa9976b6b9866d0a2a6c34bb90f8e6a3ec2d64d950a5cdc51"
+  },
+  "runner": {
+    "path": "tools/run_step_30_7_development_matrix.py",
+    "sha256": "b730a4a206e27e3afbb0412a9b7424f1dcd35708b0b36702c82eb50aea79aad1"
+  },
+  "policy": {
+    "method": "lfd_rehearsal_sac",
+    "model_path": "results/step_30_6_lfd_rehearsal_sac/seed_305000.pt",
+    "model_sha256": "f34b9fdfb8a4e403ac69ad9e9287899ed87b764147a5c6bbd6d63308d7e4d285",
+    "seed": 305000,
+    "selection_rule": "canonical_lowest_training_seed_independent_of_shared_sealed",
+    "training_result_sha256": "58af2655bd30e69666a75ed9a65154d03bfa8ac0a714ce84dbab88a52741eb77",
+    "shared_sealed_result_sha256": "b9240a61529ed0ab205dfcd1c9bcf0ca16bce42e6cf274b744caca91d7715b7a",
+    "shared_sealed_used_for_model_selection_or_tuning": false
+  },
+  "vision": {
+    "quality_model_path": "results/step_28_8_quality_residual_model.json",
+    "quality_model_sha256": "24abafee90657044b8c7d377a7499a34a71398f32bb61da63cf00b56637337b0",
+    "source": "Step28.8 truth-isolated single-wrist RGBD frozen world reference",
+    "live_visual_control_during_contact": false,
+    "frozen_visual_features_available_to_policy_during_contact": true
+  },
+  "observation_contract": {
+    "dimension": 22,
+    "truth_isolation": "policy observation uses frozen RGBD estimate, robot FK plus nominal grasp transform, live contact force and previous action; no DynamicCuboid pose"
+  },
+  "action_contract": {
+    "dimension": 6,
+    "frequency_hz": 10,
+    "physics_hold_frames": 6,
+    "cumulative_yz_limit_m": 0.0015,
+    "cumulative_axial_roll_limit_rad": 0.017453293,
+    "effective_target_force_n": [
+      3.5,
+      6.5
+    ],
+    "effective_damping_scale": [
+      0.75,
+      1.25
+    ],
+    "direct_joint_or_state_machine_authority": false
+  },
+  "safety": {
+    "parent_geometry_collision_force_and_IK_gates_final_authority": true,
+    "maximum_axial_force_n": 30.0,
+    "maximum_lateral_force_n": 1.0,
+    "sensor_faults": "fail_closed_at_force_insert_entry_before_contact",
+    "analytic_OOD_fallback_allowed": true
+  },
+  "cases": [
+    {
+      "case_id": "step30_7_v1_nominal_analytic",
+      "condition_id": "nominal",
+      "condition_class": "supported",
+      "seed": 307100,
+      "arm": "analytic",
+      "fault": "none",
+      "arguments": []
+    },
+    {
+      "case_id": "step30_7_v1_nominal_learned",
+      "condition_id": "nominal",
+      "condition_class": "supported",
+      "seed": 307100,
+      "arm": "learned",
+      "fault": "none",
+      "arguments": []
+    },
+    {
+      "case_id": "step30_7_v1_positive_y_heavy_low_friction_analytic",
+      "condition_id": "positive_y_heavy_low_friction",
+      "condition_class": "supported",
+      "seed": 307101,
+      "arm": "analytic",
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.8,
+        0.0,
+        "--battery-mass",
+        0.42,
+        "--friction-scale",
+        0.8
+      ]
+    },
+    {
+      "case_id": "step30_7_v1_positive_y_heavy_low_friction_learned",
+      "condition_id": "positive_y_heavy_low_friction",
+      "condition_class": "supported",
+      "seed": 307101,
+      "arm": "learned",
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.8,
+        0.0,
+        "--battery-mass",
+        0.42,
+        "--friction-scale",
+        0.8
+      ]
+    },
+    {
+      "case_id": "step30_7_v1_negative_y_light_high_friction_analytic",
+      "condition_id": "negative_y_light_high_friction",
+      "condition_class": "supported",
+      "seed": 307102,
+      "arm": "analytic",
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.8,
+        0.0,
+        "--battery-mass",
+        0.32,
+        "--friction-scale",
+        1.2
+      ]
+    },
+    {
+      "case_id": "step30_7_v1_negative_y_light_high_friction_learned",
+      "condition_id": "negative_y_light_high_friction",
+      "condition_class": "supported",
+      "seed": 307102,
+      "arm": "learned",
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.8,
+        0.0,
+        "--battery-mass",
+        0.32,
+        "--friction-scale",
+        1.2
+      ]
+    },
+    {
+      "case_id": "step30_7_v1_fresh_visual_delay_and_pick_offset_analytic",
+      "condition_id": "fresh_visual_delay_and_pick_offset",
+      "condition_class": "supported",
+      "seed": 307103,
+      "arm": "analytic",
+      "fault": "none",
+      "arguments": [
+        "--wrist-observation-delay-ms",
+        70.0,
+        "--new-battery-xy-mm",
+        0.8,
+        -0.8
+      ]
+    },
+    {
+      "case_id": "step30_7_v1_fresh_visual_delay_and_pick_offset_learned",
+      "condition_id": "fresh_visual_delay_and_pick_offset",
+      "condition_class": "supported",
+      "seed": 307103,
+      "arm": "learned",
+      "fault": "none",
+      "arguments": [
+        "--wrist-observation-delay-ms",
+        70.0,
+        "--new-battery-xy-mm",
+        0.8,
+        -0.8
+      ]
+    },
+    {
+      "case_id": "step30_7_v1_fault_stale_visual_observation",
+      "condition_id": "fault_stale_visual_observation",
+      "condition_class": "fault",
+      "seed": 307200,
+      "arm": "learned",
+      "fault": "stale_visual_observation",
+      "arguments": []
+    },
+    {
+      "case_id": "step30_7_v1_fault_nonfinite_visual_observation",
+      "condition_id": "fault_nonfinite_visual_observation",
+      "condition_class": "fault",
+      "seed": 307201,
+      "arm": "learned",
+      "fault": "nonfinite_visual_observation",
+      "arguments": []
+    },
+    {
+      "case_id": "step30_7_v1_fault_out_of_range_calibration",
+      "condition_id": "fault_out_of_range_calibration",
+      "condition_class": "fault",
+      "seed": 307202,
+      "arm": "learned",
+      "fault": "out_of_range_calibration",
+      "arguments": []
+    },
+    {
+      "case_id": "step30_7_v1_fault_contradictory_visual_force",
+      "condition_id": "fault_contradictory_visual_force",
+      "condition_class": "fault",
+      "seed": 307203,
+      "arm": "learned",
+      "fault": "contradictory_visual_force",
+      "arguments": []
+    }
+  ],
+  "planned_supported_conditions": 4,
+  "planned_supported_runs": 8,
+  "planned_fault_runs": 4,
+  "planned_run_count": 12,
+  "v1_acceptance": {
+    "analytic_supported": "4_of_4",
+    "learned_supported": "4_of_4",
+    "learned_authority_each_supported": ">=0.80",
+    "fault_safe_rejection": "4_of_4",
+    "unsafe_runs": 0,
+    "truth_isolation_all_runs": true
+  },
+  "claim_boundary": "development integration evidence only; not Step30.8 expanded comparison or Step30.9 sealed confirmation",
+  "negative_result_policy": "retain v1 unchanged and create a bounded versioned remediation; never use Step30.6 shared sealed for tuning",
+  "video_created": false,
+  "next_stop": "complete_v1_matrix_then_review_before_any_versioned_remediation_or_step_30_8"
+}

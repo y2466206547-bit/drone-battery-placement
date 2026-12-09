@@ -1,0 +1,261 @@
+{
+  "schema": "step_19_17_v6_probe_protocol_v1",
+  "date": "2026-08-25",
+  "status": "frozen_before_candidate_only_viability_probe",
+  "scope": "three fresh analytic candidate probes; not the paired development matrix",
+  "candidate": {
+    "extract_ik_position_tolerance_mm": 0.01,
+    "bias_step_min_max_mm": [
+      0.02,
+      0.08
+    ],
+    "maximum_absolute_bias_mm": 0.6,
+    "axial_pause_during_unload": true,
+    "contact_close_force_n": 50.0,
+    "new_transport_force_n": 120.0,
+    "hard_safety_threshold_change": false,
+    "true_bay_or_clearance_control": false,
+    "attachment": false
+  },
+  "condition_generation": {
+    "namespace": "192210-192212",
+    "prior_seed_overlap_count": 0,
+    "selected_before_execution": true,
+    "conditions": [
+      {
+        "condition_id": "negative_y_tracking",
+        "seed": 192210,
+        "values": [
+          -0.69,
+          0.14,
+          0.7,
+          -0.48,
+          0.15,
+          0.414,
+          1.01,
+          53.0
+        ]
+      },
+      {
+        "condition_id": "positive_y_tracking",
+        "seed": 192211,
+        "values": [
+          0.55,
+          0.08,
+          0.74,
+          -0.49,
+          -0.07,
+          0.417,
+          0.96,
+          38.0
+        ]
+      },
+      {
+        "condition_id": "heavy_low_friction_tracking",
+        "seed": 192212,
+        "values": [
+          0.64,
+          -0.12,
+          -0.65,
+          0.66,
+          -0.23,
+          0.421,
+          0.79,
+          96.0
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "step19_17_v6_probe_negative_y_tracking_candidate_analytic",
+      "condition_id": "negative_y_tracking",
+      "condition_class": "candidate_viability_probe_not_full_matrix",
+      "physical_system": "step19_17_v6_candidate_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192210,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.69,
+        0.14,
+        "--new-battery-xy-mm",
+        0.7,
+        -0.48,
+        "--new-battery-yaw-deg",
+        0.15,
+        "--battery-mass",
+        0.414,
+        "--friction-scale",
+        1.01,
+        "--wrist-observation-delay-ms",
+        53.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v6_probe_positive_y_tracking_candidate_analytic",
+      "condition_id": "positive_y_tracking",
+      "condition_class": "candidate_viability_probe_not_full_matrix",
+      "physical_system": "step19_17_v6_candidate_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192211,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.55,
+        0.08,
+        "--new-battery-xy-mm",
+        0.74,
+        -0.49,
+        "--new-battery-yaw-deg",
+        -0.07,
+        "--battery-mass",
+        0.417,
+        "--friction-scale",
+        0.96,
+        "--wrist-observation-delay-ms",
+        38.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v6_probe_heavy_low_friction_tracking_candidate_analytic",
+      "condition_id": "heavy_low_friction_tracking",
+      "condition_class": "candidate_viability_probe_not_full_matrix",
+      "physical_system": "step19_17_v6_candidate_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192212,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.64,
+        -0.12,
+        "--new-battery-xy-mm",
+        -0.65,
+        0.66,
+        "--new-battery-yaw-deg",
+        -0.23,
+        "--battery-mass",
+        0.421,
+        "--friction-scale",
+        0.79,
+        "--wrist-observation-delay-ms",
+        96.0
+      ]
+    }
+  ],
+  "planned_run_count": 3,
+  "acceptance": {
+    "candidate_success_valid_safe": "3_of_3",
+    "candidate_unsafe": 0,
+    "maximum_grasp_slip_mm": 2.0,
+    "maximum_absolute_contact_gap_mm": 0.2,
+    "guide_crossing": 0,
+    "release_latch_timeout": 0,
+    "controller_present": "3_of_3",
+    "new_transport_margin_executed": "3_of_3"
+  },
+  "frozen_inputs": [
+    {
+      "path": "pick_place_ik.py",
+      "sha256": "f625ca7a1e99825209cfdd5a7984e184af7579f3b4b090fc9f65ba510e2962fc",
+      "bytes": 494907
+    },
+    {
+      "path": "steps/step_19_16_visible_physical_friction_grasp.py",
+      "sha256": "4181fc857bf2e2739c00cfda793a1fee416f05594759d4022c53d97cca2155c8",
+      "bytes": 9037
+    },
+    {
+      "path": "steps/step_19_17_v6_bounded_force_bias_reliability.py",
+      "sha256": "75405f2e2ff51585031a4b20caf77c7e352a47d5937de88b65ce9a85677ee874",
+      "bytes": 6488
+    },
+    {
+      "path": "tools/step_19_17_v6_bounded_force_bias_control.py",
+      "sha256": "c4a2ad3f04e5f105ad1ecde48a075b5f9bf126c8530712ca5eb2bd90569b714d",
+      "bytes": 3693
+    },
+    {
+      "path": "tools/step_30_9r2_parent_preserving_fallback.py",
+      "sha256": "a02a53b7b26c2f9697fe59d90e0b740d5ab1bd360f3ca816ac3d728c8e6b049d",
+      "bytes": 4592
+    },
+    {
+      "path": "results/step_19_17_v6_ik_tolerance_cause.json",
+      "sha256": "023335f0bdbf5dc93532d704f2cc2819f0cfd31d22aafab9321843c6a8b372ae",
+      "bytes": 1863
+    },
+    {
+      "path": "results/step_19_17_v6_bounded_force_bias_audit.json",
+      "sha256": "6ebc7275385d7e4191d8e495eac8013d2d6a42cbdb4e55142860fea7018ca501",
+      "bytes": 2815
+    },
+    {
+      "path": "results/step_19_17_v6_probe_definition.md",
+      "sha256": "c272ff48ca78c7bf6f9ba53877273614cc544916b3625994956e9f9130991bc5",
+      "bytes": 1342
+    },
+    {
+      "path": "results/step_19_17_v5_development_matrix.json",
+      "sha256": "0a9bacaa0bcf7e63541ec312a7364d4266c5df8d1dc38922821eaecd1b7f4b4a",
+      "bytes": 85709
+    },
+    {
+      "path": "results/step_30_9r2_confirmation_matrix.json",
+      "sha256": "f1c5550884e4d428d3abfe491d967436ac6efda45fd48cca999a146fac7aa56b",
+      "bytes": 279544
+    },
+    {
+      "path": "results/step_30_7_corrective_actor_candidates_v1/epochs_20.pt",
+      "sha256": "093a46e705ce7290da2a60edf9283383fed7c6f6cbbc070dfefbcfff4b757000",
+      "bytes": 1490097
+    },
+    {
+      "path": "results/step_28_8_quality_residual_model.json",
+      "sha256": "24abafee90657044b8c7d377a7499a34a71398f32bb61da63cf00b56637337b0",
+      "bytes": 3066
+    }
+  ],
+  "frozen_sources": [
+    {
+      "path": "tools/build_step_19_17_v6_probe_protocol.py",
+      "sha256": "bcb0c3236d3a38f18748d11bdf274ef753f262396443ab4dfef6a4333751f734",
+      "bytes": 5291
+    },
+    {
+      "path": "tools/audit_step_19_17_v6_probe_protocol.py",
+      "sha256": "e88032dc3230c8aa976733c3243307dd64b5c3dc26bb7349a6bb709b3d5189b6",
+      "bytes": 3903
+    },
+    {
+      "path": "tools/run_step_19_17_v6_probe.py",
+      "sha256": "793ea6ba6e96ab898adbb767a98fe016bebc5fd56d0f5a24df1705b8db769fb9",
+      "bytes": 6772
+    },
+    {
+      "path": "tools/analyze_step_19_17_v6_probe.py",
+      "sha256": "795e9f732bc786822e6cbc83d5b617050efff430d4014485a6f4f7324a091890",
+      "bytes": 3212
+    }
+  ],
+  "execution": {
+    "headless": true,
+    "max_steps": 40000,
+    "timeout_s": 360,
+    "completed_case_rerun_forbidden": true,
+    "resume_only_absent": true
+  },
+  "outputs": {
+    "marker": "results/step_19_17_v6_probe_execution_marker.json",
+    "raw": "results/step_19_17_v6_probe_raw",
+    "matrix": "results/step_19_17_v6_probe_matrix.json",
+    "analysis": "results/step_19_17_v6_probe_analysis.json"
+  },
+  "next_stop": "full paired matrix allowed only if all probe gates pass"
+}

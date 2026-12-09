@@ -1,0 +1,362 @@
+{
+  "schema": "step_19_17_v10r3r2_force_authority_protocol_v1",
+  "date": "2026-08-26",
+  "status": "frozen_before_fresh_post_parent_force_authority_probe",
+  "predecessor_classification": "measurement_sequence_safe_but_staged_force_contract_overwritten_before_physics",
+  "prior_completed_rows_rerun": false,
+  "only_change": "post_parent_every_step_force_reassertion",
+  "measurement_contract": {
+    "force_sequence_n": [
+      50.0,
+      45.0,
+      40.0,
+      35.0,
+      50.0
+    ],
+    "stage_steps": 60,
+    "settle_steps": 20,
+    "sample_steps": 40,
+    "axial_command_step_mm": 0.0,
+    "pad_normal_axis": "each_finger_local_y_from_world_orientation",
+    "old_center_line_role": "comparison_only",
+    "late_load_transfer_overlap_mm": 15.0,
+    "load_transfer_handoff_permitted": false
+  },
+  "measurement_gates": {
+    "completed_valid_rows": "3_of_3",
+    "five_plateaus": "3_of_3",
+    "exact_drive_readback": "3_of_3",
+    "maximum_unintended_axial_travel_mm": 2.0,
+    "maximum_grasp_slip_mm": 1.2,
+    "no_235n_load_transfer_handoff": "3_of_3",
+    "six_forbidden_contacts_zero": "3_of_3"
+  },
+  "force_authority_gates": {
+    "descending_local_normal_response": "non_increasing_with_1n_tolerance_3_of_3",
+    "initial_50n_minus_35n_minimum_n": 5.0,
+    "recovery_50n_minus_35n_minimum_n": 5.0
+  },
+  "condition_generation": {
+    "namespace": "192286-192288",
+    "prior_seed_overlap_count": 0,
+    "selected_before_execution": true,
+    "conditions": [
+      {
+        "condition_id": "moderate_center_r3r2",
+        "seed": 192286,
+        "values": [
+          0.0,
+          -0.11,
+          0.02,
+          0.16,
+          -0.13,
+          0.02,
+          0.416,
+          0.94,
+          68.0
+        ]
+      },
+      {
+        "condition_id": "moderate_neutral_r3r2",
+        "seed": 192287,
+        "values": [
+          0.0,
+          0.01,
+          -0.02,
+          -0.17,
+          0.15,
+          -0.02,
+          0.418,
+          0.89,
+          84.0
+        ]
+      },
+      {
+        "condition_id": "moderate_positive_r3r2",
+        "seed": 192288,
+        "values": [
+          0.0,
+          0.11,
+          0.04,
+          0.21,
+          -0.18,
+          0.04,
+          0.42,
+          0.81,
+          90.0
+        ]
+      }
+    ]
+  },
+  "environment_contract": {
+    "nvidia_smi_preflight_required": true,
+    "gpu_visible_required_before_marker": true,
+    "isaac_execution_requires_gpu_access": true
+  },
+  "hard_safety_threshold_change": false,
+  "learning_change": false,
+  "mechanical_bias_change": false,
+  "measurement_implementation_change": false,
+  "planned_run_count": 3,
+  "cases": [
+    {
+      "case_id": "step19_17_v10r3r2_moderate_center_r3r2",
+      "condition_id": "moderate_center_r3r2",
+      "condition_class": "force_authority_measurement_only_not_full_task",
+      "controller": "steps/step_19_17_v10r3r2_post_parent_force_authority.py",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192286,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.11,
+        0.02,
+        "--new-battery-xy-mm",
+        0.16,
+        -0.13,
+        "--new-battery-yaw-deg",
+        0.02,
+        "--battery-mass",
+        0.416,
+        "--friction-scale",
+        0.94,
+        "--wrist-observation-delay-ms",
+        68.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v10r3r2_moderate_neutral_r3r2",
+      "condition_id": "moderate_neutral_r3r2",
+      "condition_class": "force_authority_measurement_only_not_full_task",
+      "controller": "steps/step_19_17_v10r3r2_post_parent_force_authority.py",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192287,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.01,
+        -0.02,
+        "--new-battery-xy-mm",
+        -0.17,
+        0.15,
+        "--new-battery-yaw-deg",
+        -0.02,
+        "--battery-mass",
+        0.418,
+        "--friction-scale",
+        0.89,
+        "--wrist-observation-delay-ms",
+        84.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v10r3r2_moderate_positive_r3r2",
+      "condition_id": "moderate_positive_r3r2",
+      "condition_class": "force_authority_measurement_only_not_full_task",
+      "controller": "steps/step_19_17_v10r3r2_post_parent_force_authority.py",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192288,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.11,
+        0.04,
+        "--new-battery-xy-mm",
+        0.21,
+        -0.18,
+        "--new-battery-yaw-deg",
+        0.04,
+        "--battery-mass",
+        0.42,
+        "--friction-scale",
+        0.81,
+        "--wrist-observation-delay-ms",
+        90.0
+      ]
+    }
+  ],
+  "execution": {
+    "headless": true,
+    "max_steps": 15000,
+    "timeout_s": 240,
+    "completed_case_rerun_forbidden": true,
+    "resume_only_absent": true
+  },
+  "outputs": {
+    "gpu_preflight": "results/step_19_17_v10r3r2_gpu_preflight.json",
+    "marker": "results/step_19_17_v10r3r2_force_authority_execution_marker.json",
+    "raw": "results/step_19_17_v10r3r2_force_authority_raw",
+    "matrix": "results/step_19_17_v10r3r2_force_authority_matrix.json"
+  },
+  "frozen_inputs": [
+    {
+      "path": "pick_place_ik.py",
+      "sha256": "f625ca7a1e99825209cfdd5a7984e184af7579f3b4b090fc9f65ba510e2962fc",
+      "bytes": 494907
+    },
+    {
+      "path": "steps/step_19_16_visible_physical_friction_grasp.py",
+      "sha256": "4181fc857bf2e2739c00cfda793a1fee416f05594759d4022c53d97cca2155c8",
+      "bytes": 9037
+    },
+    {
+      "path": "steps/step_19_17_v7_entry_anchor_slow_axial_reliability.py",
+      "sha256": "d57de480e0be33d8a761d46dc1311758d0ba69f928c6e2621445fee8bb738267",
+      "bytes": 5989
+    },
+    {
+      "path": "tools/step_19_17_v7_entry_anchor_control.py",
+      "sha256": "47e32414802cefc720f982b93f50451b6af2109714f5e07191f27c2638919663",
+      "bytes": 2947
+    },
+    {
+      "path": "tools/step_30_9r2_parent_preserving_fallback.py",
+      "sha256": "a02a53b7b26c2f9697fe59d90e0b740d5ab1bd360f3ca816ac3d728c8e6b049d",
+      "bytes": 4592
+    },
+    {
+      "path": "tools/run_step_30_9r2_development_matrix.py",
+      "sha256": "145d3f3f4c8ece5dd317dba951e882bbd095e0e9291d36ad269db7f568373cd5",
+      "bytes": 16498
+    },
+    {
+      "path": "tools/run_step_30_7_development_matrix.py",
+      "sha256": "b730a4a206e27e3afbb0412a9b7424f1dcd35708b0b36702c82eb50aea79aad1",
+      "bytes": 12053
+    },
+    {
+      "path": "tools/run_step_27_3_robustness_matrix.py",
+      "sha256": "3a5a0ae0c1794b6b9fe6a292dff3ad5f811ef194ab90198e560ad8a93c89a274",
+      "bytes": 15456
+    },
+    {
+      "path": "tools/step_19_17_v10_adaptive_grip_force_control.py",
+      "sha256": "fe1181ee3a2006742f9034520ac759d3292b3af8418ff919bdc20dc0ea72833c",
+      "bytes": 3812
+    },
+    {
+      "path": "tools/step_19_17_v10_adaptive_grip_diagnostic.py",
+      "sha256": "63e4121c6f9474ebe5e6c39c75168364d160b1feafbc2e027e62b7cbce0e3044",
+      "bytes": 10215
+    },
+    {
+      "path": "tools/step_19_17_v10r2_separated_load_transfer.py",
+      "sha256": "be33222110d239a9c5f4eb0cb33f8341d308a8f882e9bc3f57e3aaa4ab7e8631",
+      "bytes": 1945
+    },
+    {
+      "path": "tools/step_19_17_v10r3_force_authority_diagnostic.py",
+      "sha256": "dceb6e2971a2df880b2d47f25e4e0c52a637faeb04acfd8eaf1b36c1126bdf08",
+      "bytes": 15864
+    },
+    {
+      "path": "steps/step_19_17_v10r3_force_authority_diagnostic.py",
+      "sha256": "7f408f6d9c48cd3cdcdee2f67a6d71434b23c362fe3932cdc1ed0a81462fec51",
+      "bytes": 408
+    },
+    {
+      "path": "results/step_19_17_v10r3_force_authority_definition.md",
+      "sha256": "f1fe88a7f0b039ec189cada5103f1ed22f76134aa43bb588b001709d4b5b681e",
+      "bytes": 2544
+    },
+    {
+      "path": "results/step_19_17_v10r3_force_authority_isolation_audit.json",
+      "sha256": "b5b2071f9dbb4526f94146d0d4b76363b0a049ce5466dca8384b7b54c2e117a1",
+      "bytes": 2000
+    },
+    {
+      "path": "results/step_19_17_v10r2_result_manifest.json",
+      "sha256": "93f044b2cea37e57a329dce972d1ccaa9a8e81bad6643efb8c37490b6b9127e1",
+      "bytes": 6487
+    },
+    {
+      "path": "results/step_19_17_v10r2_result_manifest_audit.json",
+      "sha256": "d1d4df38ce36ddff6abe1df4ed7e7ed77dfda614509531005313b044a0469b51",
+      "bytes": 1203
+    },
+    {
+      "path": "results/step_30_7_corrective_actor_candidates_v1/epochs_20.pt",
+      "sha256": "093a46e705ce7290da2a60edf9283383fed7c6f6cbbc070dfefbcfff4b757000",
+      "bytes": 1490097
+    },
+    {
+      "path": "results/step_28_8_quality_residual_model.json",
+      "sha256": "24abafee90657044b8c7d377a7499a34a71398f32bb61da63cf00b56637337b0",
+      "bytes": 3066
+    },
+    {
+      "path": "results/step_19_17_v10r3_force_authority_protocol.json",
+      "sha256": "f1be334a3c45e3926f780666348ee3e4328c0cca4cc4d19378514a66fcfe0d67",
+      "bytes": 8987
+    },
+    {
+      "path": "results/step_19_17_v10r3_force_authority_protocol_audit.json",
+      "sha256": "7eab69dd6ec63cbb0bfdce056a7f7ab369a43406b75751ebcedb35e065592462",
+      "bytes": 1275
+    },
+    {
+      "path": "results/step_19_17_v10r3r1_force_authority_protocol.json",
+      "sha256": "a3ebf3bb0af805cd6b02d8720ebac81e62d0c4aa237e8bdeaaf2219e6aa6282a",
+      "bytes": 10344
+    },
+    {
+      "path": "results/step_19_17_v10r3r1_force_authority_protocol_audit.json",
+      "sha256": "6e00defeb134b116f0fd67e54b11d537e3b091416f0eba195f763a67975a5a3d",
+      "bytes": 1338
+    },
+    {
+      "path": "results/step_19_17_v10r3r1_force_authority_matrix.json",
+      "sha256": "17529a3dd306149d9415bbbab6c99224b746254fe50f7600fee975e1e3aa3be7",
+      "bytes": 42229
+    },
+    {
+      "path": "results/step_19_17_v10r3r1_integration_analysis.json",
+      "sha256": "2dcd6d2db69a639d820ab8eccea5169c042a66674f547907a1fe064393f8ef26",
+      "bytes": 1572
+    },
+    {
+      "path": "tools/step_19_17_v10r3r2_post_parent_force_authority.py",
+      "sha256": "e3515498648baa11428020295535f4c4ce11ef37cc44574b80d5fa52de898c68",
+      "bytes": 5169
+    },
+    {
+      "path": "steps/step_19_17_v10r3r2_post_parent_force_authority.py",
+      "sha256": "53ec4a36c93c2fa4137dc5af9a985277270608c69029bc4957c1a6c30b229654",
+      "bytes": 417
+    },
+    {
+      "path": "results/step_19_17_v10r3r2_force_authority_isolation_audit.json",
+      "sha256": "ab9dcaba3990148843a67ce04df4e6b883c8227e6c6928395b938d98abdcf702",
+      "bytes": 1524
+    }
+  ],
+  "frozen_sources": [
+    {
+      "path": "tools/run_step_19_17_v10r3_force_authority_probe.py",
+      "sha256": "53e3301ded68e1cb22a4bde46edb6d2420ec7b83741fd13a66ffd1f6d2c21388",
+      "bytes": 16242
+    },
+    {
+      "path": "tools/run_step_19_17_v10r3r1_force_authority_probe.py",
+      "sha256": "2482b7aaa50bc9bc798640317e7cebc729a314a80352133bbaf238425d4bbf3d",
+      "bytes": 2274
+    },
+    {
+      "path": "tools/run_step_19_17_v10r3r2_force_authority_probe.py",
+      "sha256": "feddc09039e652cc473cece0edfd6fb9ff6ea421964ea44a46b6222ffb16b40f",
+      "bytes": 949
+    },
+    {
+      "path": "tools/freeze_step_19_17_v10r3r2_force_authority_probe.py",
+      "sha256": "8ee85fe23df881dee95afc8fd3de8363b7a1037a4c72b94db6cbe5cc03f65c91",
+      "bytes": 11676
+    }
+  ],
+  "next_stop": "Stop at the Step19 physical-model direction gate after interpreting R3-R2; no tuning or full-task run is automatic."
+}

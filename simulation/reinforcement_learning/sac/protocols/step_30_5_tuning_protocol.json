@@ -1,0 +1,89 @@
+{
+  "schema": "step_30_5_bounded_tuning_protocol_v1",
+  "date": "2026-08-22",
+  "status": "frozen_before_tuning_execution",
+  "purpose": "repair diagnosed normalization pathology and select one SAC optimizer configuration",
+  "v3_formal_negative_preserved": {
+    "path": "results/step_30_5_training_v3.json",
+    "sha256": "2704e82a8364545eefccae70294487d6ab906d770834052be08dda4827943360",
+    "may_be_overwritten": false
+  },
+  "diagnosis": {
+    "lateral_force_std_was_1e_minus_6_n": true,
+    "previous_axial_speed_std_was_0p0114": true,
+    "effect": "ordinary learned contact/action states can exceed the 12-sigma OOD gate and destabilize critic inputs",
+    "safety_gate_relaxed": false
+  },
+  "normalization": {
+    "path": "results/step_30_5_training_domain_normalization.json",
+    "sha256": "a82df35c22b5a00afb08860bb9c09531e04f155f7c74c7c14e50ff31cb1981a2"
+  },
+  "tuning_seeds": [
+    305100,
+    305101
+  ],
+  "tuning_stream_starts": {
+    "305100": 3101000,
+    "305101": 3111000
+  },
+  "same_training_streams_across_candidates": true,
+  "environment_steps_per_candidate": 80000,
+  "candidates": [
+    {
+      "candidate_id": "norm_u4_lr3e4",
+      "learning_rate": 0.0003,
+      "update_every_environment_steps": 4,
+      "rationale": "normalization repair only; isolates the diagnosed defect",
+      "protocol_path": "results/step_30_5_tuning_candidate_protocols/norm_u4_lr3e4.json",
+      "protocol_sha256": "38b161d54a0236bdb5128e73adedab89a853d9a0ed29b93dfa9e4d31885c3b57"
+    },
+    {
+      "candidate_id": "norm_u2_lr3e4",
+      "learning_rate": 0.0003,
+      "update_every_environment_steps": 2,
+      "rationale": "normalization repair plus twice the critic/actor update density",
+      "protocol_path": "results/step_30_5_tuning_candidate_protocols/norm_u2_lr3e4.json",
+      "protocol_sha256": "28c1c98fb71be07dc848a5da3111db991e6c1947f9afd88795bba7484c647dd9"
+    },
+    {
+      "candidate_id": "norm_u2_lr1e4",
+      "learning_rate": 0.0001,
+      "update_every_environment_steps": 2,
+      "rationale": "higher update density with a more conservative optimizer step",
+      "protocol_path": "results/step_30_5_tuning_candidate_protocols/norm_u2_lr1e4.json",
+      "protocol_sha256": "5020de9d040e769752a6ef55461cba7472efb01d2c664c5af8e5c6543ec572c4"
+    }
+  ],
+  "selection_rule": [
+    "maximize_count_of_learning_qualified_tuning_seeds",
+    "minimize_median_steps_to_joint_26_of_32_success_and_0p80_authority",
+    "maximize_minimum_selected_learning_authority",
+    "maximize_total_selected_success",
+    "minimize_update_density_then_learning_rate_then_candidate_id"
+  ],
+  "fixed_across_candidates": [
+    "actor_and_critic_architecture",
+    "reward_function",
+    "action_bounds",
+    "traditional_safety_shield",
+    "development_conditions_and_faults",
+    "checkpoint_eligibility_and_selection"
+  ],
+  "final_confirmation": {
+    "training_seeds": [
+      305000,
+      305001,
+      305002,
+      305003,
+      305004
+    ],
+    "environment_steps_per_seed": 80000,
+    "same_step_30_5_30_6_streams": true,
+    "shared_sealed_executed": false
+  },
+  "shared_sealed": {
+    "path": "results/step_30_5_30_6_shared_sealed_conditions.json",
+    "sha256": "4b7623e542a0edc0b2d89347f513a0e028baf9a453dd8f71401f75ae9704e484",
+    "executed": false
+  }
+}

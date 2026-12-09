@@ -1,0 +1,91 @@
+{
+  "schema": "step_19_16_visible_physical_friction_protocol_v2",
+  "date": "2026-08-25",
+  "status": "frozen_unexecuted",
+  "change_from_v1": "launch current adopted wrist-visual and guide-safety parent; physical correction unchanged",
+  "v1_failure": {
+    "path": "results/step_19_16_v1_protocol_failure.json",
+    "sha256": "552b0d30ad5f636a00eda80a534dda561b937802ba8a4cc047886bf29d65381d",
+    "bytes": 1408
+  },
+  "definition": {
+    "path": "results/step_19_16_definition.md",
+    "sha256": "bc1179442c21625a41c68b0a4eac4776feeb9d1d5b1073b762d46d8aa7efaaba",
+    "bytes": 2822
+  },
+  "physical_correction": {
+    "path": "steps/step_19_16_visible_physical_friction_grasp.py",
+    "sha256": "55a906838ebbc38e567a309f74e333fce016084ca0fdeed665bb38ecec56e41a",
+    "bytes": 5065
+  },
+  "launcher": {
+    "path": "steps/step_19_16_current_system_check.py",
+    "sha256": "66ac6a57eb5ef039319ac72fb66670b0338e7086248d05aa53e3fa82f82ece09",
+    "bytes": 621
+  },
+  "frozen_parent": {
+    "path": "pick_place_ik.py",
+    "sha256": "f625ca7a1e99825209cfdd5a7984e184af7579f3b4b090fc9f65ba510e2962fc",
+    "bytes": 494907
+  },
+  "cases": [
+    {
+      "case_id": "nominal_visible_friction",
+      "battery_mass_kg": 0.366,
+      "friction_scale": 1.0,
+      "old_battery_xy_mm": [
+        0.0,
+        0.0
+      ],
+      "new_battery_xy_mm": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case_id": "heavy_lower_friction_visible_friction",
+      "battery_mass_kg": 0.5,
+      "friction_scale": 0.85,
+      "old_battery_xy_mm": [
+        0.0,
+        0.35
+      ],
+      "new_battery_xy_mm": [
+        0.0,
+        -0.35
+      ]
+    }
+  ],
+  "common_controller_contract": {
+    "step30_7_mode": "analytic",
+    "wrist_old_visual_gate": true,
+    "wrist_old_bay_datum_correction": true,
+    "wrist_empty_bay_route_observation": true,
+    "step28_safe_bay_datum_arbitration": true,
+    "step28_6_late_view_preentry_fusion": true,
+    "step28_8_quality_residual_preentry": true,
+    "learning_action_authority": false
+  },
+  "machine_gates": {
+    "completed_case_count": 2,
+    "success_count": 2,
+    "minimum_normal_force_each_pad_n": 5.0,
+    "maximum_absolute_contact_surface_gap_mm": 0.2,
+    "maximum_grasp_slip_mm": 6.0,
+    "all_six_forbidden_contacts_zero": true,
+    "visible_surface_is_collision_prim": true,
+    "imported_decorative_pad_hidden": true,
+    "fixed_transport_joint_created_count": 0,
+    "new_battery_seated": true
+  },
+  "gui_gate": {
+    "required_after_machine_pass": true,
+    "performance_denominator": false,
+    "video_created": false,
+    "human_review_required": true
+  },
+  "outputs": {
+    "raw_dir": "results/development_archive/step_19_16_v2_visible_friction",
+    "development": "results/step_19_16_development_v2.json"
+  }
+}

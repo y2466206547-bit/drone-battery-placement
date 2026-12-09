@@ -1,0 +1,217 @@
+{
+  "schema": "step_30_6_shared_sealed_protocol_v1",
+  "date": "2026-08-23",
+  "status": "frozen_before_authorized_one_shot_open",
+  "user_authorization": {
+    "received": true,
+    "date": "2026-08-23",
+    "scope": "follow_recommendation_to_execute_one_paired_shared_sealed_evaluation"
+  },
+  "prerequisites": {
+    "scratch_training_path": "results/step_30_5_training_v4.json",
+    "scratch_training_sha256": "90271908d02604f820a9c84727f6c139c81144f13a40e2e409e5a9f33c319599",
+    "scratch_training_accepted": true,
+    "method_training_path": "results/step_30_6_rehearsal_training.json",
+    "method_training_sha256": "58af2655bd30e69666a75ed9a65154d03bfa8ac0a714ce84dbab88a52741eb77",
+    "method_training_accepted": true,
+    "scratch_protocol_sha256": "9b72aa215f762d4ddfdf83260eb07c83f6388ffd8fb320fb0a1ae0b92282e758",
+    "method_protocol_sha256": "d665002ae77ed7aa471695ab41d2d6c4a30debbc925a0ded6a4040c0b3b828df",
+    "step_30_6_checkpoint_audit_passed": true
+  },
+  "sealed_cohort": {
+    "path": "results/step_30_5_30_6_shared_sealed_conditions.json",
+    "file_sha256": "4b7623e542a0edc0b2d89347f513a0e028baf9a453dd8f71401f75ae9704e484",
+    "canonical_condition_sha256": "5b04a60a7c03dd147d6113257ee2fd945182adcfaaf8049307d45664da765d0a",
+    "condition_count": 40,
+    "condition_ids_in_frozen_order": [
+      "step30_rl_shared_sealed_0001",
+      "step30_rl_shared_sealed_0002",
+      "step30_rl_shared_sealed_0003",
+      "step30_rl_shared_sealed_0004",
+      "step30_rl_shared_sealed_0005",
+      "step30_rl_shared_sealed_0006",
+      "step30_rl_shared_sealed_0007",
+      "step30_rl_shared_sealed_0008",
+      "step30_rl_shared_sealed_0009",
+      "step30_rl_shared_sealed_0010",
+      "step30_rl_shared_sealed_0011",
+      "step30_rl_shared_sealed_0012",
+      "step30_rl_shared_sealed_0013",
+      "step30_rl_shared_sealed_0014",
+      "step30_rl_shared_sealed_0015",
+      "step30_rl_shared_sealed_0016",
+      "step30_rl_shared_sealed_0017",
+      "step30_rl_shared_sealed_0018",
+      "step30_rl_shared_sealed_0019",
+      "step30_rl_shared_sealed_0020",
+      "step30_rl_shared_sealed_0021",
+      "step30_rl_shared_sealed_0022",
+      "step30_rl_shared_sealed_0023",
+      "step30_rl_shared_sealed_0024",
+      "step30_rl_shared_sealed_0025",
+      "step30_rl_shared_sealed_0026",
+      "step30_rl_shared_sealed_0027",
+      "step30_rl_shared_sealed_0028",
+      "step30_rl_shared_sealed_0029",
+      "step30_rl_shared_sealed_0030",
+      "step30_rl_shared_sealed_0031",
+      "step30_rl_shared_sealed_0032",
+      "step30_rl_shared_sealed_0033",
+      "step30_rl_shared_sealed_0034",
+      "step30_rl_shared_sealed_0035",
+      "step30_rl_shared_sealed_0036",
+      "step30_rl_shared_sealed_0037",
+      "step30_rl_shared_sealed_0038",
+      "step30_rl_shared_sealed_0039",
+      "step30_rl_shared_sealed_0040"
+    ],
+    "used_before_authorized_open": false
+  },
+  "arms": {
+    "reference": {
+      "arm_id": "scratch_sac_v4",
+      "training_steps_total": 400000,
+      "members": [
+        {
+          "member_index": 0,
+          "seed": 305000,
+          "model_path": "results/step_30_5_scratch_sac_v4/seed_305000.pt",
+          "model_sha256": "2a25d2fc9f3a2040a31a0404d3c12ee11ba4760b1a3cade81dab8fe185698f41",
+          "selected_environment_steps": 60000
+        },
+        {
+          "member_index": 1,
+          "seed": 305001,
+          "model_path": "results/step_30_5_scratch_sac_v4/seed_305001.pt",
+          "model_sha256": "012d8cd8351385e7df89ba776720f8222de96535583d01275277909a16fad136",
+          "selected_environment_steps": 80000
+        },
+        {
+          "member_index": 2,
+          "seed": 305002,
+          "model_path": "results/step_30_5_scratch_sac_v4/seed_305002.pt",
+          "model_sha256": "c9ffd39fb9396d98d864a225d2c43491c7f9f28ff1feef874b96ceab92bc5d3d",
+          "selected_environment_steps": 60000
+        },
+        {
+          "member_index": 3,
+          "seed": 305003,
+          "model_path": "results/step_30_5_scratch_sac_v4/seed_305003.pt",
+          "model_sha256": "43d50c031295666b6a6416cde16b18581164dcad58f512cd3ed3bc2d9d73414a",
+          "selected_environment_steps": 20000
+        },
+        {
+          "member_index": 4,
+          "seed": 305004,
+          "model_path": "results/step_30_5_scratch_sac_v4/seed_305004.pt",
+          "model_sha256": "7e8e190dde509288847f7db7d80b51684ea6552e6249b812f69d6ea2459e3e4b",
+          "selected_environment_steps": 30000
+        }
+      ]
+    },
+    "method": {
+      "arm_id": "lfd_rehearsal_sac",
+      "training_steps_total": 400000,
+      "offline_demonstration_train_decisions": 40634,
+      "members": [
+        {
+          "member_index": 0,
+          "seed": 305000,
+          "model_path": "results/step_30_6_lfd_rehearsal_sac/seed_305000.pt",
+          "model_sha256": "f34b9fdfb8a4e403ac69ad9e9287899ed87b764147a5c6bbd6d63308d7e4d285",
+          "selected_environment_steps": 60000
+        },
+        {
+          "member_index": 1,
+          "seed": 305001,
+          "model_path": "results/step_30_6_lfd_rehearsal_sac/seed_305001.pt",
+          "model_sha256": "622c5a671e62988c6bd90f150353c93dbcb89a1f78630c528755c31f73976049",
+          "selected_environment_steps": 20000
+        },
+        {
+          "member_index": 2,
+          "seed": 305002,
+          "model_path": "results/step_30_6_lfd_rehearsal_sac/seed_305002.pt",
+          "model_sha256": "9e267cb84d506de75298ed3227d5877fcaff074cd132a79075871bba828e08b9",
+          "selected_environment_steps": 80000
+        },
+        {
+          "member_index": 3,
+          "seed": 305003,
+          "model_path": "results/step_30_6_lfd_rehearsal_sac/seed_305003.pt",
+          "model_sha256": "79733fb1f99cf12be03c6ab58f124764a7136ce5f3b62e92c966ea74fa69525e",
+          "selected_environment_steps": 50000
+        },
+        {
+          "member_index": 4,
+          "seed": 305004,
+          "model_path": "results/step_30_6_lfd_rehearsal_sac/seed_305004.pt",
+          "model_sha256": "03ad89f863496ebc4d895a723e2aa9f5f5e9f75262b08b7b352dc47312aec3fb",
+          "selected_environment_steps": 80000
+        }
+      ]
+    }
+  },
+  "fairness": {
+    "paired_by_training_seed_and_sealed_condition": true,
+    "members_per_arm": 5,
+    "conditions_per_member": 40,
+    "episodes_per_arm": 200,
+    "same_environment_reward_action_bounds_shield_and_calibration": true,
+    "deterministic_actor_mean_action": true,
+    "model_selection_or_tuning_after_open": false,
+    "rerun_after_open": false
+  },
+  "execution": {
+    "device": "cpu",
+    "torch_threads": 1,
+    "calibration_path": "results/step_30_2_tier_a_calibration.json",
+    "calibration_sha256": "4fac70dc074b05d9e0970ffa587b39bb8e914e67cdf8c433f4531d73901e0086",
+    "observation_z_threshold": 12.0,
+    "maximum_decisions": 480,
+    "maximum_axial_force_n": 30.0,
+    "open_marker_created_before_first_episode": true
+  },
+  "analysis_contract": {
+    "primary_metrics": [
+      "paired_success",
+      "unsafe_events",
+      "maximum_axial_force_n"
+    ],
+    "secondary_metrics": [
+      "paired_both_success_decision_count",
+      "learned_authority_fraction",
+      "peak_force"
+    ],
+    "success_comparison": "paired totals, per-seed differences, discordant-pair exact two-sided binomial test, and hierarchical bootstrap rate-difference CI",
+    "decision_comparison": "reference minus method among paired both-success episodes; per-seed medians and hierarchical bootstrap median CI",
+    "force_comparison": "reference minus method among paired both-success episodes; descriptive per-seed medians and hierarchical bootstrap median CI",
+    "bootstrap_draws": 100000,
+    "bootstrap_seed": 306601,
+    "hierarchy": "resample five training seeds with replacement, then forty sealed conditions within each sampled seed",
+    "reliability_preserved_rule": "method_total_successes_at_least_reference_total_successes_and_zero_unsafe_events",
+    "independent_decision_efficiency_rule": "hierarchical_bootstrap_95_percent_lower_bound_strictly_above_zero",
+    "sample_efficiency_source": "frozen development qualification only; scratch median 20000 RL steps versus LfD initialization 0 RL steps, with 40634 demonstration decisions reported separately",
+    "multiplicity_boundary": "decision and force are secondary; no post-open threshold selection"
+  },
+  "frozen_source_hashes": {
+    "steps/step_30_2_local_insertion_env.py": "3bf7d112e2c1af5f2f7f1e554963bf2b017fea73f5ce687d0bc4f512592c1c92",
+    "steps/step_30_5_safe_residual_sac.py": "34f1922f8bbba51ca94f5a2f5dc3599312a85a8ad596d95eceb211db757a7ec9",
+    "steps/step_30_5_sac_closed_loop.py": "d20366aa32df2e77fd44a442b7bfe4b1ec89ab172b0485cb6b7a256ddae9b41e",
+    "steps/step_30_5_sac_evaluation.py": "d88d6b322fd5f2b5697e95ea4155b2f8aa697829718a24a027069b49614e0c18",
+    "tools/build_step_30_6_shared_sealed_protocol.py": "e34acb1e00f4e19d37faf9ea31c2e713700540d4b12eea0b73b03e9ed83f62ca",
+    "tools/audit_step_30_6_shared_sealed_preopen.py": "3ddf57ae0fffa583fc7be2a537e43f62c6e5f6c3668e5d84d24af1fb78ada06a",
+    "tools/run_step_30_6_shared_sealed.py": "f832fac7609107a942d3ab03df4c4da3891d8516838d70000a0cdcd057fd3790",
+    "tools/analyze_step_30_6_shared_sealed.py": "3d16c61fe88cf6796f12cff6e04b88e473c5db882ff52685baac94a2612977ae",
+    "tools/audit_step_30_6_shared_sealed_result.py": "18759a5f3885472e2de95c313e93bd84cd8d5052bb5188dba00fe2966ab86f64",
+    "tools/plot_step_30_6_shared_sealed.py": "33986042324ac721bd0f4b473a6fe209d12d727a507e0f2a86e96f2110f66957"
+  },
+  "outputs": {
+    "open_marker": "results/step_30_5_30_6_shared_sealed_open_marker.json",
+    "raw_evaluation": "results/step_30_6_shared_sealed_evaluation.json",
+    "analysis": "results/step_30_6_shared_sealed_analysis.json",
+    "result_audit": "results/step_30_6_shared_sealed_result_audit.json",
+    "plot": "results/step_30_6_shared_sealed_comparison.png"
+  },
+  "next_stop": "complete_one_shot_analysis_and_freeze_then_user_review_before_step_30_7"
+}

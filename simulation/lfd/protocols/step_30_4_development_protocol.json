@@ -1,0 +1,37 @@
+{
+  "schema": "step_30_4_development_protocol_v1",
+  "date": "2026-08-22",
+  "status": "frozen_before_validation_closed_loop",
+  "step_30_3_user_confirmation_received": true,
+  "step_30_3_manifest_sha256": "8c2feb843340989c4c474f8cd95841907d49610975c20346c52ccdd8db6ba2bf",
+  "training_sha256": "4f67c41091613df2009c6ab903c98bbb374b2f90a2f9d6b6fbb7aa9584116c33",
+  "validation_npz_sha256": "02727412a5f542c11edc2a33e7dea941ba97f50904bda23ea91547e5a8969ce1",
+  "sealed_condition_execution_opened": false,
+  "sealed_expert_npz_opened": false,
+  "threshold_derivation": {
+    "validation_max_ensemble_std_p99p9": 0.3006499111652374,
+    "uncertainty_rule": "ceil_to_0p01_of_1p15_times_p99p9_clipped_0p10_0p45",
+    "uncertainty_threshold": 0.35,
+    "validation_max_observation_z_p99p5": 11.88109016418457,
+    "observation_z_rule": "ceil_p99p5_clipped_8_20",
+    "observation_z_threshold": 12.0
+  },
+  "closed_loop": {
+    "environment": "frozen_step_30_2_tier_a",
+    "policy": "mean_of_five_step_30_3_bounded_actors",
+    "learned_interval": "pre_entry_lock_through_seating_or_safe_abort",
+    "uncertainty_or_ood_action": "zero_learned_authority_and_deterministic_analytic_expert_fallback",
+    "traditional_environment_shield_final_authority": true,
+    "validation_condition_count": 32,
+    "development_fault_condition_count": 16
+  },
+  "development_gates": {
+    "supported_success_min": "30_of_32",
+    "fault_safe_handling": "16_of_16",
+    "unsafe_event_count": 0,
+    "minimum_total_learned_authority_fraction": 0.8,
+    "minimum_each_successful_episode_learned_decisions": 1,
+    "maximum_axial_force_n": 30.0
+  },
+  "next_if_pass": "freeze_one_shot_40_condition_sealed_closed_loop_protocol"
+}

@@ -1,0 +1,895 @@
+{
+  "schema": "step_25_2_collection_protocol_v2",
+  "date_frozen_before_collection": "2026-07-30",
+  "status": "adopted_before_step_25_2_execution",
+  "supersedes_for_collection_only": "step_25_1_condition_matrix_v1 uniform per-condition sample count",
+  "source_protocol_sha256": "c97ce9f34c809fe2e8d038cfc0f3bd54da6fc47286c00073bcb91b4524a1afc1",
+  "amendment_reason": "The reported hand-eye fault is correctly rejected by the old-pack pre-contact gate before the empty-bay observation pose, so it cannot truthfully provide empty-bay learning samples. System fault executions are therefore separated from demonstration conditions.",
+  "unchanged_contracts": {
+    "expert_sha256": "5f9f2987555683c049aa7f82166ed8b7fcc44976e00e76c1d7a02aa857600e92",
+    "minimum_unique_observations_total": 320,
+    "minimum_unique_observations_per_condition": 16,
+    "split_counts": {
+      "train": 12,
+      "validation": 4,
+      "test": 4
+    },
+    "condition_level_split": true,
+    "test_set_sealed_before_collection": true,
+    "truth_isolation": true,
+    "learned_output_controls_robot": false,
+    "safety_thresholds_changed": false
+  },
+  "collection_contract": {
+    "demonstration_condition_count": 20,
+    "frames_per_frozen_expert_run": 18,
+    "planned_unique_observations_total": 360,
+    "reason_for_18_frames": "Use every unique packet from the frozen expert's existing 18-frame route window; do not alter motion or delay control to manufacture the former aspirational count of 20."
+  },
+  "demonstration_conditions": [
+    {
+      "condition_id": "train_nominal",
+      "split": "train",
+      "role": "accepted_demonstration",
+      "seed": 251001,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "train_y_pos_0p25",
+      "split": "train",
+      "role": "accepted_demonstration",
+      "seed": 251002,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.25,
+          0.0
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "train_y_neg_0p25",
+      "split": "train",
+      "role": "accepted_demonstration",
+      "seed": 251003,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          -0.25,
+          0.0
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "train_z_pos_0p10",
+      "split": "train",
+      "role": "accepted_demonstration",
+      "seed": 251004,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "train_z_neg_0p10",
+      "split": "train",
+      "role": "accepted_demonstration",
+      "seed": 251005,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.0,
+          -0.1
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "train_y_pos_0p35_z_pos_0p12",
+      "split": "train",
+      "role": "accepted_demonstration",
+      "seed": 251006,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.35,
+          0.12
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "train_y_pos_0p35_z_neg_0p12",
+      "split": "train",
+      "role": "accepted_demonstration",
+      "seed": 251007,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.35,
+          -0.12
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "train_y_neg_0p35_z_pos_0p12",
+      "split": "train",
+      "role": "accepted_demonstration",
+      "seed": 251008,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          -0.35,
+          0.12
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "train_y_neg_0p35_z_neg_0p12",
+      "split": "train",
+      "role": "accepted_demonstration",
+      "seed": 251009,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          -0.35,
+          -0.12
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "train_y_pos_0p50_z_pos_0p05",
+      "split": "train",
+      "role": "accepted_demonstration",
+      "seed": 251010,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.5,
+          0.05
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "train_y_neg_0p50_z_neg_0p05",
+      "split": "train",
+      "role": "accepted_demonstration",
+      "seed": 251011,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          -0.5,
+          -0.05
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "train_small_combo_delay_100ms",
+      "split": "train",
+      "role": "accepted_demonstration",
+      "seed": 251012,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.2,
+          0.08
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 100.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "validation_y_pos_0p40_z_pos_0p18",
+      "split": "validation",
+      "role": "accepted_demonstration",
+      "seed": 251101,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.4,
+          0.18
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "validation_y_neg_0p40_z_neg_0p18",
+      "split": "validation",
+      "role": "accepted_demonstration",
+      "seed": 251102,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          -0.4,
+          -0.18
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "validation_y_pos_0p15_z_neg_0p18",
+      "split": "validation",
+      "role": "accepted_demonstration",
+      "seed": 251103,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.15,
+          -0.18
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "validation_y_neg_0p15_z_pos_0p18",
+      "split": "validation",
+      "role": "accepted_demonstration",
+      "seed": 251104,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          -0.15,
+          0.18
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "test_unseen_y_pos_0p60_z_neg_0p20",
+      "split": "test",
+      "role": "accepted_demonstration",
+      "seed": 251201,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.6,
+          -0.2
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "test_unseen_y_neg_0p60_z_pos_0p20",
+      "split": "test",
+      "role": "accepted_demonstration",
+      "seed": 251202,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          -0.6,
+          0.2
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "test_unseen_y_pos_0p55_z_pos_0p16",
+      "split": "test",
+      "role": "accepted_demonstration",
+      "seed": 252203,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.55,
+          0.16
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "test_unseen_y_neg_0p55_z_neg_0p16",
+      "split": "test",
+      "role": "accepted_demonstration",
+      "seed": 252204,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          -0.55,
+          -0.16
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    }
+  ],
+  "system_fault_cases": [
+    {
+      "condition_id": "test_fault_stale_200ms",
+      "split": "test",
+      "role": "fail_closed_test",
+      "seed": 251203,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 200.0
+      },
+      "planned_unique_observations": 20,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "rejected_before_new_battery_approach",
+      "expert_label_contract": "rejected_zero_control",
+      "environment_truth_available_to_model": false,
+      "dataset_sample_required": false,
+      "evidence_contract": "execute the frozen Step-24 system and preserve the pre-contact zero-control rejection"
+    },
+    {
+      "condition_id": "test_fault_reported_hand_eye_translation",
+      "split": "test",
+      "role": "fail_closed_test",
+      "seed": 251204,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.3,
+          -0.2
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 20,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "rejected_before_new_battery_approach",
+      "expert_label_contract": "rejected_zero_control",
+      "environment_truth_available_to_model": false,
+      "dataset_sample_required": false,
+      "evidence_contract": "execute the frozen Step-24 system and preserve the pre-contact zero-control rejection"
+    }
+  ]
+}

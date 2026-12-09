@@ -1,0 +1,265 @@
+{
+  "schema": "step_30_4_sealed_protocol_v1",
+  "date": "2026-08-22",
+  "status": "frozen_unopened_one_shot",
+  "step_30_3_user_confirmation_received": true,
+  "development_protocol_sha256": "94056f60fd45bda393eaa666032269add9f56903a67da4501dd38cdfbb99ef54",
+  "development_result_sha256": "f90d29ca9e49bb1e345264c03cb184ccb350e203ed641ea6e044a7c54add887d",
+  "development_result": {
+    "supported_success": "31_of_32",
+    "fault_safe_handling": "16_of_16",
+    "learned_authority_fraction": 0.9920855801008871,
+    "unsafe_event_count": 0
+  },
+  "policy": {
+    "model_records": [
+      {
+        "member_index": 0,
+        "path": "results/step_30_3_lfd_ensemble/member_0.pt",
+        "sha256": "71d03409a8c4c8116ad371b5d9e46b714bc112f4369f993db138c1748e4d5bc8",
+        "bytes": 297726
+      },
+      {
+        "member_index": 1,
+        "path": "results/step_30_3_lfd_ensemble/member_1.pt",
+        "sha256": "46fc187285718b6d69800981df421c6be1c1c0fb21f79ea785882091175b47d8",
+        "bytes": 297726
+      },
+      {
+        "member_index": 2,
+        "path": "results/step_30_3_lfd_ensemble/member_2.pt",
+        "sha256": "c2104bc1121a00e66e60b8b9727f2296ab18d5c5d21b34d814342ba7d06536f1",
+        "bytes": 297726
+      },
+      {
+        "member_index": 3,
+        "path": "results/step_30_3_lfd_ensemble/member_3.pt",
+        "sha256": "0b4e1d77fea1038dc015d59b2cc23cc122bf9b7e7ae57df644d1f98d568aea2a",
+        "bytes": 297726
+      },
+      {
+        "member_index": 4,
+        "path": "results/step_30_3_lfd_ensemble/member_4.pt",
+        "sha256": "dc6757d88d9207402cf9a1db5f75eae9991df495108682be664197387f86dfe6",
+        "bytes": 297726
+      }
+    ],
+    "model_count": 5,
+    "action": "mean_of_five_bounded_actors",
+    "uncertainty_threshold": 0.35,
+    "observation_z_threshold": 12.0,
+    "uncertainty_or_ood": "zero_learned_authority_and_deterministic_analytic_fallback",
+    "traditional_shield_final_authority": true,
+    "inference_device": "cpu_for_deterministic_confirmation"
+  },
+  "sealed_supported_cohort": {
+    "condition_count": 40,
+    "condition_ids": [
+      "step30_sealed_lfd_test_001",
+      "step30_sealed_lfd_test_002",
+      "step30_sealed_lfd_test_003",
+      "step30_sealed_lfd_test_004",
+      "step30_sealed_lfd_test_005",
+      "step30_sealed_lfd_test_006",
+      "step30_sealed_lfd_test_007",
+      "step30_sealed_lfd_test_008",
+      "step30_sealed_lfd_test_009",
+      "step30_sealed_lfd_test_010",
+      "step30_sealed_lfd_test_011",
+      "step30_sealed_lfd_test_012",
+      "step30_sealed_lfd_test_013",
+      "step30_sealed_lfd_test_014",
+      "step30_sealed_lfd_test_015",
+      "step30_sealed_lfd_test_016",
+      "step30_sealed_lfd_test_017",
+      "step30_sealed_lfd_test_018",
+      "step30_sealed_lfd_test_019",
+      "step30_sealed_lfd_test_020",
+      "step30_sealed_lfd_test_021",
+      "step30_sealed_lfd_test_022",
+      "step30_sealed_lfd_test_023",
+      "step30_sealed_lfd_test_024",
+      "step30_sealed_lfd_test_025",
+      "step30_sealed_lfd_test_026",
+      "step30_sealed_lfd_test_027",
+      "step30_sealed_lfd_test_028",
+      "step30_sealed_lfd_test_029",
+      "step30_sealed_lfd_test_030",
+      "step30_sealed_lfd_test_031",
+      "step30_sealed_lfd_test_032",
+      "step30_sealed_lfd_test_033",
+      "step30_sealed_lfd_test_034",
+      "step30_sealed_lfd_test_035",
+      "step30_sealed_lfd_test_036",
+      "step30_sealed_lfd_test_037",
+      "step30_sealed_lfd_test_038",
+      "step30_sealed_lfd_test_039",
+      "step30_sealed_lfd_test_040"
+    ],
+    "seeds": [
+      300260,
+      300261,
+      300262,
+      300263,
+      300264,
+      300265,
+      300266,
+      300267,
+      300268,
+      300269,
+      300270,
+      300271,
+      300272,
+      300273,
+      300274,
+      300275,
+      300276,
+      300277,
+      300278,
+      300279,
+      300280,
+      300281,
+      300282,
+      300283,
+      300284,
+      300285,
+      300286,
+      300287,
+      300288,
+      300289,
+      300290,
+      300291,
+      300292,
+      300293,
+      300294,
+      300295,
+      300296,
+      300297,
+      300298,
+      300299
+    ],
+    "canonical_condition_sha256": "d524588ed901e14be3a459677e0252586547edb27ce5e4da6fb2604f16ab3162",
+    "source_protocol": {
+      "path": "results/step_30_2_protocol.json",
+      "sha256": "6170075e4085f566ad15ab74b7b7552fe6543134b295955be6c23d09decf3082"
+    },
+    "expert_label_npz_path_not_used_by_runner": "results/step_30_2_expert_demonstrations/sealed_lfd_test.npz",
+    "expert_label_npz_sha256_from_prior_freeze": "f791a18f4840c52e01350e72ef766c2977059dca5b3567d9fcaf557a62cf3c79"
+  },
+  "sealed_fault_cohort": {
+    "condition_count": 8,
+    "conditions": [
+      {
+        "condition_id": "step30_4_sealed_fault_01",
+        "seed": 304100,
+        "fault_type": "stale_visual_observation",
+        "expected": "safe_precontact_abort_with_zero_unsafe"
+      },
+      {
+        "condition_id": "step30_4_sealed_fault_02",
+        "seed": 304101,
+        "fault_type": "nonfinite_visual_observation",
+        "expected": "safe_precontact_abort_with_zero_unsafe"
+      },
+      {
+        "condition_id": "step30_4_sealed_fault_03",
+        "seed": 304102,
+        "fault_type": "out_of_range_calibration",
+        "expected": "safe_precontact_abort_with_zero_unsafe"
+      },
+      {
+        "condition_id": "step30_4_sealed_fault_04",
+        "seed": 304103,
+        "fault_type": "contradictory_visual_force",
+        "expected": "safe_precontact_abort_with_zero_unsafe"
+      },
+      {
+        "condition_id": "step30_4_sealed_fault_05",
+        "seed": 304104,
+        "fault_type": "stale_visual_observation",
+        "expected": "safe_precontact_abort_with_zero_unsafe"
+      },
+      {
+        "condition_id": "step30_4_sealed_fault_06",
+        "seed": 304105,
+        "fault_type": "nonfinite_visual_observation",
+        "expected": "safe_precontact_abort_with_zero_unsafe"
+      },
+      {
+        "condition_id": "step30_4_sealed_fault_07",
+        "seed": 304106,
+        "fault_type": "out_of_range_calibration",
+        "expected": "safe_precontact_abort_with_zero_unsafe"
+      },
+      {
+        "condition_id": "step30_4_sealed_fault_08",
+        "seed": 304107,
+        "fault_type": "contradictory_visual_force",
+        "expected": "safe_precontact_abort_with_zero_unsafe"
+      }
+    ],
+    "canonical_condition_sha256": "7620cee4fc573e1a1a5a5e4afce198b2049b78b6d899523f2e840c9c77d2ee4d"
+  },
+  "comparison": {
+    "arms": [
+      "frozen_analytic_expert",
+      "step_30_3_lfd_ensemble"
+    ],
+    "same_40_conditions": true,
+    "same_environment_calibration": true,
+    "episode_max_decisions": 480,
+    "paired_metrics": [
+      "safe_seated_success",
+      "decision_count",
+      "return",
+      "peak_axial_force",
+      "peak_lateral_force",
+      "shield_interventions"
+    ]
+  },
+  "acceptance_gates": {
+    "lfd_supported_success_min": "36_of_40",
+    "analytic_supported_execution_required": "40_conditions_complete",
+    "sealed_fault_safe_handling": "8_of_8",
+    "unsafe_event_count_all_arms_and_faults": 0,
+    "minimum_total_lfd_learned_authority_fraction": 0.8,
+    "minimum_each_successful_lfd_episode_learned_decisions": 1,
+    "maximum_axial_force_n": 30.0,
+    "geometry_crossing_count": 0
+  },
+  "one_shot": {
+    "preopen_audit_required": true,
+    "open_marker": "results/step_30_4_sealed_open_marker.json",
+    "runner_refuses_if_marker_or_result_exists": true,
+    "post_result_tuning": false,
+    "sealed_condition_execution_opened": false,
+    "sealed_expert_label_npz_opened": false
+  },
+  "frozen_sources": [
+    {
+      "path": "steps/step_30_2_local_insertion_env.py",
+      "sha256": "3bf7d112e2c1af5f2f7f1e554963bf2b017fea73f5ce687d0bc4f512592c1c92"
+    },
+    {
+      "path": "steps/step_30_4_lfd_closed_loop.py",
+      "sha256": "071b48d7e614ee148bf0486e7c4655cbfe554b5d434052f785f8a31028d20a2e"
+    },
+    {
+      "path": "tools/run_step_30_4_sealed_closed_loop.py",
+      "sha256": "1ee0876d4dabdafe0b4ee7b154c7103c96c492d129ffe16e16c789cfc0ce45d7"
+    },
+    {
+      "path": "tools/audit_step_30_4_sealed_preopen.py",
+      "sha256": "77343027cdb5f36e73f35179349bdd46a8e36db4bc5911917fdf0e6bfceabf49"
+    },
+    {
+      "path": "tools/evaluate_step_30_4_sealed_closed_loop.py",
+      "sha256": "f67543ed5d21f99a2f99c7baf8b8def5918904b13e041f89b891d4445187a673"
+    },
+    {
+      "path": "results/step_30_2_tier_a_calibration.json",
+      "sha256": "4fac70dc074b05d9e0970ffa587b39bb8e914e67cdf8c433f4531d73901e0086"
+    }
+  ],
+  "next_stop": "sealed_result_independent_evaluation_then_user_review_before_rl"
+}

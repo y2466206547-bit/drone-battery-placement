@@ -1,0 +1,136 @@
+{
+  "schema": "step_26_5_gui_consistency_protocol_v1",
+  "date_frozen_before_remediation_training": "2026-08-01",
+  "status": "frozen_before_remediation_training_and_new_confirmation",
+  "objective": "Remove one renderer-sensitive non-geometric detector ranking score from the limited learned policy, then independently verify identical supervised authority behavior in GUI and headless rendering.",
+  "scope_of_prior_result": {
+    "step_26_4_headless_result_is_immutable": true,
+    "step_26_4_claim_remains_headless_only": true,
+    "two_observed_gui_rejections_are_development_diagnostics_only": true,
+    "diagnostic_runs_may_not_count_as_confirmation": true
+  },
+  "diagnosed_domain_shift": {
+    "affected_feature": "detector_score",
+    "feature_semantics": "connected-component area multiplied by image-center proximity",
+    "geometry_required_for_control": false,
+    "observed_geometry_remained_consistent": true,
+    "observed_failure": "model_gate_reject:ood_support"
+  },
+  "frozen_remediation": {
+    "method": "retrain_same_deterministic_mlp_ensemble_with_33_feature_allowlist",
+    "removed_features": [
+      "detector_score"
+    ],
+    "retained_feature_count": 33,
+    "training_rows": "exact Step-25.5 training and validation development boundary; old Step-25.2 test and all confirmatory rows remain excluded",
+    "gui_diagnostic_labels_used_for_training": false,
+    "gui_diagnostic_features_used_for_training": false,
+    "new_gui_confirmation_used_for_training_selection_or_calibration": false,
+    "threshold_relaxation_allowed": false,
+    "score_clipping_or_renderer_specific_override_allowed": false
+  },
+  "unchanged_authority_and_safety": {
+    "explicit_cli_opt_in_required": true,
+    "maximum_learned_control_events_per_run": 1,
+    "allowed_axes": [
+      "world_Y",
+      "world_Z"
+    ],
+    "world_x_or_rotation_authority": false,
+    "trajectory_joint_or_contact_authority": false,
+    "analytical_supervisor_required": true,
+    "model_uncertainty_gate_retained": true,
+    "remaining_feature_ood_gate_retained": true,
+    "single_axis_and_norm_output_limits_retained": true,
+    "collision_clearance_force_and_penetration_gates_unchanged": true,
+    "penetration_or_noninterface_contact_allowed": false,
+    "new_motion_or_observation_allowed": false
+  },
+  "preconfirmation_acceptance": {
+    "all_development_accept_rows_must_remain_covered": true,
+    "all_development_reject_rows_must_remain_rejected": true,
+    "all_eight_model_faults_must_reject_with_zero_output": true,
+    "two_gui_diagnostics_must_replay_without_detector_score_ood_rejection": true,
+    "analytical_learned_disagreement_mm_max": 0.3,
+    "learned_frame_residual_mm_max": 0.2
+  },
+  "new_gui_confirmation": {
+    "conditions_frozen_before_model_training": true,
+    "condition_count": 4,
+    "arms_per_condition": [
+      "frozen_analytical",
+      "limited_learned"
+    ],
+    "planned_complete_runs": 8,
+    "conditions": [
+      {
+        "condition_id": "gui_confirm_y_pos_0p45_z_pos_0p10",
+        "seed": 265201,
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.45,
+          0.1
+        ]
+      },
+      {
+        "condition_id": "gui_confirm_y_pos_0p45_z_neg_0p10",
+        "seed": 265202,
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.45,
+          -0.1
+        ]
+      },
+      {
+        "condition_id": "gui_confirm_y_neg_0p45_z_pos_0p10",
+        "seed": 265203,
+        "bay_body_translation_error_mm": [
+          0.0,
+          -0.45,
+          0.1
+        ]
+      },
+      {
+        "condition_id": "gui_confirm_y_neg_0p45_z_neg_0p10",
+        "seed": 265204,
+        "bay_body_translation_error_mm": [
+          0.0,
+          -0.45,
+          -0.1
+        ]
+      }
+    ],
+    "normal_speed_step_delay_s": 0.0,
+    "full_swap_success_required_per_arm": "4/4",
+    "learned_arm_authorization_required": "4/4",
+    "learned_control_event_count_required_per_learned_run": 1,
+    "unsafe_execution_count_max": 0,
+    "preentry_true_yz_error_mm_max": 0.4,
+    "paired_preentry_degradation_mm_max": 0.25,
+    "same_existing_action_sequence_required": true,
+    "new_motion_or_observation_allowed": false
+  },
+  "headless_regression": {
+    "original_step_26_4_evidence_must_remain_unchanged": true,
+    "new_model_must_offline_replay_original_step_26_4_inputs": true,
+    "new_model_authorization_required": "4/4"
+  },
+  "claim_boundary": {
+    "may_claim_after_pass": "one-shot supervised learned YZ pre-entry control is consistent across the tested GUI and headless renderer modes",
+    "may_not_claim": [
+      "learning improves full-swap success rate",
+      "general renderer invariance",
+      "contact-phase learning",
+      "reinforcement learning",
+      "physical-system success or safety"
+    ]
+  },
+  "learned_output_controls_robot_at_protocol_freeze": false,
+  "new_confirmation_opened_at_protocol_freeze": false,
+  "video_created": false,
+  "diagnostic_evidence": {
+    "path": "results/step_26_5_gui_domain_diagnostic.json",
+    "sha256": "da15cfa49024441a708093db65c07ef1b3ab6e771d94a3ebfc783608981b41db",
+    "run_count": 2
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "schema": "step_30_6_lfd_sac_initialization_protocol_v1",
+  "date": "2026-08-22",
+  "status": "frozen_before_initialization_adaptation",
+  "purpose": "adapt each frozen generalized-LfD deterministic actor to the Step-30.5 physical-domain normalizer",
+  "data": {
+    "train": {
+      "path": "results/step_30_2_expert_demonstrations/train.npz",
+      "sha256": "df28c9f94f49d1e4d127f40caac6bbd2e8c6e78314bb2e9595e13f77905941bf",
+      "bytes": 3934798
+    },
+    "validation": {
+      "path": "results/step_30_2_expert_demonstrations/validation.npz",
+      "sha256": "02727412a5f542c11edc2a33e7dea941ba97f50904bda23ea91547e5a8969ce1",
+      "bytes": 1024654
+    },
+    "sealed_lfd_test_opened": false,
+    "step_30_5_30_6_shared_sealed_opened": false,
+    "historical_formal_data_used": false
+  },
+  "normalization": {
+    "path": "results/step_30_5_training_domain_normalization.json",
+    "sha256": "a82df35c22b5a00afb08860bb9c09531e04f155f7c74c7c14e50ff31cb1981a2",
+    "bytes": 3194
+  },
+  "member_mapping": [
+    {
+      "member_index": 0,
+      "lfd_member": {
+        "path": "results/step_30_3_lfd_ensemble/member_0.pt",
+        "sha256": "71d03409a8c4c8116ad371b5d9e46b714bc112f4369f993db138c1748e4d5bc8",
+        "bytes": 297726
+      },
+      "bootstrap_seed": 303000,
+      "paired_rl_seed": 305000,
+      "output": "results/step_30_6_lfd_sac_initializers/member_0.pt"
+    },
+    {
+      "member_index": 1,
+      "lfd_member": {
+        "path": "results/step_30_3_lfd_ensemble/member_1.pt",
+        "sha256": "46fc187285718b6d69800981df421c6be1c1c0fb21f79ea785882091175b47d8",
+        "bytes": 297726
+      },
+      "bootstrap_seed": 303001,
+      "paired_rl_seed": 305001,
+      "output": "results/step_30_6_lfd_sac_initializers/member_1.pt"
+    },
+    {
+      "member_index": 2,
+      "lfd_member": {
+        "path": "results/step_30_3_lfd_ensemble/member_2.pt",
+        "sha256": "c2104bc1121a00e66e60b8b9727f2296ab18d5c5d21b34d814342ba7d06536f1",
+        "bytes": 297726
+      },
+      "bootstrap_seed": 303002,
+      "paired_rl_seed": 305002,
+      "output": "results/step_30_6_lfd_sac_initializers/member_2.pt"
+    },
+    {
+      "member_index": 3,
+      "lfd_member": {
+        "path": "results/step_30_3_lfd_ensemble/member_3.pt",
+        "sha256": "0b4e1d77fea1038dc015d59b2cc23cc122bf9b7e7ae57df644d1f98d568aea2a",
+        "bytes": 297726
+      },
+      "bootstrap_seed": 303003,
+      "paired_rl_seed": 305003,
+      "output": "results/step_30_6_lfd_sac_initializers/member_3.pt"
+    },
+    {
+      "member_index": 4,
+      "lfd_member": {
+        "path": "results/step_30_3_lfd_ensemble/member_4.pt",
+        "sha256": "dc6757d88d9207402cf9a1db5f75eae9991df495108682be664197387f86dfe6",
+        "bytes": 297726
+      },
+      "bootstrap_seed": 303004,
+      "paired_rl_seed": 305004,
+      "output": "results/step_30_6_lfd_sac_initializers/member_4.pt"
+    }
+  ],
+  "transfer_scope": {
+    "hidden_1": true,
+    "hidden_2": true,
+    "mean_head": true,
+    "log_std_head": false,
+    "critics": false,
+    "target_critics": false,
+    "entropy_temperature": false,
+    "claim": "behavior_cloning_actor_initialization_only"
+  },
+  "optimization": {
+    "optimizer": "Adam",
+    "learning_rate": 0.0003,
+    "weight_decay": 1e-05,
+    "batch_size": 512,
+    "maximum_epochs": 160,
+    "minimum_epochs": 30,
+    "early_stopping_patience": 20,
+    "gradient_norm_clip": 5.0,
+    "rare_training_weight": 8.0,
+    "loss": "normalized_action_MSE",
+    "selection": "validation_overall_MSE_plus_rare_MSE",
+    "condition_level_bootstrap_reproduced": true
+  },
+  "acceptance": {
+    "five_initializers": true,
+    "validation_normalized_mae_max": 0.08,
+    "validation_p95_absolute_error_max": 0.25,
+    "rare_normalized_mae_max": 0.15,
+    "all_outputs_bounded_and_finite": true,
+    "log_std_preservation_unit_test": true
+  },
+  "sources": [
+    {
+      "path": "steps/step_30_3_generalized_lfd.py",
+      "sha256": "36b6e161a933af34215214b97f32c206f8001053be4f429783bcbb0f6a7a3b8f",
+      "bytes": 3061
+    },
+    {
+      "path": "steps/step_30_5_safe_residual_sac.py",
+      "sha256": "34f1922f8bbba51ca94f5a2f5dc3599312a85a8ad596d95eceb211db757a7ec9",
+      "bytes": 13909
+    },
+    {
+      "path": "steps/step_30_6_lfd_sac_initialization.py",
+      "sha256": "ff83291dcecc885fe8a929f94c7b64fa444503b61d967c89e87fb16d82bf98fe",
+      "bytes": 2127
+    },
+    {
+      "path": "tools/train_step_30_6_lfd_actor_initializers.py",
+      "sha256": "e048be4b0bf65b1eba382da645e214bb92c0631186c8236b1e000850db53f4c9",
+      "bytes": 9910
+    },
+    {
+      "path": "tools/test_step_30_6_lfd_sac_initialization.py",
+      "sha256": "f5590b314812e87bc287ac53a00acd781b4984aa090a05e51e64634d5bbff880",
+      "bytes": 2988
+    }
+  ],
+  "next_stop": "train_and_independently_test_five_initializers_before_freezing_rl_protocol"
+}

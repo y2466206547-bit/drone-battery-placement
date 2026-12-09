@@ -1,0 +1,45 @@
+{
+  "schema": "step_30_6_rehearsal_tuning_protocol_v1",
+  "date": "2026-08-22",
+  "status": "frozen_before_execution",
+  "naive_lfd_init_preserved": {
+    "path": "results/step_30_6_training.json",
+    "sha256": "81914cb6306a67f52875bbcc64503b1a4c9e539bdb40964a694aef7dcb0a319e"
+  },
+  "tuning_seeds": [
+    306100,
+    306101
+  ],
+  "same_streams": true,
+  "candidates": [
+    {
+      "candidate_id": "rehearsal_every_1",
+      "interval": 1,
+      "path": "results/step_30_6_rehearsal_candidate_protocols/rehearsal_every_1.json",
+      "sha256": "14d301d061d22932edcb0e3949f1e9a621facbcf2356bd6baa8605521edeabfa"
+    },
+    {
+      "candidate_id": "rehearsal_every_4",
+      "interval": 4,
+      "path": "results/step_30_6_rehearsal_candidate_protocols/rehearsal_every_4.json",
+      "sha256": "7cfcc14ed631a9cc5da107f891a21bc94498f2fbf308f3759b568b47bea7bc47"
+    }
+  ],
+  "selection_rule": [
+    "maximize_minimum_post_update_success_count",
+    "maximize_total_post_update_success_count",
+    "minimize_median_success_decisions_at_selected_post_update_checkpoints",
+    "minimize_rehearsal_frequency_and_candidate_id"
+  ],
+  "post_update_checkpoint_required": true,
+  "fixed": [
+    "SAC",
+    "normalization",
+    "reward",
+    "shield",
+    "learning_starts",
+    "optimizer_budget",
+    "conditions"
+  ],
+  "shared_sealed_executed": false
+}

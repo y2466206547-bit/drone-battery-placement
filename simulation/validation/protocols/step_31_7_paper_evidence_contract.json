@@ -1,0 +1,175 @@
+{
+  "schema": "step_31_7_paper_evidence_contract_v1",
+  "date": "2026-08-27",
+  "status": "frozen_read_only_evidence_package_contract",
+  "purpose_priority": [
+    "master_graduation_and_thesis",
+    "conference_submission_before_end_of_2026",
+    "engineering_project_as_supporting_carrier"
+  ],
+  "allowed_operations": [
+    "read_frozen_results",
+    "derive_tables_and_figures_without_new_inference",
+    "write_claim_matrix_paper_outline_thesis_outline_and_reproduction_index",
+    "audit_document_sync_and_hashes"
+  ],
+  "forbidden_operations": [
+    "training_or_checkpoint_selection",
+    "simulation_or_sealed_rerun",
+    "threshold_hyperparameter_or_claim_gate_change",
+    "full_isaac_gui_or_video_execution",
+    "step31_6_execution",
+    "real_robot_claim"
+  ],
+  "frozen_inputs": [
+    {
+      "path": "results/step_30_8_analysis.json",
+      "sha256": "37f11561fa8071f6f61226bf3b8ad0427d462bf5e04898eb10c32c87097b152e",
+      "bytes": 58616
+    },
+    {
+      "path": "results/step_30_8_manifest.json",
+      "sha256": "87cbb473118f829c85eb08a794ec406fad117b9325d114f52d00f7202ec843df",
+      "bytes": 7473
+    },
+    {
+      "path": "results/step_30_9c1_thesis_evidence_analysis.json",
+      "sha256": "92a1e885b80d42ef75906e2c6da4719e79597f4a94bfe439af75b6789bafd23c",
+      "bytes": 9737
+    },
+    {
+      "path": "results/step_30_9c1_result_manifest.json",
+      "sha256": "dfa6c00b6321185827f11515b8937121cdeffa5c5b1f527644a142f500bab12a",
+      "bytes": 4547
+    },
+    {
+      "path": "results/step_31_1_ai_method_contract.json",
+      "sha256": "3616031169e74b639e3a4fb779179471b130f4f9fcc6d3033aabe4e9ecf0b35f",
+      "bytes": 8548
+    },
+    {
+      "path": "results/step_31_1_result_manifest.json",
+      "sha256": "66133e6f6929c4d3f919b434d72854536b23a75cf2fb24ba30d11f6b11277b06",
+      "bytes": 3719
+    },
+    {
+      "path": "results/step_31_3_bounded_analysis.json",
+      "sha256": "5ee4690fcfdcbf4d3ee1d992e5fbdf026e8a1daae2f9559b4ae69a134055d77d",
+      "bytes": 5450
+    },
+    {
+      "path": "results/step_31_3_result_manifest.json",
+      "sha256": "7a6e59aae8ccd701a4e0d9b0ef65f7d470943ff5a4c147422281c7f2fb7b3cee",
+      "bytes": 7372
+    },
+    {
+      "path": "results/step_31_4_formal_analysis.json",
+      "sha256": "cde512db0db0c18199a580ad918f9501e744ea82f4645bd3edde080d9e17de3d",
+      "bytes": 6167
+    },
+    {
+      "path": "results/step_31_4_result_manifest.json",
+      "sha256": "40d9a900917955e263c1f13c178ea93c90f65ac69ab8dee011d6b8b520bd02a1",
+      "bytes": 8345
+    },
+    {
+      "path": "results/step_31_4a_ablation_analysis.json",
+      "sha256": "3eb2bf20b0efb4fe87686c459150d0f020c500a06c9ba01a7ff9c0bd46baf80a",
+      "bytes": 8104
+    },
+    {
+      "path": "results/step_31_4a_result_manifest.json",
+      "sha256": "39e3b7b5f16a8b7874e0134f233de1c908fb65d2b8e528610fef19f0e16e9405",
+      "bytes": 10223
+    },
+    {
+      "path": "results/step_31_5_sealed_analysis.json",
+      "sha256": "819bfc5c648b18643792076c83572fea72be4e12860f4d32cd6d2d8774ab1741",
+      "bytes": 81637
+    },
+    {
+      "path": "results/step_31_5_result_manifest.json",
+      "sha256": "dc97319144a206d33a596c2944e7f989ddb651a922dcbcf967de2fdde54d6f31",
+      "bytes": 12331
+    },
+    {
+      "path": "results/step_31_5_execution_marker.json",
+      "sha256": "33ac3db6b0aeae951a36a1c1903680c3f69f5f877e9f594a270bdc0b90822425",
+      "bytes": 539
+    }
+  ],
+  "evidence_sources": [
+    {
+      "path": "tools/build_step_31_7_evidence_contract.py",
+      "sha256": "8e02e03e8106377618e1ff188c5c1d35bbd1fba963deb12222ffc0764afe0cde",
+      "bytes": 5119
+    },
+    {
+      "path": "tools/audit_step_31_7_evidence_contract.py",
+      "sha256": "066ec90e6e3b26d0f42fed17e34d9aa724a94dadee39604f1b080bed54ee5b1f",
+      "bytes": 3725
+    },
+    {
+      "path": "tools/build_step_31_7_paper_evidence.py",
+      "sha256": "7f7a54153466476b14541f577467a37d8070ca435ab14f476b858475ccffde80",
+      "bytes": 24903
+    },
+    {
+      "path": "tools/plot_step_31_7_paper_evidence.py",
+      "sha256": "9b5c785355676d4775da228b6c3971c2809366baa07fdb40d535063b8fb67b57",
+      "bytes": 5926
+    },
+    {
+      "path": "tools/audit_step_31_7_result.py",
+      "sha256": "d44e6894f6ffbdfb3e2010222c3e0a5076ff955e5b860e9b82052b566756f6e8",
+      "bytes": 6217
+    },
+    {
+      "path": "tools/audit_step_31_7_project_sync.py",
+      "sha256": "387b2846dc3ad2b3b9135521b2763286faa35eb67416f0495207efd9cffcb1f6",
+      "bytes": 3312
+    },
+    {
+      "path": "tools/build_step_31_7_result_manifest.py",
+      "sha256": "3ce97dd6946f93e611ddfa67c006f3585cf0fcaf2cd52519885d417ae385d88c",
+      "bytes": 4112
+    },
+    {
+      "path": "tools/audit_step_31_7_result_manifest.py",
+      "sha256": "c18faf0cfe4b60189321b442dc091e504265cd825bf91fa77a373bd458857c8e",
+      "bytes": 2899
+    }
+  ],
+  "paper_positioning": {
+    "recommended_title_en": "Demonstration-Replay Safe Residual Reinforcement Learning for Vision-Force Battery Insertion: Reliability-Efficiency Trade-offs and Safety Evidence",
+    "recommended_title_zh": "面向视觉—力觉无人机电池插装的示教回放安全残差强化学习：可靠性—效率权衡与安全证据",
+    "primary_supported_mechanism": "demonstration_transition_critic_warm_start_and_replay",
+    "secondary_system_contribution": "layered_vision_lfd_residual_rl_and_final_safety_shield",
+    "historical_method_name": "QDR-SAC",
+    "q_filter_status": "evaluated_but_sealed_overall_advantage_not_supported"
+  },
+  "required_claims": [
+    "qdr_reliability_improves_over_step30_actor_only_rehearsal",
+    "demo_critic_replay_has_supported_reliability_effect",
+    "qdr_improves_decision_efficiency_over_matched_zero_step_teacher",
+    "qdr_fails_preregistered_teacher_reliability_noninferiority",
+    "q_filter_has_no_supported_overall_advantage",
+    "all_reported_faults_safe_and_zero_unsafe_in_the_frozen_tier_a_scope",
+    "five_nonzero_rl_checkpoints_have_high_learned_authority"
+  ],
+  "prohibited_claims": [
+    "qdr_dominates_the_teacher",
+    "teacher_reliability_is_preserved",
+    "q_filter_is_proven_effective",
+    "real_robot_or_full_isaac_validation_complete",
+    "end_to_end_rl_or_end_to_end_lfd",
+    "step31_6_was_executed",
+    "sealed_result_was_rerun_or_retuned"
+  ],
+  "frozen_boundaries": {
+    "step31_5_rerun_allowed": false,
+    "step31_6_authorized": false,
+    "training_simulation_gui_video_executed_in_step31_7": false,
+    "next_gate": "user_review_of_step31_7_paper_content_before_any_new_research_or_manuscript_expansion"
+  }
+}

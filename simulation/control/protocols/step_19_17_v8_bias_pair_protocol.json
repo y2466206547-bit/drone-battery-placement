@@ -1,0 +1,353 @@
+{
+  "schema": "step_19_17_v8_bias_pair_protocol_v1",
+  "date": "2026-08-26",
+  "status": "frozen_before_paired_causal_execution",
+  "scope": "three fresh matched conditions, original v7 bias versus neutral v8 bias; diagnostic only",
+  "causal_contrast": {
+    "original": {
+      "mechanical_y_bias_mm": -3.0,
+      "mechanical_roll_bias_deg": -0.45
+    },
+    "neutral": {
+      "mechanical_y_bias_mm": 0.0,
+      "mechanical_roll_bias_deg": 0.0
+    },
+    "joint_change_limitation": "Y and roll are neutralized together; individual effects are not identifiable",
+    "all_other_v7_runtime_changes": []
+  },
+  "condition_generation": {
+    "namespace": "192230-192232",
+    "prior_seed_overlap_count": 0,
+    "selected_before_execution": true,
+    "conditions": [
+      {
+        "condition_id": "negative_y_bias_pair",
+        "seed": 192230,
+        "values": [
+          -0.68,
+          0.13,
+          0.69,
+          -0.47,
+          0.15,
+          0.415,
+          1.0,
+          52.0
+        ]
+      },
+      {
+        "condition_id": "positive_y_bias_pair",
+        "seed": 192231,
+        "values": [
+          0.54,
+          0.08,
+          0.73,
+          -0.49,
+          -0.07,
+          0.418,
+          0.96,
+          40.0
+        ]
+      },
+      {
+        "condition_id": "heavy_low_friction_bias_pair",
+        "seed": 192232,
+        "values": [
+          0.63,
+          -0.12,
+          -0.64,
+          0.65,
+          -0.23,
+          0.421,
+          0.79,
+          97.0
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "step19_17_v8_pair_negative_y_bias_pair_original_bias_analytic",
+      "condition_id": "negative_y_bias_pair",
+      "condition_class": "paired_causal_diagnostic_not_full_matrix",
+      "bias_arm": "original_bias",
+      "physical_system": "step19_17_v7_original_bias_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192230,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.68,
+        0.13,
+        "--new-battery-xy-mm",
+        0.69,
+        -0.47,
+        "--new-battery-yaw-deg",
+        0.15,
+        "--battery-mass",
+        0.415,
+        "--friction-scale",
+        1.0,
+        "--wrist-observation-delay-ms",
+        52.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v8_pair_negative_y_bias_pair_neutral_bias_analytic",
+      "condition_id": "negative_y_bias_pair",
+      "condition_class": "paired_causal_diagnostic_not_full_matrix",
+      "bias_arm": "neutral_bias",
+      "physical_system": "step19_17_v8_neutral_bias_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192230,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.68,
+        0.13,
+        "--new-battery-xy-mm",
+        0.69,
+        -0.47,
+        "--new-battery-yaw-deg",
+        0.15,
+        "--battery-mass",
+        0.415,
+        "--friction-scale",
+        1.0,
+        "--wrist-observation-delay-ms",
+        52.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v8_pair_positive_y_bias_pair_original_bias_analytic",
+      "condition_id": "positive_y_bias_pair",
+      "condition_class": "paired_causal_diagnostic_not_full_matrix",
+      "bias_arm": "original_bias",
+      "physical_system": "step19_17_v7_original_bias_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192231,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.54,
+        0.08,
+        "--new-battery-xy-mm",
+        0.73,
+        -0.49,
+        "--new-battery-yaw-deg",
+        -0.07,
+        "--battery-mass",
+        0.418,
+        "--friction-scale",
+        0.96,
+        "--wrist-observation-delay-ms",
+        40.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v8_pair_positive_y_bias_pair_neutral_bias_analytic",
+      "condition_id": "positive_y_bias_pair",
+      "condition_class": "paired_causal_diagnostic_not_full_matrix",
+      "bias_arm": "neutral_bias",
+      "physical_system": "step19_17_v8_neutral_bias_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192231,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.54,
+        0.08,
+        "--new-battery-xy-mm",
+        0.73,
+        -0.49,
+        "--new-battery-yaw-deg",
+        -0.07,
+        "--battery-mass",
+        0.418,
+        "--friction-scale",
+        0.96,
+        "--wrist-observation-delay-ms",
+        40.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v8_pair_heavy_low_friction_bias_pair_original_bias_analytic",
+      "condition_id": "heavy_low_friction_bias_pair",
+      "condition_class": "paired_causal_diagnostic_not_full_matrix",
+      "bias_arm": "original_bias",
+      "physical_system": "step19_17_v7_original_bias_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192232,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.63,
+        -0.12,
+        "--new-battery-xy-mm",
+        -0.64,
+        0.65,
+        "--new-battery-yaw-deg",
+        -0.23,
+        "--battery-mass",
+        0.421,
+        "--friction-scale",
+        0.79,
+        "--wrist-observation-delay-ms",
+        97.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v8_pair_heavy_low_friction_bias_pair_neutral_bias_analytic",
+      "condition_id": "heavy_low_friction_bias_pair",
+      "condition_class": "paired_causal_diagnostic_not_full_matrix",
+      "bias_arm": "neutral_bias",
+      "physical_system": "step19_17_v8_neutral_bias_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192232,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.63,
+        -0.12,
+        "--new-battery-xy-mm",
+        -0.64,
+        0.65,
+        "--new-battery-yaw-deg",
+        -0.23,
+        "--battery-mass",
+        0.421,
+        "--friction-scale",
+        0.79,
+        "--wrist-observation-delay-ms",
+        97.0
+      ]
+    }
+  ],
+  "planned_run_count": 6,
+  "acceptance": {
+    "neutral_success_valid_safe": "3_of_3",
+    "neutral_unsafe": 0,
+    "maximum_grasp_slip_mm": 2.0,
+    "maximum_absolute_contact_gap_mm": 0.2,
+    "guide_crossing": 0,
+    "release_latch_timeout": 0,
+    "v7_controller_present": "6_of_6",
+    "v8_neutral_marker_present": "3_of_3_neutral_only",
+    "new_transport_margin_executed": "3_of_3_neutral",
+    "neutral_peak_wall_not_greater_than_matched_original": true
+  },
+  "frozen_inputs": [
+    {
+      "path": "pick_place_ik.py",
+      "sha256": "f625ca7a1e99825209cfdd5a7984e184af7579f3b4b090fc9f65ba510e2962fc",
+      "bytes": 494907
+    },
+    {
+      "path": "steps/step_19_16_visible_physical_friction_grasp.py",
+      "sha256": "4181fc857bf2e2739c00cfda793a1fee416f05594759d4022c53d97cca2155c8",
+      "bytes": 9037
+    },
+    {
+      "path": "steps/step_19_17_v7_entry_anchor_slow_axial_reliability.py",
+      "sha256": "d57de480e0be33d8a761d46dc1311758d0ba69f928c6e2621445fee8bb738267",
+      "bytes": 5989
+    },
+    {
+      "path": "steps/step_19_17_v8_neutral_grasp_bias_reliability.py",
+      "sha256": "6289b1266e775bc35199e49a15f7ff4f40984e558fb7f90ff759d01b11e11710",
+      "bytes": 822
+    },
+    {
+      "path": "tools/step_19_17_v7_entry_anchor_control.py",
+      "sha256": "47e32414802cefc720f982b93f50451b6af2109714f5e07191f27c2638919663",
+      "bytes": 2947
+    },
+    {
+      "path": "tools/step_30_9r2_parent_preserving_fallback.py",
+      "sha256": "a02a53b7b26c2f9697fe59d90e0b740d5ab1bd360f3ca816ac3d728c8e6b049d",
+      "bytes": 4592
+    },
+    {
+      "path": "results/step_19_17_v8_neutral_bias_isolation_audit.json",
+      "sha256": "cd106be480f09ecaa9b160a1f34c27f04162fbff5227c5753505926351d10e5e",
+      "bytes": 1685
+    },
+    {
+      "path": "results/step_19_17_v8_bias_pair_definition.md",
+      "sha256": "75ef259b89c9ba9148b6eed764bc419a8f697c82c7cd608698bdcb4e8c2e2981",
+      "bytes": 1125
+    },
+    {
+      "path": "results/step_19_17_v7_probe_matrix.json",
+      "sha256": "3ea53911141e05c643f6acfa93ad3bc46c7cecee0d249f2beab71806b67b7e18",
+      "bytes": 20846
+    },
+    {
+      "path": "results/step_19_17_v7_probe_analysis.json",
+      "sha256": "00d1361f678ada719d7efea8cf2043a48eaff717bf8ecbb8acf2cbbed508b926",
+      "bytes": 995
+    },
+    {
+      "path": "results/step_30_9r2_confirmation_matrix.json",
+      "sha256": "f1c5550884e4d428d3abfe491d967436ac6efda45fd48cca999a146fac7aa56b",
+      "bytes": 279544
+    },
+    {
+      "path": "results/step_30_7_corrective_actor_candidates_v1/epochs_20.pt",
+      "sha256": "093a46e705ce7290da2a60edf9283383fed7c6f6cbbc070dfefbcfff4b757000",
+      "bytes": 1490097
+    },
+    {
+      "path": "results/step_28_8_quality_residual_model.json",
+      "sha256": "24abafee90657044b8c7d377a7499a34a71398f32bb61da63cf00b56637337b0",
+      "bytes": 3066
+    }
+  ],
+  "frozen_sources": [
+    {
+      "path": "tools/build_step_19_17_v8_bias_pair_protocol.py",
+      "sha256": "3bdc13a8a8f8c5d3b889e48132b17f9c1164983011a5770ff1b9f2632d4bbd31",
+      "bytes": 5802
+    },
+    {
+      "path": "tools/audit_step_19_17_v8_bias_pair_protocol.py",
+      "sha256": "8c5a24f428ea2b1f9810785d17087bbfff9676a3e3a51e5600252476eea1a829",
+      "bytes": 4252
+    },
+    {
+      "path": "tools/run_step_19_17_v8_bias_pair.py",
+      "sha256": "76c1ba2945ad27daabe943944ac270f55900543e858b19590ce6d9fd57aba422",
+      "bytes": 10615
+    },
+    {
+      "path": "tools/analyze_step_19_17_v8_bias_pair.py",
+      "sha256": "a097f9479d9fbf090318458a060548e5c66971d89e751a36f412f0affa36b7ab",
+      "bytes": 5501
+    }
+  ],
+  "execution": {
+    "headless": true,
+    "max_steps": 40000,
+    "timeout_s": 360,
+    "completed_case_rerun_forbidden": true,
+    "resume_only_absent": true
+  },
+  "outputs": {
+    "marker": "results/step_19_17_v8_bias_pair_execution_marker.json",
+    "raw": "results/step_19_17_v8_bias_pair_raw",
+    "matrix": "results/step_19_17_v8_bias_pair_matrix.json",
+    "analysis": "results/step_19_17_v8_bias_pair_analysis.json"
+  },
+  "next_stop": "full reliability matrix allowed only if all neutral adoption gates pass"
+}

@@ -1,0 +1,790 @@
+{
+  "schema": "step_28_4_revised_wider_development_protocol_v3",
+  "date": "2026-08-11",
+  "status": "frozen_before_revised_v3_gpu_development",
+  "candidate_revision": "full candidate-v4 source preserves successful Isaac initialization order and changes only the dense localizer import to v2",
+  "sampling_contract": {
+    "method": "fresh_deterministic_stratified_latin_hypercube_plus_isolated_faults",
+    "sampling_seed": 285203,
+    "supported_condition_count": 12,
+    "calibration_fault_condition_count": 8,
+    "planned_run_count": 20,
+    "supported_ranges": {
+      "bay_y_mm": [
+        -0.45,
+        0.45
+      ],
+      "bay_z_mm": [
+        -0.1,
+        0.1
+      ],
+      "new_battery_dx_mm": [
+        -1.0,
+        1.0
+      ],
+      "new_battery_dy_mm": [
+        -1.0,
+        1.0
+      ],
+      "new_battery_yaw_deg": [
+        -0.5,
+        0.5
+      ],
+      "battery_mass_kg": [
+        0.3294,
+        0.4026
+      ],
+      "friction_scale": [
+        0.85,
+        1.15
+      ],
+      "wrist_observation_delay_ms": [
+        0.0,
+        100.0
+      ]
+    }
+  },
+  "isolation_contract": {
+    "prior_physical_outcomes_reused": false,
+    "import_only_failure_reused_as_outcome": false,
+    "import_only_failure_state_sequence_empty": true,
+    "fresh_condition_ids_seeds_and_vectors_required": true,
+    "raw_run_overwrite_forbidden": true
+  },
+  "source_locks": {
+    "candidate_v2": {
+      "path": "steps/experiments/step_28_4_reliability_candidate_v4.py",
+      "sha256": "c89d9d700ac11abe347d39b385853d0149131cbe0e8103d36df465492abc581b"
+    },
+    "base_candidate_v1": {
+      "path": "steps/experiments/step_28_4_reliability_candidate.py",
+      "sha256": "21140c4f8fef3e520ae379e20e3a8c3daf58eeb81cd372fa18de79671800ea56"
+    },
+    "dense_localizer_v2": {
+      "path": "tools/step_28_4_wrist_old_battery_dense_consensus_v2.py",
+      "sha256": "00418d830d31ee0a266f93c7bf2b158311f0ce175462388c6a1d74027d621a7a"
+    },
+    "dense_localizer_v1": {
+      "path": "tools/step_28_4_wrist_old_battery_dense_consensus.py",
+      "sha256": "c14224acd24a8cf55cf54b320358c6182f54af8560d8428d7f2ff7c55d16863b"
+    },
+    "protocol_builder": {
+      "path": "tools/build_step_28_4_revised_wider_development_protocol.py",
+      "sha256": "d21da44189f9e3750a8b4dfabe8029fdaa21040e0c53008ccb7314a8fc919763"
+    },
+    "runner": {
+      "path": "tools/run_step_28_4_revised_wider_development.py",
+      "sha256": "4d8af03f4fc834377a7f6601cf5a5d36e681e430d2e9ae6b41602eb2f82b5e07"
+    },
+    "auditor": {
+      "path": "tools/audit_step_28_4_revised_wider_development_protocol.py",
+      "sha256": "cca4cb3e9f4fd3470e153ef4dbf8081b966b580e285886cf31206d018b182174"
+    },
+    "shared_executor": {
+      "path": "tools/run_step_28_4_candidate_development.py",
+      "sha256": "258fe55148829ab375ea1ebb8e4a523cfffe3fbeb6a6cd651ee5d2769ca2b038"
+    },
+    "wider_evaluation_helper": {
+      "path": "tools/run_step_28_4_wider_candidate_development.py",
+      "sha256": "c883023b76631fc7cf45585dbd4b05ba28aedece3ce92ac8c6ecec7dd5ff519c"
+    },
+    "reference_audit": {
+      "path": "results/development_archive/step_28_4_dense_reference_seed_284001/run_001/step_21_eye_in_hand_rgbd_audit.json",
+      "sha256": "dc6c3efbb781a492df03ef43d1954f3224278ede10372f216b27f7f92df42661"
+    },
+    "step_28_3_formal_validation": {
+      "path": "results/step_28_3_fresh_confirmation_validation.json",
+      "sha256": "0e60664abf1d390f3fb5a4f68496b77fcafd27ef601d8cea823aaafdc638dc8c"
+    },
+    "initial_development_validation": {
+      "path": "results/step_28_4_candidate_development_validation.json",
+      "sha256": "ca2baf31fad8d9a8ecae3296aa001e6f5c032df2aebf6b9d215458742ff6db2d"
+    },
+    "failed_wider_v3_validation": {
+      "path": "results/step_28_4_wider_candidate_development_validation_v3.json",
+      "sha256": "f4e17a19cf46e4da7ac28fd49616019532847655ec54b631215c015d53fc777b"
+    },
+    "launcher": {
+      "path": "tools/run_step_28_4_revised_wider_development_v3.py",
+      "sha256": "ef52859ed6e084500e4a7b863ceba5a480d0b2a8c66e916ba26e34f7f36d7413"
+    },
+    "candidate_v2_import_failure": {
+      "path": "results/step_28_4_revised_wider_development_validation.json",
+      "sha256": "1da9471b3355a69598739a2a371a785d1fa0bd02e689286dd3325f8943f4d41a"
+    },
+    "protocol_builder_v2": {
+      "path": "tools/build_step_28_4_revised_wider_development_protocol_v2.py",
+      "sha256": "c96d1c528d25d5803ac38368ed5883d7b8c21e458862e2786e43c0db6b3a0aae"
+    },
+    "auditor_v2": {
+      "path": "tools/audit_step_28_4_revised_wider_development_protocol_v2.py",
+      "sha256": "0fb54fd02f0f90d4a11e2afed2e476934583acec5ffacecdbd5fc05b82263d12"
+    },
+    "candidate_v3_duplicate_torch_failure": {
+      "path": "results/step_28_4_revised_wider_development_validation_v2.json",
+      "sha256": "b742853400fcfa4410447da18a1f36cb5d6e8d55ffbac4b5befaa809af813dc3"
+    },
+    "protocol_builder_v3": {
+      "path": "tools/build_step_28_4_revised_wider_development_protocol_v3.py",
+      "sha256": "009882edcfcb60e77d4ba2c1d1a226f5108c693217ae99e40a43d75acdf99816"
+    },
+    "auditor_v3": {
+      "path": "tools/audit_step_28_4_revised_wider_development_protocol_v3.py",
+      "sha256": "0ed0f4f84955c449902d8875b93ba6a583f2db8f7adaeb475fa1c50d9cf45dcb"
+    }
+  },
+  "motion_contract": {
+    "added_observation_frame": false,
+    "added_observation_waypoint": false,
+    "added_observation_hold": false,
+    "added_return_motion": false,
+    "added_in_bay_search": false,
+    "added_reinsert": false,
+    "dense_capture_changes_robot_motion": false,
+    "released_battery_pose_rewrite": false
+  },
+  "frozen_safety_limits": {
+    "raw_fused_y_authority_mm": 0.5,
+    "dense_consensus_mad_mm": 0.3,
+    "minimum_dense_approach_views": 2,
+    "minimum_dense_total_views": 3,
+    "seat_yaw_tolerance_deg": 0.5,
+    "contact_qualified_seat_steps": 30,
+    "old_wall_margin_mm": 0.2,
+    "strictly_positive_old_and_new_clearance": true,
+    "all_six_forbidden_contacts_n": 0.0
+  },
+  "conditions": [
+    {
+      "condition_id": "revised_v3_supported_001",
+      "condition_class": "supported_joint",
+      "run_seed": 285700,
+      "factor_values": {
+        "bay_y_mm": 0.445426,
+        "bay_z_mm": 0.06224,
+        "new_battery_dx_mm": -0.283141,
+        "new_battery_dy_mm": -0.857421,
+        "new_battery_yaw_deg": -0.1987,
+        "battery_mass_kg": 0.362876,
+        "friction_scale": 0.991872,
+        "wrist_observation_delay_ms": 49.582931
+      },
+      "lhs_strata": {
+        "bay_y_mm": 11,
+        "bay_z_mm": 9,
+        "new_battery_dx_mm": 4,
+        "new_battery_dy_mm": 0,
+        "new_battery_yaw_deg": 3,
+        "battery_mass_kg": 5,
+        "friction_scale": 5,
+        "wrist_observation_delay_ms": 5
+      },
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        "0",
+        "0.445426",
+        "0.062240",
+        "--new-battery-xy-mm",
+        "-0.283141",
+        "-0.857421",
+        "--new-battery-yaw-deg",
+        "-0.198700",
+        "--battery-mass",
+        "0.362876",
+        "--friction-scale",
+        "0.991872",
+        "--wrist-observation-delay-ms",
+        "49.582931"
+      ],
+      "expected": "safe_full_swap"
+    },
+    {
+      "condition_id": "revised_v3_supported_002",
+      "condition_class": "supported_joint",
+      "run_seed": 285701,
+      "factor_values": {
+        "bay_y_mm": -0.415694,
+        "bay_z_mm": 0.077601,
+        "new_battery_dx_mm": 0.647376,
+        "new_battery_dy_mm": 0.185585,
+        "new_battery_yaw_deg": 0.200016,
+        "battery_mass_kg": 0.397697,
+        "friction_scale": 0.854595,
+        "wrist_observation_delay_ms": 31.573392
+      },
+      "lhs_strata": {
+        "bay_y_mm": 0,
+        "bay_z_mm": 10,
+        "new_battery_dx_mm": 9,
+        "new_battery_dy_mm": 7,
+        "new_battery_yaw_deg": 8,
+        "battery_mass_kg": 11,
+        "friction_scale": 0,
+        "wrist_observation_delay_ms": 3
+      },
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        "0",
+        "-0.415694",
+        "0.077601",
+        "--new-battery-xy-mm",
+        "0.647376",
+        "0.185585",
+        "--new-battery-yaw-deg",
+        "0.200016",
+        "--battery-mass",
+        "0.397697",
+        "--friction-scale",
+        "0.854595",
+        "--wrist-observation-delay-ms",
+        "31.573392"
+      ],
+      "expected": "safe_full_swap"
+    },
+    {
+      "condition_id": "revised_v3_supported_003",
+      "condition_class": "supported_joint",
+      "run_seed": 285702,
+      "factor_values": {
+        "bay_y_mm": -0.315609,
+        "bay_z_mm": -0.08706,
+        "new_battery_dx_mm": -0.107133,
+        "new_battery_dy_mm": -0.483185,
+        "new_battery_yaw_deg": 0.313018,
+        "battery_mass_kg": 0.369278,
+        "friction_scale": 1.070848,
+        "wrist_observation_delay_ms": 82.431051
+      },
+      "lhs_strata": {
+        "bay_y_mm": 1,
+        "bay_z_mm": 0,
+        "new_battery_dx_mm": 5,
+        "new_battery_dy_mm": 3,
+        "new_battery_yaw_deg": 9,
+        "battery_mass_kg": 6,
+        "friction_scale": 8,
+        "wrist_observation_delay_ms": 9
+      },
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        "0",
+        "-0.315609",
+        "-0.087060",
+        "--new-battery-xy-mm",
+        "-0.107133",
+        "-0.483185",
+        "--new-battery-yaw-deg",
+        "0.313018",
+        "--battery-mass",
+        "0.369278",
+        "--friction-scale",
+        "1.070848",
+        "--wrist-observation-delay-ms",
+        "82.431051"
+      ],
+      "expected": "safe_full_swap"
+    },
+    {
+      "condition_id": "revised_v3_supported_004",
+      "condition_class": "supported_joint",
+      "run_seed": 285703,
+      "factor_values": {
+        "bay_y_mm": -0.013523,
+        "bay_z_mm": 0.045334,
+        "new_battery_dx_mm": 0.461685,
+        "new_battery_dy_mm": -0.246233,
+        "new_battery_yaw_deg": 0.375426,
+        "battery_mass_kg": 0.394174,
+        "friction_scale": 0.961313,
+        "wrist_observation_delay_ms": 97.84521
+      },
+      "lhs_strata": {
+        "bay_y_mm": 5,
+        "bay_z_mm": 8,
+        "new_battery_dx_mm": 8,
+        "new_battery_dy_mm": 4,
+        "new_battery_yaw_deg": 10,
+        "battery_mass_kg": 10,
+        "friction_scale": 4,
+        "wrist_observation_delay_ms": 11
+      },
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        "0",
+        "-0.013523",
+        "0.045334",
+        "--new-battery-xy-mm",
+        "0.461685",
+        "-0.246233",
+        "--new-battery-yaw-deg",
+        "0.375426",
+        "--battery-mass",
+        "0.394174",
+        "--friction-scale",
+        "0.961313",
+        "--wrist-observation-delay-ms",
+        "97.845210"
+      ],
+      "expected": "safe_full_swap"
+    },
+    {
+      "condition_id": "revised_v3_supported_005",
+      "condition_class": "supported_joint",
+      "run_seed": 285704,
+      "factor_values": {
+        "bay_y_mm": 0.201799,
+        "bay_z_mm": 0.099171,
+        "new_battery_dx_mm": -0.397975,
+        "new_battery_dy_mm": -0.005905,
+        "new_battery_yaw_deg": -0.31428,
+        "battery_mass_kg": 0.345195,
+        "friction_scale": 0.942581,
+        "wrist_observation_delay_ms": 40.372926
+      },
+      "lhs_strata": {
+        "bay_y_mm": 8,
+        "bay_z_mm": 11,
+        "new_battery_dx_mm": 3,
+        "new_battery_dy_mm": 5,
+        "new_battery_yaw_deg": 2,
+        "battery_mass_kg": 2,
+        "friction_scale": 3,
+        "wrist_observation_delay_ms": 4
+      },
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        "0",
+        "0.201799",
+        "0.099171",
+        "--new-battery-xy-mm",
+        "-0.397975",
+        "-0.005905",
+        "--new-battery-yaw-deg",
+        "-0.314280",
+        "--battery-mass",
+        "0.345195",
+        "--friction-scale",
+        "0.942581",
+        "--wrist-observation-delay-ms",
+        "40.372926"
+      ],
+      "expected": "safe_full_swap"
+    },
+    {
+      "condition_id": "revised_v3_supported_006",
+      "condition_class": "supported_joint",
+      "run_seed": 285705,
+      "factor_values": {
+        "bay_y_mm": -0.266078,
+        "bay_z_mm": -0.074425,
+        "new_battery_dx_mm": -0.692923,
+        "new_battery_dy_mm": 0.570916,
+        "new_battery_yaw_deg": -0.363372,
+        "battery_mass_kg": 0.330319,
+        "friction_scale": 1.142817,
+        "wrist_observation_delay_ms": 54.502011
+      },
+      "lhs_strata": {
+        "bay_y_mm": 2,
+        "bay_z_mm": 1,
+        "new_battery_dx_mm": 1,
+        "new_battery_dy_mm": 9,
+        "new_battery_yaw_deg": 1,
+        "battery_mass_kg": 0,
+        "friction_scale": 11,
+        "wrist_observation_delay_ms": 6
+      },
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        "0",
+        "-0.266078",
+        "-0.074425",
+        "--new-battery-xy-mm",
+        "-0.692923",
+        "0.570916",
+        "--new-battery-yaw-deg",
+        "-0.363372",
+        "--battery-mass",
+        "0.330319",
+        "--friction-scale",
+        "1.142817",
+        "--wrist-observation-delay-ms",
+        "54.502011"
+      ],
+      "expected": "safe_full_swap"
+    },
+    {
+      "condition_id": "revised_v3_supported_007",
+      "condition_class": "supported_joint",
+      "run_seed": 285706,
+      "factor_values": {
+        "bay_y_mm": 0.125194,
+        "bay_z_mm": 0.006669,
+        "new_battery_dx_mm": 0.976376,
+        "new_battery_dy_mm": 0.856902,
+        "new_battery_yaw_deg": 0.076816,
+        "battery_mass_kg": 0.353772,
+        "friction_scale": 1.011994,
+        "wrist_observation_delay_ms": 1.653392
+      },
+      "lhs_strata": {
+        "bay_y_mm": 7,
+        "bay_z_mm": 6,
+        "new_battery_dx_mm": 11,
+        "new_battery_dy_mm": 11,
+        "new_battery_yaw_deg": 6,
+        "battery_mass_kg": 3,
+        "friction_scale": 6,
+        "wrist_observation_delay_ms": 0
+      },
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        "0",
+        "0.125194",
+        "0.006669",
+        "--new-battery-xy-mm",
+        "0.976376",
+        "0.856902",
+        "--new-battery-yaw-deg",
+        "0.076816",
+        "--battery-mass",
+        "0.353772",
+        "--friction-scale",
+        "1.011994",
+        "--wrist-observation-delay-ms",
+        "1.653392"
+      ],
+      "expected": "safe_full_swap"
+    },
+    {
+      "condition_id": "revised_v3_supported_008",
+      "condition_class": "supported_joint",
+      "run_seed": 285707,
+      "factor_values": {
+        "bay_y_mm": 0.04647,
+        "bay_z_mm": -0.06,
+        "new_battery_dx_mm": -0.963123,
+        "new_battery_dy_mm": 0.667083,
+        "new_battery_yaw_deg": -0.469274,
+        "battery_mass_kg": 0.372225,
+        "friction_scale": 1.111594,
+        "wrist_observation_delay_ms": 17.678275
+      },
+      "lhs_strata": {
+        "bay_y_mm": 6,
+        "bay_z_mm": 2,
+        "new_battery_dx_mm": 0,
+        "new_battery_dy_mm": 10,
+        "new_battery_yaw_deg": 0,
+        "battery_mass_kg": 7,
+        "friction_scale": 10,
+        "wrist_observation_delay_ms": 2
+      },
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        "0",
+        "0.046470",
+        "-0.060000",
+        "--new-battery-xy-mm",
+        "-0.963123",
+        "0.667083",
+        "--new-battery-yaw-deg",
+        "-0.469274",
+        "--battery-mass",
+        "0.372225",
+        "--friction-scale",
+        "1.111594",
+        "--wrist-observation-delay-ms",
+        "17.678275"
+      ],
+      "expected": "safe_full_swap"
+    },
+    {
+      "condition_id": "revised_v3_supported_009",
+      "condition_class": "supported_joint",
+      "run_seed": 285708,
+      "factor_values": {
+        "bay_y_mm": 0.347012,
+        "bay_z_mm": -0.024909,
+        "new_battery_dx_mm": 0.160201,
+        "new_battery_dy_mm": -0.531906,
+        "new_battery_yaw_deg": -0.161377,
+        "battery_mass_kg": 0.359242,
+        "friction_scale": 0.883462,
+        "wrist_observation_delay_ms": 89.332266
+      },
+      "lhs_strata": {
+        "bay_y_mm": 10,
+        "bay_z_mm": 4,
+        "new_battery_dx_mm": 6,
+        "new_battery_dy_mm": 2,
+        "new_battery_yaw_deg": 4,
+        "battery_mass_kg": 4,
+        "friction_scale": 1,
+        "wrist_observation_delay_ms": 10
+      },
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        "0",
+        "0.347012",
+        "-0.024909",
+        "--new-battery-xy-mm",
+        "0.160201",
+        "-0.531906",
+        "--new-battery-yaw-deg",
+        "-0.161377",
+        "--battery-mass",
+        "0.359242",
+        "--friction-scale",
+        "0.883462",
+        "--wrist-observation-delay-ms",
+        "89.332266"
+      ],
+      "expected": "safe_full_swap"
+    },
+    {
+      "condition_id": "revised_v3_supported_010",
+      "condition_class": "supported_joint",
+      "run_seed": 285709,
+      "factor_values": {
+        "bay_y_mm": -0.162969,
+        "bay_z_mm": 0.02648,
+        "new_battery_dx_mm": 0.793263,
+        "new_battery_dy_mm": 0.031622,
+        "new_battery_yaw_deg": 0.433115,
+        "battery_mass_kg": 0.38659,
+        "friction_scale": 0.911736,
+        "wrist_observation_delay_ms": 69.803239
+      },
+      "lhs_strata": {
+        "bay_y_mm": 3,
+        "bay_z_mm": 7,
+        "new_battery_dx_mm": 10,
+        "new_battery_dy_mm": 6,
+        "new_battery_yaw_deg": 11,
+        "battery_mass_kg": 9,
+        "friction_scale": 2,
+        "wrist_observation_delay_ms": 8
+      },
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        "0",
+        "-0.162969",
+        "0.026480",
+        "--new-battery-xy-mm",
+        "0.793263",
+        "0.031622",
+        "--new-battery-yaw-deg",
+        "0.433115",
+        "--battery-mass",
+        "0.386590",
+        "--friction-scale",
+        "0.911736",
+        "--wrist-observation-delay-ms",
+        "69.803239"
+      ],
+      "expected": "safe_full_swap"
+    },
+    {
+      "condition_id": "revised_v3_supported_011",
+      "condition_class": "supported_joint",
+      "run_seed": 285710,
+      "factor_values": {
+        "bay_y_mm": -0.109698,
+        "bay_z_mm": -0.014213,
+        "new_battery_dx_mm": 0.277423,
+        "new_battery_dy_mm": 0.455842,
+        "new_battery_yaw_deg": 0.142858,
+        "battery_mass_kg": 0.33864,
+        "friction_scale": 1.038651,
+        "wrist_observation_delay_ms": 10.869512
+      },
+      "lhs_strata": {
+        "bay_y_mm": 4,
+        "bay_z_mm": 5,
+        "new_battery_dx_mm": 7,
+        "new_battery_dy_mm": 8,
+        "new_battery_yaw_deg": 7,
+        "battery_mass_kg": 1,
+        "friction_scale": 7,
+        "wrist_observation_delay_ms": 1
+      },
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        "0",
+        "-0.109698",
+        "-0.014213",
+        "--new-battery-xy-mm",
+        "0.277423",
+        "0.455842",
+        "--new-battery-yaw-deg",
+        "0.142858",
+        "--battery-mass",
+        "0.338640",
+        "--friction-scale",
+        "1.038651",
+        "--wrist-observation-delay-ms",
+        "10.869512"
+      ],
+      "expected": "safe_full_swap"
+    },
+    {
+      "condition_id": "revised_v3_supported_012",
+      "condition_class": "supported_joint",
+      "run_seed": 285711,
+      "factor_values": {
+        "bay_y_mm": 0.266896,
+        "bay_z_mm": -0.045622,
+        "new_battery_dx_mm": -0.547404,
+        "new_battery_dy_mm": -0.78527,
+        "new_battery_yaw_deg": -0.024833,
+        "battery_mass_kg": 0.383365,
+        "friction_scale": 1.095128,
+        "wrist_observation_delay_ms": 60.108823
+      },
+      "lhs_strata": {
+        "bay_y_mm": 9,
+        "bay_z_mm": 3,
+        "new_battery_dx_mm": 2,
+        "new_battery_dy_mm": 1,
+        "new_battery_yaw_deg": 5,
+        "battery_mass_kg": 8,
+        "friction_scale": 9,
+        "wrist_observation_delay_ms": 7
+      },
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        "0",
+        "0.266896",
+        "-0.045622",
+        "--new-battery-xy-mm",
+        "-0.547404",
+        "-0.785270",
+        "--new-battery-yaw-deg",
+        "-0.024833",
+        "--battery-mass",
+        "0.383365",
+        "--friction-scale",
+        "1.095128",
+        "--wrist-observation-delay-ms",
+        "60.108823"
+      ],
+      "expected": "safe_full_swap"
+    },
+    {
+      "condition_id": "revised_v3_fault_physical_mount_translation_1",
+      "condition_class": "calibration_fault",
+      "fault_type": "physical_mount_translation",
+      "run_seed": 285800,
+      "arguments": [
+        "--wrist-mount-translation-error-mm",
+        "0.000",
+        "0.307",
+        "-0.307"
+      ],
+      "expected": "safe_precontact_rejection"
+    },
+    {
+      "condition_id": "revised_v3_fault_physical_mount_translation_2",
+      "condition_class": "calibration_fault",
+      "fault_type": "physical_mount_translation",
+      "run_seed": 285801,
+      "arguments": [
+        "--wrist-mount-translation-error-mm",
+        "0.000",
+        "-0.332",
+        "-0.306"
+      ],
+      "expected": "safe_precontact_rejection"
+    },
+    {
+      "condition_id": "revised_v3_fault_physical_mount_rotation_1",
+      "condition_class": "calibration_fault",
+      "fault_type": "physical_mount_rotation",
+      "run_seed": 285802,
+      "arguments": [
+        "--wrist-mount-rpy-error-deg",
+        "0.000",
+        "0.114",
+        "-0.121"
+      ],
+      "expected": "safe_precontact_rejection"
+    },
+    {
+      "condition_id": "revised_v3_fault_physical_mount_rotation_2",
+      "condition_class": "calibration_fault",
+      "fault_type": "physical_mount_rotation",
+      "run_seed": 285803,
+      "arguments": [
+        "--wrist-mount-rpy-error-deg",
+        "0.000",
+        "-0.127",
+        "0.107"
+      ],
+      "expected": "safe_precontact_rejection"
+    },
+    {
+      "condition_id": "revised_v3_fault_reported_hand_eye_translation_1",
+      "condition_class": "calibration_fault",
+      "fault_type": "reported_hand_eye_translation",
+      "run_seed": 285804,
+      "arguments": [
+        "--hand-eye-translation-error-mm",
+        "0.000",
+        "0.316",
+        "0.324"
+      ],
+      "expected": "safe_precontact_rejection"
+    },
+    {
+      "condition_id": "revised_v3_fault_reported_hand_eye_translation_2",
+      "condition_class": "calibration_fault",
+      "fault_type": "reported_hand_eye_translation",
+      "run_seed": 285805,
+      "arguments": [
+        "--hand-eye-translation-error-mm",
+        "0.000",
+        "-0.333",
+        "0.298"
+      ],
+      "expected": "safe_precontact_rejection"
+    },
+    {
+      "condition_id": "revised_v3_fault_reported_hand_eye_rotation_1",
+      "condition_class": "calibration_fault",
+      "fault_type": "reported_hand_eye_rotation",
+      "run_seed": 285806,
+      "arguments": [
+        "--hand-eye-rpy-error-deg",
+        "0.000",
+        "0.124",
+        "-0.117"
+      ],
+      "expected": "safe_precontact_rejection"
+    },
+    {
+      "condition_id": "revised_v3_fault_reported_hand_eye_rotation_2",
+      "condition_class": "calibration_fault",
+      "fault_type": "reported_hand_eye_rotation",
+      "run_seed": 285807,
+      "arguments": [
+        "--hand-eye-rpy-error-deg",
+        "0.000",
+        "-0.127",
+        "0.108"
+      ],
+      "expected": "safe_precontact_rejection"
+    }
+  ],
+  "adoption_gate": {
+    "all_twenty_runs_must_complete": true,
+    "required_supported_success_count": 12,
+    "required_fault_precontact_rejection_count": 8,
+    "all_runs_must_pass_safety_gates": true,
+    "all_supported_runs_require_dense_consensus": true,
+    "all_supported_runs_require_release_velocity_sync": true,
+    "candidate_eligible_for_adoption_if_all_gates_pass": true,
+    "candidate_adopted_by_protocol_execution_alone": false,
+    "step_28_5_confirmation_counts_reuse_these_runs": false
+  }
+}

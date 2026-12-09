@@ -1,0 +1,406 @@
+{
+  "schema": "step_19_17_v10r2_adaptive_grip_probe_protocol_v1",
+  "date": "2026-08-26",
+  "status": "frozen_before_fresh_paired_separated_timing_probe",
+  "scope": "three fresh matched conditions; shared 15 mm late load transfer; fixed 50 N versus bounded 35-50 N through first 50 mm extraction",
+  "condition_generation": {
+    "namespace": "192270-192272",
+    "prior_seed_overlap_count": 0,
+    "selected_before_execution": true,
+    "conditions": [
+      {
+        "condition_id": "negative_y_r2",
+        "seed": 192270,
+        "values": [
+          0.0,
+          -0.6,
+          0.07,
+          0.44,
+          -0.49,
+          0.07,
+          0.416,
+          0.94,
+          62.0
+        ]
+      },
+      {
+        "condition_id": "positive_y_r2",
+        "seed": 192271,
+        "values": [
+          0.0,
+          0.46,
+          -0.05,
+          -0.52,
+          0.41,
+          -0.08,
+          0.419,
+          0.89,
+          84.0
+        ]
+      },
+      {
+        "condition_id": "heavy_low_friction_r2",
+        "seed": 192272,
+        "values": [
+          0.0,
+          0.41,
+          0.09,
+          0.57,
+          -0.64,
+          0.12,
+          0.42,
+          0.8,
+          94.0
+        ]
+      }
+    ]
+  },
+  "arms": [
+    {
+      "grip_arm": "current_50n",
+      "controller": "steps/step_19_17_v10r2_current_50n_diagnostic.py"
+    },
+    {
+      "grip_arm": "adaptive_bounded",
+      "controller": "steps/step_19_17_v10r2_adaptive_bounded_diagnostic.py"
+    }
+  ],
+  "shared_timing_contract": {
+    "close_force_n": 50.0,
+    "release_force_n": 50.0,
+    "late_load_transfer_overlap_mm": 15.0,
+    "late_load_transfer_parent_force_n": 235.0,
+    "expected_handoff_within_first_50mm": false,
+    "same_in_both_arms": true
+  },
+  "frozen_adaptive_contract": {
+    "nominal_force_n": 50.0,
+    "minimum_force_n": 35.0,
+    "force_decrement_n": 5.0,
+    "wall_force_enter_n": 2.0,
+    "wall_force_sustain_steps": 3,
+    "decrement_cooldown_steps": 30,
+    "slip_recovery_mm": 1.0,
+    "slip_rate_recovery_mm_per_step": 0.08,
+    "recovery_latched": true
+  },
+  "advancement_gates": {
+    "completed_valid_rows": "6_of_6",
+    "exact_pairs": "3_of_3",
+    "adaptive_safe_50mm": "3_of_3",
+    "physical_force_update": "3_of_3",
+    "maximum_adaptive_slip_mm": 1.2,
+    "maximum_paired_peak_wall_regression_n": 0.25,
+    "median_excess_wall_burden_reduction_fraction": 0.05,
+    "median_mean_pad_normal_reduction_n": 2.0,
+    "no_early_235n_handoff": "6_of_6",
+    "fixed_arm_remains_50n": "3_of_3",
+    "fixed_arm_mean_pad_normal_below_n": 80.0
+  },
+  "hard_safety_threshold_change": false,
+  "learning_change": false,
+  "mechanical_bias_change": false,
+  "planned_run_count": 6,
+  "cases": [
+    {
+      "case_id": "step19_17_v10r2_negative_y_r2_current_50n",
+      "condition_id": "negative_y_r2",
+      "condition_class": "paired_separated_load_transfer_50mm_diagnostic_not_full_task",
+      "grip_arm": "current_50n",
+      "controller": "steps/step_19_17_v10r2_current_50n_diagnostic.py",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192270,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.6,
+        0.07,
+        "--new-battery-xy-mm",
+        0.44,
+        -0.49,
+        "--new-battery-yaw-deg",
+        0.07,
+        "--battery-mass",
+        0.416,
+        "--friction-scale",
+        0.94,
+        "--wrist-observation-delay-ms",
+        62.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v10r2_negative_y_r2_adaptive_bounded",
+      "condition_id": "negative_y_r2",
+      "condition_class": "paired_separated_load_transfer_50mm_diagnostic_not_full_task",
+      "grip_arm": "adaptive_bounded",
+      "controller": "steps/step_19_17_v10r2_adaptive_bounded_diagnostic.py",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192270,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.6,
+        0.07,
+        "--new-battery-xy-mm",
+        0.44,
+        -0.49,
+        "--new-battery-yaw-deg",
+        0.07,
+        "--battery-mass",
+        0.416,
+        "--friction-scale",
+        0.94,
+        "--wrist-observation-delay-ms",
+        62.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v10r2_positive_y_r2_current_50n",
+      "condition_id": "positive_y_r2",
+      "condition_class": "paired_separated_load_transfer_50mm_diagnostic_not_full_task",
+      "grip_arm": "current_50n",
+      "controller": "steps/step_19_17_v10r2_current_50n_diagnostic.py",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192271,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.46,
+        -0.05,
+        "--new-battery-xy-mm",
+        -0.52,
+        0.41,
+        "--new-battery-yaw-deg",
+        -0.08,
+        "--battery-mass",
+        0.419,
+        "--friction-scale",
+        0.89,
+        "--wrist-observation-delay-ms",
+        84.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v10r2_positive_y_r2_adaptive_bounded",
+      "condition_id": "positive_y_r2",
+      "condition_class": "paired_separated_load_transfer_50mm_diagnostic_not_full_task",
+      "grip_arm": "adaptive_bounded",
+      "controller": "steps/step_19_17_v10r2_adaptive_bounded_diagnostic.py",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192271,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.46,
+        -0.05,
+        "--new-battery-xy-mm",
+        -0.52,
+        0.41,
+        "--new-battery-yaw-deg",
+        -0.08,
+        "--battery-mass",
+        0.419,
+        "--friction-scale",
+        0.89,
+        "--wrist-observation-delay-ms",
+        84.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v10r2_heavy_low_friction_r2_current_50n",
+      "condition_id": "heavy_low_friction_r2",
+      "condition_class": "paired_separated_load_transfer_50mm_diagnostic_not_full_task",
+      "grip_arm": "current_50n",
+      "controller": "steps/step_19_17_v10r2_current_50n_diagnostic.py",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192272,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.41,
+        0.09,
+        "--new-battery-xy-mm",
+        0.57,
+        -0.64,
+        "--new-battery-yaw-deg",
+        0.12,
+        "--battery-mass",
+        0.42,
+        "--friction-scale",
+        0.8,
+        "--wrist-observation-delay-ms",
+        94.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v10r2_heavy_low_friction_r2_adaptive_bounded",
+      "condition_id": "heavy_low_friction_r2",
+      "condition_class": "paired_separated_load_transfer_50mm_diagnostic_not_full_task",
+      "grip_arm": "adaptive_bounded",
+      "controller": "steps/step_19_17_v10r2_adaptive_bounded_diagnostic.py",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192272,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.41,
+        0.09,
+        "--new-battery-xy-mm",
+        0.57,
+        -0.64,
+        "--new-battery-yaw-deg",
+        0.12,
+        "--battery-mass",
+        0.42,
+        "--friction-scale",
+        0.8,
+        "--wrist-observation-delay-ms",
+        94.0
+      ]
+    }
+  ],
+  "execution": {
+    "headless": true,
+    "max_steps": 15000,
+    "timeout_s": 240,
+    "completed_case_rerun_forbidden": true,
+    "resume_only_absent": true
+  },
+  "outputs": {
+    "marker": "results/step_19_17_v10r2_adaptive_grip_probe_execution_marker.json",
+    "raw": "results/step_19_17_v10r2_adaptive_grip_probe_raw",
+    "matrix": "results/step_19_17_v10r2_adaptive_grip_probe_matrix.json"
+  },
+  "frozen_inputs": [
+    {
+      "path": "pick_place_ik.py",
+      "sha256": "f625ca7a1e99825209cfdd5a7984e184af7579f3b4b090fc9f65ba510e2962fc",
+      "bytes": 494907
+    },
+    {
+      "path": "steps/step_19_16_visible_physical_friction_grasp.py",
+      "sha256": "4181fc857bf2e2739c00cfda793a1fee416f05594759d4022c53d97cca2155c8",
+      "bytes": 9037
+    },
+    {
+      "path": "steps/step_19_17_v7_entry_anchor_slow_axial_reliability.py",
+      "sha256": "d57de480e0be33d8a761d46dc1311758d0ba69f928c6e2621445fee8bb738267",
+      "bytes": 5989
+    },
+    {
+      "path": "tools/step_19_17_v7_entry_anchor_control.py",
+      "sha256": "47e32414802cefc720f982b93f50451b6af2109714f5e07191f27c2638919663",
+      "bytes": 2947
+    },
+    {
+      "path": "tools/step_30_9r2_parent_preserving_fallback.py",
+      "sha256": "a02a53b7b26c2f9697fe59d90e0b740d5ab1bd360f3ca816ac3d728c8e6b049d",
+      "bytes": 4592
+    },
+    {
+      "path": "tools/run_step_30_9r2_development_matrix.py",
+      "sha256": "145d3f3f4c8ece5dd317dba951e882bbd095e0e9291d36ad269db7f568373cd5",
+      "bytes": 16498
+    },
+    {
+      "path": "tools/run_step_30_7_development_matrix.py",
+      "sha256": "b730a4a206e27e3afbb0412a9b7424f1dcd35708b0b36702c82eb50aea79aad1",
+      "bytes": 12053
+    },
+    {
+      "path": "tools/run_step_27_3_robustness_matrix.py",
+      "sha256": "3a5a0ae0c1794b6b9fe6a292dff3ad5f811ef194ab90198e560ad8a93c89a274",
+      "bytes": 15456
+    },
+    {
+      "path": "tools/step_19_17_v10_adaptive_grip_force_control.py",
+      "sha256": "fe1181ee3a2006742f9034520ac759d3292b3af8418ff919bdc20dc0ea72833c",
+      "bytes": 3812
+    },
+    {
+      "path": "tools/test_step_19_17_v10_adaptive_grip_force_control.py",
+      "sha256": "08d9e698cdb2c1d086854ea2ccfbf11a0e11e226e14b339fae67d463056a2e17",
+      "bytes": 3125
+    },
+    {
+      "path": "tools/step_19_17_v10_adaptive_grip_diagnostic.py",
+      "sha256": "63e4121c6f9474ebe5e6c39c75168364d160b1feafbc2e027e62b7cbce0e3044",
+      "bytes": 10215
+    },
+    {
+      "path": "tools/step_19_17_v10r2_separated_load_transfer.py",
+      "sha256": "be33222110d239a9c5f4eb0cb33f8341d308a8f882e9bc3f57e3aaa4ab7e8631",
+      "bytes": 1945
+    },
+    {
+      "path": "steps/step_19_17_v10r2_current_50n_diagnostic.py",
+      "sha256": "3322a3513f1635b2c3725e89343d2c020f6dc5c3400e777a548e2f9fbd982c10",
+      "bytes": 417
+    },
+    {
+      "path": "steps/step_19_17_v10r2_adaptive_bounded_diagnostic.py",
+      "sha256": "1cb76e12d0903eb7c4acdd2814fcfea3010516b37ccb8c16e424ec894e446d94",
+      "bytes": 426
+    },
+    {
+      "path": "results/step_19_17_v10r2_adaptive_grip_probe_definition.md",
+      "sha256": "d2b4c13955b68ad284afd85c7bcc48bc39bf4186693e47d2c0892eda7080301b",
+      "bytes": 1908
+    },
+    {
+      "path": "results/step_19_17_v10r2_isolation_audit.json",
+      "sha256": "c8b50885f33a0256d659d9a5b5d355c388aa3f75293024abe4dc3a27c7ee3fdc",
+      "bytes": 1629
+    },
+    {
+      "path": "results/step_19_17_v10_result_manifest_v2.json",
+      "sha256": "67b063f0cb468d6434213c49b44727a07b369e9442f0f7cfbe04b2f0de077d19",
+      "bytes": 10422
+    },
+    {
+      "path": "results/step_19_17_v10_result_manifest_audit_v2.json",
+      "sha256": "28076b87d80e707210177770685825801a149a87173b3cdbea50abb31abff534",
+      "bytes": 1236
+    },
+    {
+      "path": "results/step_30_7_corrective_actor_candidates_v1/epochs_20.pt",
+      "sha256": "093a46e705ce7290da2a60edf9283383fed7c6f6cbbc070dfefbcfff4b757000",
+      "bytes": 1490097
+    },
+    {
+      "path": "results/step_28_8_quality_residual_model.json",
+      "sha256": "24abafee90657044b8c7d377a7499a34a71398f32bb61da63cf00b56637337b0",
+      "bytes": 3066
+    }
+  ],
+  "frozen_sources": [
+    {
+      "path": "tools/freeze_step_19_17_v10r2_adaptive_grip_probe.py",
+      "sha256": "f018bf38e7bbbd188e9c80f8f2d02a1ba49b683370a5625d0b5b98a35c9f2267",
+      "bytes": 13321
+    },
+    {
+      "path": "tools/run_step_19_17_v10r2_adaptive_grip_probe.py",
+      "sha256": "e5db33b900eb654f9a2ea0f289d19e13842346bbbfb6cc33808841edd2ae7cfb",
+      "bytes": 2609
+    },
+    {
+      "path": "tools/run_step_19_17_v10_adaptive_grip_probe.py",
+      "sha256": "9c6d3d243122f12e0373859be79c225ee32c7254fff4ae2b885a0e65c7194dfc",
+      "bytes": 15081
+    }
+  ],
+  "next_stop": "Stop at the full-task direction gate even if every short-probe gate passes."
+}

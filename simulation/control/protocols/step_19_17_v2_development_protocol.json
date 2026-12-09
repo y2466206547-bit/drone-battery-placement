@@ -1,0 +1,420 @@
+{
+  "schema": "step_19_17_v2_development_protocol_v1",
+  "date": "2026-08-25",
+  "status": "frozen_before_fresh_v2_development",
+  "scope": "Step19 physical contact/transport/extraction margin only; R2/RL/LfD unchanged",
+  "candidate": {
+    "contact_close_force_n": 50.0,
+    "new_transport_force_n": 120.0,
+    "extraction_clearance_guard_mm": 0.42,
+    "extraction_clearance_release_mm": 0.48,
+    "precenter_max_step_mm": 0.1,
+    "support_unload_step_mm": 0.08,
+    "hard_safety_threshold_change": false,
+    "attachment": false
+  },
+  "condition_generation": {
+    "namespace": "191800-191802",
+    "prior_seed_overlap_count": 0,
+    "conditions_selected_before_execution": true,
+    "conditions": [
+      {
+        "condition_id": "heavy_low_friction_contact_transport",
+        "seed": 191800,
+        "values": [
+          0.56,
+          -0.13,
+          -0.6,
+          0.58,
+          -0.18,
+          0.414,
+          0.84,
+          86.0
+        ]
+      },
+      {
+        "condition_id": "negative_y_reachable_guard",
+        "seed": 191801,
+        "values": [
+          -0.61,
+          0.12,
+          0.71,
+          -0.39,
+          0.17,
+          0.41,
+          1.03,
+          38.0
+        ]
+      },
+      {
+        "condition_id": "positive_heavy_support_unload",
+        "seed": 191802,
+        "values": [
+          0.46,
+          0.12,
+          0.67,
+          -0.55,
+          -0.09,
+          0.415,
+          0.92,
+          35.0
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "step19_17_v2_heavy_low_friction_contact_transport_current_analytic",
+      "condition_id": "heavy_low_friction_contact_transport",
+      "condition_class": "supported",
+      "physical_system": "step19_16_current_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 191800,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.56,
+        -0.13,
+        "--new-battery-xy-mm",
+        -0.6,
+        0.58,
+        "--new-battery-yaw-deg",
+        -0.18,
+        "--battery-mass",
+        0.414,
+        "--friction-scale",
+        0.84,
+        "--wrist-observation-delay-ms",
+        86.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v2_heavy_low_friction_contact_transport_candidate_analytic",
+      "condition_id": "heavy_low_friction_contact_transport",
+      "condition_class": "supported",
+      "physical_system": "step19_17_v2_candidate_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 191800,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.56,
+        -0.13,
+        "--new-battery-xy-mm",
+        -0.6,
+        0.58,
+        "--new-battery-yaw-deg",
+        -0.18,
+        "--battery-mass",
+        0.414,
+        "--friction-scale",
+        0.84,
+        "--wrist-observation-delay-ms",
+        86.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v2_heavy_low_friction_contact_transport_candidate_learned",
+      "condition_id": "heavy_low_friction_contact_transport",
+      "condition_class": "supported",
+      "physical_system": "step19_17_v2_candidate_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "learned",
+      "seed": 191800,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.56,
+        -0.13,
+        "--new-battery-xy-mm",
+        -0.6,
+        0.58,
+        "--new-battery-yaw-deg",
+        -0.18,
+        "--battery-mass",
+        0.414,
+        "--friction-scale",
+        0.84,
+        "--wrist-observation-delay-ms",
+        86.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v2_negative_y_reachable_guard_current_analytic",
+      "condition_id": "negative_y_reachable_guard",
+      "condition_class": "supported",
+      "physical_system": "step19_16_current_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 191801,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.61,
+        0.12,
+        "--new-battery-xy-mm",
+        0.71,
+        -0.39,
+        "--new-battery-yaw-deg",
+        0.17,
+        "--battery-mass",
+        0.41,
+        "--friction-scale",
+        1.03,
+        "--wrist-observation-delay-ms",
+        38.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v2_negative_y_reachable_guard_candidate_analytic",
+      "condition_id": "negative_y_reachable_guard",
+      "condition_class": "supported",
+      "physical_system": "step19_17_v2_candidate_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 191801,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.61,
+        0.12,
+        "--new-battery-xy-mm",
+        0.71,
+        -0.39,
+        "--new-battery-yaw-deg",
+        0.17,
+        "--battery-mass",
+        0.41,
+        "--friction-scale",
+        1.03,
+        "--wrist-observation-delay-ms",
+        38.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v2_negative_y_reachable_guard_candidate_learned",
+      "condition_id": "negative_y_reachable_guard",
+      "condition_class": "supported",
+      "physical_system": "step19_17_v2_candidate_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "learned",
+      "seed": 191801,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.61,
+        0.12,
+        "--new-battery-xy-mm",
+        0.71,
+        -0.39,
+        "--new-battery-yaw-deg",
+        0.17,
+        "--battery-mass",
+        0.41,
+        "--friction-scale",
+        1.03,
+        "--wrist-observation-delay-ms",
+        38.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v2_positive_heavy_support_unload_current_analytic",
+      "condition_id": "positive_heavy_support_unload",
+      "condition_class": "supported",
+      "physical_system": "step19_16_current_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 191802,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.46,
+        0.12,
+        "--new-battery-xy-mm",
+        0.67,
+        -0.55,
+        "--new-battery-yaw-deg",
+        -0.09,
+        "--battery-mass",
+        0.415,
+        "--friction-scale",
+        0.92,
+        "--wrist-observation-delay-ms",
+        35.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v2_positive_heavy_support_unload_candidate_analytic",
+      "condition_id": "positive_heavy_support_unload",
+      "condition_class": "supported",
+      "physical_system": "step19_17_v2_candidate_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 191802,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.46,
+        0.12,
+        "--new-battery-xy-mm",
+        0.67,
+        -0.55,
+        "--new-battery-yaw-deg",
+        -0.09,
+        "--battery-mass",
+        0.415,
+        "--friction-scale",
+        0.92,
+        "--wrist-observation-delay-ms",
+        35.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v2_positive_heavy_support_unload_candidate_learned",
+      "condition_id": "positive_heavy_support_unload",
+      "condition_class": "supported",
+      "physical_system": "step19_17_v2_candidate_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "learned",
+      "seed": 191802,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.46,
+        0.12,
+        "--new-battery-xy-mm",
+        0.67,
+        -0.55,
+        "--new-battery-yaw-deg",
+        -0.09,
+        "--battery-mass",
+        0.415,
+        "--friction-scale",
+        0.92,
+        "--wrist-observation-delay-ms",
+        35.0
+      ]
+    }
+  ],
+  "planned_run_count": 9,
+  "frozen_inputs": [
+    {
+      "path": "pick_place_ik.py",
+      "sha256": "f625ca7a1e99825209cfdd5a7984e184af7579f3b4b090fc9f65ba510e2962fc",
+      "bytes": 494907
+    },
+    {
+      "path": "steps/step_19_16_visible_physical_friction_grasp.py",
+      "sha256": "4181fc857bf2e2739c00cfda793a1fee416f05594759d4022c53d97cca2155c8",
+      "bytes": 9037
+    },
+    {
+      "path": "steps/step_30_9r2_parent_preserving_reliability.py",
+      "sha256": "957e0780df3a77d0c11670f04969343fd815420f951bb1b1c9f0a8a665641bb2",
+      "bytes": 765
+    },
+    {
+      "path": "steps/step_19_17_v2_reachable_clearance_reliability.py",
+      "sha256": "d965f520bec9df9b66c4dcd839455c0083d43dfbf7b59a5f887c9623f527a17a",
+      "bytes": 2662
+    },
+    {
+      "path": "tools/step_30_9r2_parent_preserving_fallback.py",
+      "sha256": "a02a53b7b26c2f9697fe59d90e0b740d5ab1bd360f3ca816ac3d728c8e6b049d",
+      "bytes": 4592
+    },
+    {
+      "path": "results/step_19_17_readonly_failure_boundary.json",
+      "sha256": "3d9dcf221c34b97935dbf1753addaea3446fc5730eef851298b850eee20459b6",
+      "bytes": 1648
+    },
+    {
+      "path": "results/step_19_17_development_protocol.json",
+      "sha256": "ba428959acd59dde99a24ab7acfc6e8fc997416d4814580e7340160d2feddcbd",
+      "bytes": 11065
+    },
+    {
+      "path": "results/step_19_17_development_matrix.json",
+      "sha256": "4276ace62d7d156d3b38338dd71ca7725797484c1315ee718d4cee465baa9be8",
+      "bytes": 69250
+    },
+    {
+      "path": "results/step_19_17_development_analysis_v2.json",
+      "sha256": "3473959377672aa9543b9cecd4f0a2d5a005b3c6085bdab7692d34fd959e5c5a",
+      "bytes": 1656
+    },
+    {
+      "path": "results/step_30_9r2_confirmation_matrix.json",
+      "sha256": "f1c5550884e4d428d3abfe491d967436ac6efda45fd48cca999a146fac7aa56b",
+      "bytes": 279544
+    },
+    {
+      "path": "results/step_30_7_corrective_actor_candidates_v1/epochs_20.pt",
+      "sha256": "093a46e705ce7290da2a60edf9283383fed7c6f6cbbc070dfefbcfff4b757000",
+      "bytes": 1490097
+    },
+    {
+      "path": "results/step_28_8_quality_residual_model.json",
+      "sha256": "24abafee90657044b8c7d377a7499a34a71398f32bb61da63cf00b56637337b0",
+      "bytes": 3066
+    }
+  ],
+  "frozen_sources": [
+    {
+      "path": "tools/build_step_19_17_v2_development_protocol.py",
+      "sha256": "943fb9e45cf7dee7147a2befee0fc59b6826af49fb565387ca779572195c9fba",
+      "bytes": 5605
+    },
+    {
+      "path": "tools/audit_step_19_17_v2_development_protocol.py",
+      "sha256": "9880a940196e54897e74e36e10c8835ee3c7efb032fe43c0059a067e7cd9e5d6",
+      "bytes": 4276
+    },
+    {
+      "path": "tools/run_step_19_17_v2_development_matrix.py",
+      "sha256": "c29120d5b648b0854ce1996953e6ab12af79f69ac7aa3b4e27171231985a1fe5",
+      "bytes": 7005
+    },
+    {
+      "path": "tools/analyze_step_19_17_v2_development.py",
+      "sha256": "945eab4ccfc1df87108629acee5eed689f24ccd5ca0b688618d9ba84d48aaa5d",
+      "bytes": 3384
+    }
+  ],
+  "execution": {
+    "headless": true,
+    "max_steps": 40000,
+    "timeout_s": 360,
+    "completed_case_rerun_forbidden": true,
+    "resume_only_absent": true
+  },
+  "acceptance": {
+    "candidate_complete_success": "6_of_6",
+    "candidate_unsafe": 0,
+    "maximum_grasp_slip_mm": 2.0,
+    "maximum_absolute_contact_gap_mm": 0.2,
+    "guide_crossing": 0,
+    "release_latch_timeout": 0,
+    "baseline_outcomes_retained_without_success_requirement": true
+  },
+  "negative_result_policy": "retain every row; no parameter, condition, threshold, denominator, learning, or visual change after opening",
+  "outputs": {
+    "marker": "results/step_19_17_v2_development_execution_marker.json",
+    "raw": "results/step_19_17_v2_development_raw",
+    "matrix": "results/step_19_17_v2_development_matrix.json",
+    "analysis": "results/step_19_17_v2_development_analysis.json"
+  },
+  "video_created": false,
+  "next_stop": "after development analysis and documentation, before GUI or independent confirmation"
+}

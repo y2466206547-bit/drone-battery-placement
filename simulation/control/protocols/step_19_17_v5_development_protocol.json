@@ -1,0 +1,457 @@
+{
+  "schema": "step_19_17_v5_development_protocol_v1",
+  "date": "2026-08-25",
+  "status": "frozen_before_fresh_v5_development",
+  "scope": "Step19 hysteretic full-guide side-force unloading only; R2/RL/LfD unchanged",
+  "candidate": {
+    "contact_close_force_n": 50.0,
+    "new_transport_force_n": 120.0,
+    "clearance_guard_release_mm": [
+      0.3,
+      0.4
+    ],
+    "precenter_max_step_mm": 0.1,
+    "support_unload_step_mm": 0.08,
+    "load_transfer_overlap_mm": 200.0,
+    "load_transfer_enable_force_n": 18.0,
+    "hard_support_force_max_safe_n": 20.0,
+    "side_enter_force_n": 2.0,
+    "side_exit_force_n": 0.75,
+    "side_imbalance_deadband_n": 0.5,
+    "exit_dwell_steps": 8,
+    "directional_reference_offset_mm": 0.5,
+    "controlled_dual_sign_logic_audit_only": true,
+    "new_true_bay_or_clearance_control": false,
+    "hard_safety_threshold_change": false,
+    "attachment": false
+  },
+  "condition_generation": {
+    "namespace": "192100-192102",
+    "prior_seed_overlap_count": 0,
+    "conditions_selected_before_execution": true,
+    "conditions": [
+      {
+        "condition_id": "negative_y_hysteresis",
+        "seed": 192100,
+        "values": [
+          -0.67,
+          0.13,
+          0.68,
+          -0.46,
+          0.14,
+          0.413,
+          1.02,
+          51.0
+        ]
+      },
+      {
+        "condition_id": "positive_y_hysteresis",
+        "seed": 192101,
+        "values": [
+          0.53,
+          0.09,
+          0.72,
+          -0.47,
+          -0.06,
+          0.416,
+          0.98,
+          36.0
+        ]
+      },
+      {
+        "condition_id": "heavy_low_friction_fullguide",
+        "seed": 192102,
+        "values": [
+          0.62,
+          -0.1,
+          -0.63,
+          0.64,
+          -0.22,
+          0.42,
+          0.8,
+          94.0
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "step19_17_v5_negative_y_hysteresis_current_analytic",
+      "condition_id": "negative_y_hysteresis",
+      "condition_class": "supported",
+      "physical_system": "step19_16_current_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192100,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.67,
+        0.13,
+        "--new-battery-xy-mm",
+        0.68,
+        -0.46,
+        "--new-battery-yaw-deg",
+        0.14,
+        "--battery-mass",
+        0.413,
+        "--friction-scale",
+        1.02,
+        "--wrist-observation-delay-ms",
+        51.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v5_negative_y_hysteresis_candidate_analytic",
+      "condition_id": "negative_y_hysteresis",
+      "condition_class": "supported",
+      "physical_system": "step19_17_v5_candidate_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192100,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.67,
+        0.13,
+        "--new-battery-xy-mm",
+        0.68,
+        -0.46,
+        "--new-battery-yaw-deg",
+        0.14,
+        "--battery-mass",
+        0.413,
+        "--friction-scale",
+        1.02,
+        "--wrist-observation-delay-ms",
+        51.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v5_negative_y_hysteresis_candidate_learned",
+      "condition_id": "negative_y_hysteresis",
+      "condition_class": "supported",
+      "physical_system": "step19_17_v5_candidate_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "learned",
+      "seed": 192100,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.67,
+        0.13,
+        "--new-battery-xy-mm",
+        0.68,
+        -0.46,
+        "--new-battery-yaw-deg",
+        0.14,
+        "--battery-mass",
+        0.413,
+        "--friction-scale",
+        1.02,
+        "--wrist-observation-delay-ms",
+        51.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v5_positive_y_hysteresis_current_analytic",
+      "condition_id": "positive_y_hysteresis",
+      "condition_class": "supported",
+      "physical_system": "step19_16_current_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192101,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.53,
+        0.09,
+        "--new-battery-xy-mm",
+        0.72,
+        -0.47,
+        "--new-battery-yaw-deg",
+        -0.06,
+        "--battery-mass",
+        0.416,
+        "--friction-scale",
+        0.98,
+        "--wrist-observation-delay-ms",
+        36.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v5_positive_y_hysteresis_candidate_analytic",
+      "condition_id": "positive_y_hysteresis",
+      "condition_class": "supported",
+      "physical_system": "step19_17_v5_candidate_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192101,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.53,
+        0.09,
+        "--new-battery-xy-mm",
+        0.72,
+        -0.47,
+        "--new-battery-yaw-deg",
+        -0.06,
+        "--battery-mass",
+        0.416,
+        "--friction-scale",
+        0.98,
+        "--wrist-observation-delay-ms",
+        36.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v5_positive_y_hysteresis_candidate_learned",
+      "condition_id": "positive_y_hysteresis",
+      "condition_class": "supported",
+      "physical_system": "step19_17_v5_candidate_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "learned",
+      "seed": 192101,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.53,
+        0.09,
+        "--new-battery-xy-mm",
+        0.72,
+        -0.47,
+        "--new-battery-yaw-deg",
+        -0.06,
+        "--battery-mass",
+        0.416,
+        "--friction-scale",
+        0.98,
+        "--wrist-observation-delay-ms",
+        36.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v5_heavy_low_friction_fullguide_current_analytic",
+      "condition_id": "heavy_low_friction_fullguide",
+      "condition_class": "supported",
+      "physical_system": "step19_16_current_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192102,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.62,
+        -0.1,
+        "--new-battery-xy-mm",
+        -0.63,
+        0.64,
+        "--new-battery-yaw-deg",
+        -0.22,
+        "--battery-mass",
+        0.42,
+        "--friction-scale",
+        0.8,
+        "--wrist-observation-delay-ms",
+        94.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v5_heavy_low_friction_fullguide_candidate_analytic",
+      "condition_id": "heavy_low_friction_fullguide",
+      "condition_class": "supported",
+      "physical_system": "step19_17_v5_candidate_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192102,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.62,
+        -0.1,
+        "--new-battery-xy-mm",
+        -0.63,
+        0.64,
+        "--new-battery-yaw-deg",
+        -0.22,
+        "--battery-mass",
+        0.42,
+        "--friction-scale",
+        0.8,
+        "--wrist-observation-delay-ms",
+        94.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v5_heavy_low_friction_fullguide_candidate_learned",
+      "condition_id": "heavy_low_friction_fullguide",
+      "condition_class": "supported",
+      "physical_system": "step19_17_v5_candidate_r2",
+      "visual_method": "parent_preserving_r2",
+      "arm": "learned",
+      "seed": 192102,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.62,
+        -0.1,
+        "--new-battery-xy-mm",
+        -0.63,
+        0.64,
+        "--new-battery-yaw-deg",
+        -0.22,
+        "--battery-mass",
+        0.42,
+        "--friction-scale",
+        0.8,
+        "--wrist-observation-delay-ms",
+        94.0
+      ]
+    }
+  ],
+  "planned_run_count": 9,
+  "frozen_inputs": [
+    {
+      "path": "pick_place_ik.py",
+      "sha256": "f625ca7a1e99825209cfdd5a7984e184af7579f3b4b090fc9f65ba510e2962fc",
+      "bytes": 494907
+    },
+    {
+      "path": "steps/step_19_16_visible_physical_friction_grasp.py",
+      "sha256": "4181fc857bf2e2739c00cfda793a1fee416f05594759d4022c53d97cca2155c8",
+      "bytes": 9037
+    },
+    {
+      "path": "steps/step_30_9r2_parent_preserving_reliability.py",
+      "sha256": "957e0780df3a77d0c11670f04969343fd815420f951bb1b1c9f0a8a665641bb2",
+      "bytes": 765
+    },
+    {
+      "path": "steps/step_19_17_v5_hysteretic_side_force_reliability.py",
+      "sha256": "9ee4990788676e3120c90ac664f8c3b20830d89fed7d6f2572163b649af7f51d",
+      "bytes": 6065
+    },
+    {
+      "path": "tools/step_19_17_v5_hysteresis_force_control.py",
+      "sha256": "fa766214a4c61d8611328c61db34986a3ad946d3e9f5766d369c35adb2e1e2da",
+      "bytes": 3136
+    },
+    {
+      "path": "tools/step_30_9r2_parent_preserving_fallback.py",
+      "sha256": "a02a53b7b26c2f9697fe59d90e0b740d5ab1bd360f3ca816ac3d728c8e6b049d",
+      "bytes": 4592
+    },
+    {
+      "path": "results/step_19_17_v5_hysteresis_control_audit.json",
+      "sha256": "5befed0c36822127476bc6092c5ba0e01bdbe526f9af5a9a29a4dcfe2321335d",
+      "bytes": 8816
+    },
+    {
+      "path": "results/step_19_17_v5_definition.md",
+      "sha256": "e45ac67ed64529537c47ae84b80dc559d2bf49f24daa847711bb02b3db8c3fdb",
+      "bytes": 2892
+    },
+    {
+      "path": "results/step_19_17_development_matrix.json",
+      "sha256": "4276ace62d7d156d3b38338dd71ca7725797484c1315ee718d4cee465baa9be8",
+      "bytes": 69250
+    },
+    {
+      "path": "results/step_19_17_v2_development_matrix.json",
+      "sha256": "0992b7a4dc96339cc5473c6cc542c56e39f582d401d899bfa41a65bff9a631d2",
+      "bytes": 70002
+    },
+    {
+      "path": "results/step_19_17_v3_development_matrix.json",
+      "sha256": "3d9b2129562aa9ab23a12a9d53b62fd0f87a018a6f86a1aa86e2870b13e9cb9f",
+      "bytes": 77642
+    },
+    {
+      "path": "results/step_19_17_v4_development_matrix.json",
+      "sha256": "917349d21607d1276c66025a86abbde50b8bd866398c40d4e9da472129f1ab27",
+      "bytes": 73453
+    },
+    {
+      "path": "results/step_19_17_v4_force_chatter_diagnosis.json",
+      "sha256": "549e2857c93d3d03e3bcf577631cdc1c5c9365ef96ef58352113c36be6a18c4a",
+      "bytes": 3873
+    },
+    {
+      "path": "results/step_30_9r2_confirmation_matrix.json",
+      "sha256": "f1c5550884e4d428d3abfe491d967436ac6efda45fd48cca999a146fac7aa56b",
+      "bytes": 279544
+    },
+    {
+      "path": "results/step_30_7_corrective_actor_candidates_v1/epochs_20.pt",
+      "sha256": "093a46e705ce7290da2a60edf9283383fed7c6f6cbbc070dfefbcfff4b757000",
+      "bytes": 1490097
+    },
+    {
+      "path": "results/step_28_8_quality_residual_model.json",
+      "sha256": "24abafee90657044b8c7d377a7499a34a71398f32bb61da63cf00b56637337b0",
+      "bytes": 3066
+    }
+  ],
+  "frozen_sources": [
+    {
+      "path": "tools/build_step_19_17_v5_development_protocol.py",
+      "sha256": "98d2b97c4537808b07b8d72f90821ea7509b2b544e633a556224e88582c72227",
+      "bytes": 6908
+    },
+    {
+      "path": "tools/audit_step_19_17_v5_development_protocol.py",
+      "sha256": "20abcd89c585289f47c97cafa40bf21ec51065487a1c0f77af81004642a0a5f7",
+      "bytes": 4807
+    },
+    {
+      "path": "tools/run_step_19_17_v5_development_matrix.py",
+      "sha256": "073724e1850f31305b9da4cce655fb4e39a5f70730f32e705882a3f726e7a7ac",
+      "bytes": 7823
+    },
+    {
+      "path": "tools/analyze_step_19_17_v5_development.py",
+      "sha256": "1d48a4bce41fdc5086315d3d53bbe4a5991433e7064c401f9ee364434ba14cb1",
+      "bytes": 4762
+    }
+  ],
+  "execution": {
+    "headless": true,
+    "max_steps": 40000,
+    "timeout_s": 360,
+    "completed_case_rerun_forbidden": true,
+    "resume_only_absent": true
+  },
+  "acceptance": {
+    "candidate_complete_success": "6_of_6",
+    "candidate_unsafe": 0,
+    "maximum_grasp_slip_mm": 2.0,
+    "maximum_absolute_contact_gap_mm": 0.2,
+    "guide_crossing": 0,
+    "release_latch_timeout": 0,
+    "new_transport_margin_executed": "6_of_6",
+    "hysteretic_controller_present": "6_of_6",
+    "both_physical_unload_signs_required": false,
+    "controlled_dual_sign_logic_audit_required": true,
+    "baseline_outcomes_retained_without_success_requirement": true
+  },
+  "frozen_inputs_policy": "all v1-v4 matrices and Step30.9-R2 confirmation remain unchanged",
+  "negative_result_policy": "retain every row; no parameter, condition, threshold, denominator, learning, visual, or force-direction change after opening",
+  "outputs": {
+    "marker": "results/step_19_17_v5_development_execution_marker.json",
+    "raw": "results/step_19_17_v5_development_raw",
+    "matrix": "results/step_19_17_v5_development_matrix.json",
+    "analysis": "results/step_19_17_v5_development_analysis.json"
+  },
+  "video_created": false,
+  "next_stop": "after analysis/documentation; GUI only if accepted"
+}

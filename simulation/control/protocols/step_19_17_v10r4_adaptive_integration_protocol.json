@@ -1,0 +1,301 @@
+{
+  "schema": "step_19_17_v10r4_adaptive_integration_protocol_v1",
+  "date": "2026-08-26",
+  "status": "frozen_before_final_fresh_step19_closeout_probe",
+  "scope": "three fresh candidate-only 50 mm mechanism-coverage conditions; no performance comparison or full task",
+  "condition_generation": {
+    "namespace": "192289-192291",
+    "prior_seed_overlap_count": 0,
+    "selected_before_execution": true,
+    "conditions": [
+      {
+        "condition_id": "nominal_coverage_r4",
+        "seed": 192289,
+        "values": [
+          0.0,
+          -0.06,
+          0.01,
+          0.15,
+          -0.12,
+          0.02,
+          0.416,
+          0.95,
+          70.0
+        ]
+      },
+      {
+        "condition_id": "wall_unload_coverage_r4",
+        "seed": 192290,
+        "values": [
+          0.0,
+          0.36,
+          0.07,
+          0.38,
+          -0.42,
+          0.08,
+          0.42,
+          0.84,
+          88.0
+        ]
+      },
+      {
+        "condition_id": "slip_recovery_coverage_r4",
+        "seed": 192291,
+        "values": [
+          0.0,
+          0.15,
+          0.05,
+          -0.4,
+          0.35,
+          -0.07,
+          0.42,
+          0.78,
+          98.0
+        ]
+      }
+    ]
+  },
+  "adaptive_contract": {
+    "nominal_force_n": 50.0,
+    "minimum_force_n": 35.0,
+    "decrement_force_n": 5.0,
+    "wall_enter_n": 2.0,
+    "wall_sustain_steps": 3,
+    "cooldown_steps": 30,
+    "absolute_slip_recovery_mm": 1.0,
+    "slip_rate_recovery_mm_per_step": 0.08,
+    "recovery_latched_at_50n": true,
+    "post_parent_every_step_reassertion": true
+  },
+  "closeout_gates": {
+    "valid_safe_50mm": "3_of_3",
+    "exact_post_parent_drive": "3_of_3",
+    "maximum_slip_mm": 1.2,
+    "zero_post_recovery_non_50_steps": "3_of_3",
+    "local_normal_to_command_ratio": [
+      0.85,
+      1.05
+    ],
+    "minimum_samples_for_ratio_gate": 5,
+    "real_reduction_coverage": "at_least_1",
+    "recovery_latch_coverage": "at_least_1",
+    "force_at_or_below_40n_coverage": "at_least_1",
+    "no_235n_handoff": "3_of_3"
+  },
+  "hard_safety_threshold_change": false,
+  "learning_change": false,
+  "mechanical_bias_change": false,
+  "planned_run_count": 3,
+  "cases": [
+    {
+      "case_id": "step19_17_v10r4_nominal_coverage_r4",
+      "condition_id": "nominal_coverage_r4",
+      "condition_class": "adaptive_integration_50mm_mechanism_coverage_not_full_task",
+      "controller": "steps/step_19_17_v10r4_post_parent_adaptive_integration.py",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192289,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.06,
+        0.01,
+        "--new-battery-xy-mm",
+        0.15,
+        -0.12,
+        "--new-battery-yaw-deg",
+        0.02,
+        "--battery-mass",
+        0.416,
+        "--friction-scale",
+        0.95,
+        "--wrist-observation-delay-ms",
+        70.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v10r4_wall_unload_coverage_r4",
+      "condition_id": "wall_unload_coverage_r4",
+      "condition_class": "adaptive_integration_50mm_mechanism_coverage_not_full_task",
+      "controller": "steps/step_19_17_v10r4_post_parent_adaptive_integration.py",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192290,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.36,
+        0.07,
+        "--new-battery-xy-mm",
+        0.38,
+        -0.42,
+        "--new-battery-yaw-deg",
+        0.08,
+        "--battery-mass",
+        0.42,
+        "--friction-scale",
+        0.84,
+        "--wrist-observation-delay-ms",
+        88.0
+      ]
+    },
+    {
+      "case_id": "step19_17_v10r4_slip_recovery_coverage_r4",
+      "condition_id": "slip_recovery_coverage_r4",
+      "condition_class": "adaptive_integration_50mm_mechanism_coverage_not_full_task",
+      "controller": "steps/step_19_17_v10r4_post_parent_adaptive_integration.py",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 192291,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.15,
+        0.05,
+        "--new-battery-xy-mm",
+        -0.4,
+        0.35,
+        "--new-battery-yaw-deg",
+        -0.07,
+        "--battery-mass",
+        0.42,
+        "--friction-scale",
+        0.78,
+        "--wrist-observation-delay-ms",
+        98.0
+      ]
+    }
+  ],
+  "execution": {
+    "headless": true,
+    "max_steps": 15000,
+    "timeout_s": 240,
+    "gpu_preflight_required": true,
+    "completed_case_rerun_forbidden": true,
+    "resume_only_absent": true
+  },
+  "outputs": {
+    "gpu_preflight": "results/step_19_17_v10r4_gpu_preflight.json",
+    "marker": "results/step_19_17_v10r4_adaptive_integration_execution_marker.json",
+    "raw": "results/step_19_17_v10r4_adaptive_integration_raw",
+    "matrix": "results/step_19_17_v10r4_adaptive_integration_matrix.json"
+  },
+  "frozen_inputs": [
+    {
+      "path": "pick_place_ik.py",
+      "sha256": "f625ca7a1e99825209cfdd5a7984e184af7579f3b4b090fc9f65ba510e2962fc",
+      "bytes": 494907
+    },
+    {
+      "path": "steps/step_19_16_visible_physical_friction_grasp.py",
+      "sha256": "4181fc857bf2e2739c00cfda793a1fee416f05594759d4022c53d97cca2155c8",
+      "bytes": 9037
+    },
+    {
+      "path": "steps/step_19_17_v7_entry_anchor_slow_axial_reliability.py",
+      "sha256": "d57de480e0be33d8a761d46dc1311758d0ba69f928c6e2621445fee8bb738267",
+      "bytes": 5989
+    },
+    {
+      "path": "tools/step_19_17_v7_entry_anchor_control.py",
+      "sha256": "47e32414802cefc720f982b93f50451b6af2109714f5e07191f27c2638919663",
+      "bytes": 2947
+    },
+    {
+      "path": "tools/step_19_17_v10_adaptive_grip_force_control.py",
+      "sha256": "fe1181ee3a2006742f9034520ac759d3292b3af8418ff919bdc20dc0ea72833c",
+      "bytes": 3812
+    },
+    {
+      "path": "tools/test_step_19_17_v10_adaptive_grip_force_control.py",
+      "sha256": "08d9e698cdb2c1d086854ea2ccfbf11a0e11e226e14b339fae67d463056a2e17",
+      "bytes": 3125
+    },
+    {
+      "path": "tools/step_19_17_v10_adaptive_grip_diagnostic.py",
+      "sha256": "63e4121c6f9474ebe5e6c39c75168364d160b1feafbc2e027e62b7cbce0e3044",
+      "bytes": 10215
+    },
+    {
+      "path": "tools/step_19_17_v10r2_separated_load_transfer.py",
+      "sha256": "be33222110d239a9c5f4eb0cb33f8341d308a8f882e9bc3f57e3aaa4ab7e8631",
+      "bytes": 1945
+    },
+    {
+      "path": "tools/step_19_17_v10r4_post_parent_adaptive_integration.py",
+      "sha256": "c1342df5872c2d6bafb0b760c108f71e20bf9ec3b2b5e0b217b58ad554f1d895",
+      "bytes": 11380
+    },
+    {
+      "path": "steps/step_19_17_v10r4_post_parent_adaptive_integration.py",
+      "sha256": "cc05a6f6cf08a07b67a496fbe055a8121f79c8db4510e5543515cc45a572c0a2",
+      "bytes": 412
+    },
+    {
+      "path": "results/step_19_17_v10r4_adaptive_integration_definition.md",
+      "sha256": "f434feb998990a3af1be6ee07d53e6a5cef4b9ec75338b50e7b87add666c83e3",
+      "bytes": 2369
+    },
+    {
+      "path": "results/step_19_17_v10r4_adaptive_integration_isolation_audit.json",
+      "sha256": "6b506703ad6c0f3d4fffe847eaaef865dd4e6da565a5253d7cbd54274e77613a",
+      "bytes": 1587
+    },
+    {
+      "path": "results/step_19_17_v10r3_result_manifest.json",
+      "sha256": "53c5d6969040e21d6c48fca3f607e51fde4d585b896fb3773c84389929c82dc8",
+      "bytes": 10248
+    },
+    {
+      "path": "results/step_19_17_v10r3_result_manifest_audit.json",
+      "sha256": "1532bf69f0524503ba5a2a10b9e2d894d3d227d18b64a6984539b724ebb35df6",
+      "bytes": 4997
+    },
+    {
+      "path": "results/step_30_7_corrective_actor_candidates_v1/epochs_20.pt",
+      "sha256": "093a46e705ce7290da2a60edf9283383fed7c6f6cbbc070dfefbcfff4b757000",
+      "bytes": 1490097
+    },
+    {
+      "path": "results/step_28_8_quality_residual_model.json",
+      "sha256": "24abafee90657044b8c7d377a7499a34a71398f32bb61da63cf00b56637337b0",
+      "bytes": 3066
+    }
+  ],
+  "frozen_sources": [
+    {
+      "path": "tools/freeze_step_19_17_v10r4_adaptive_integration_probe.py",
+      "sha256": "2583ba76a653fe1241a4ae679486abf57f86b2f49f774f12b4131d430e666142",
+      "bytes": 12989
+    },
+    {
+      "path": "tools/run_step_19_17_v10r4_adaptive_integration_probe.py",
+      "sha256": "dabe7c855c77b31bbab3e6e5fce0c0ceb97ca53eabe915cbd5dec5af7f48da46",
+      "bytes": 13722
+    },
+    {
+      "path": "tools/run_step_19_17_v10r3r1_force_authority_probe.py",
+      "sha256": "2482b7aaa50bc9bc798640317e7cebc729a314a80352133bbaf238425d4bbf3d",
+      "bytes": 2274
+    },
+    {
+      "path": "tools/run_step_30_9r2_development_matrix.py",
+      "sha256": "145d3f3f4c8ece5dd317dba951e882bbd095e0e9291d36ad269db7f568373cd5",
+      "bytes": 16498
+    },
+    {
+      "path": "tools/run_step_30_7_development_matrix.py",
+      "sha256": "b730a4a206e27e3afbb0412a9b7424f1dcd35708b0b36702c82eb50aea79aad1",
+      "bytes": 12053
+    },
+    {
+      "path": "tools/run_step_27_3_robustness_matrix.py",
+      "sha256": "3a5a0ae0c1794b6b9fe6a292dff3ad5f811ef194ab90198e560ad8a93c89a274",
+      "bytes": 15456
+    }
+  ],
+  "next_stop": "Close Step19 after this matrix regardless of outcome; do not tune, rerun, open a full task, GUI or video automatically."
+}

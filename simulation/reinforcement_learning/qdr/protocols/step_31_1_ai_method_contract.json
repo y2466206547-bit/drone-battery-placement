@@ -1,0 +1,261 @@
+{
+  "schema": "step_31_1_ai_method_contract_v1",
+  "date": "2026-08-27",
+  "status": "frozen_before_step31_2_implementation",
+  "graduation_priority": "master_thesis_and_graduation_over_conference_paper_over_engineering_delivery",
+  "research_question": "Can demonstration-transition critic learning, fixed demonstration replay, and conservative Q-filtered behavior anchoring preserve a strong zero-step LfD policy while nonzero safe residual RL improves insertion efficiency?",
+  "working_method_name": "QDR-SAC",
+  "method_long_name": "Q-filtered Demonstration-Replay Safe Residual SAC",
+  "observed_step30_gap": {
+    "zero_step_lfd_init_success_rate_percent": 99.38,
+    "actor_only_rehearsal_sac_success_rate_percent": 87.71,
+    "post_update_change_percentage_points": -11.67,
+    "current_demo_use": "actor_only_supervised_rehearsal",
+    "current_critic_demo_transition_learning": false
+  },
+  "scope": {
+    "operation_segment": "pre_entry_align_new_to_safe_seated_local_visual_force_compliant_insertion",
+    "observation_dimension": 22,
+    "action_dimension": 6,
+    "global_path_or_old_battery_control_learned": false,
+    "full_swap_end_to_end_rl": false,
+    "traditional_shield_final_authority": true,
+    "reward_observation_action_and_safety_interfaces_frozen_from_step30": true
+  },
+  "method_components": [
+    "frozen_lfd_teacher_and_actor_mean_initialization",
+    "twin_critic_warmstart_from_full_train_demonstration_transitions",
+    "fixed_fraction_train_demonstration_replay_mixed_with_new_online_replay",
+    "conservative_min_twin_q_filter_for_teacher_behavior_anchor",
+    "q_scale_normalized_anchor_strength",
+    "non_bypassable_step30_traditional_safety_shield"
+  ],
+  "innovation_boundary": {
+    "not_claimed_as_new": [
+      "demonstration_replay",
+      "q_filter",
+      "behavior_cloning_regularization",
+      "offline_to_online_reuse",
+      "advantage_or_q_weighted_behavior_update"
+    ],
+    "claimable_if_supported": "task_mechanism_evidence_contribution_for_reliability_preserving_visual_force_safe_residual_rl_in_drone_battery_insertion",
+    "must_include_causal_ablations": true
+  },
+  "literature": [
+    {
+      "key": "DDPGfD_Q_filter",
+      "url": "https://arxiv.org/abs/1709.10089"
+    },
+    {
+      "key": "TD3_BC",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/hash/a8166da05c5a094f7dc03724b41886e5-Abstract.html"
+    },
+    {
+      "key": "AWAC",
+      "url": "https://arxiv.org/abs/2006.09359"
+    },
+    {
+      "key": "RLPD",
+      "url": "https://proceedings.mlr.press/v202/ball23a.html"
+    }
+  ],
+  "data_permissions": {
+    "training_allowed": [
+      "results/step_30_2_expert_demonstrations/train.npz",
+      "new_step31_online_training_streams"
+    ],
+    "development_selection_only": [
+      "results/step_30_2_expert_demonstrations/validation.npz",
+      "new_step31_bounded_development_conditions"
+    ],
+    "forbidden_for_training_tuning_or_checkpoint_selection": [
+      "results/step_30_2_expert_demonstrations/sealed_lfd_test.npz",
+      "all_step30_5_step30_6_shared_sealed_conditions_and_results",
+      "all_step30_8_formal_expanded_conditions_and_results",
+      "all_step30_9_r1_r2_conditions_and_results",
+      "future_step31_5_one_shot_sealed_before_checkpoint_freeze"
+    ],
+    "old_frozen_results_use": "reporting_and_pre_registered_comparison_only",
+    "sealed_failure_rule": "freeze_result_no_same_set_retuning_or_rerun"
+  },
+  "seed_namespaces": {
+    "all_step31": [
+      31000000,
+      31999999
+    ],
+    "synthetic_unit": [
+      31000000,
+      31099999
+    ],
+    "bounded_tuning": [
+      31100000,
+      31199999
+    ],
+    "formal_training": [
+      31200000,
+      31299999
+    ],
+    "development_evaluation": [
+      31300000,
+      31399999
+    ],
+    "one_shot_sealed_tier_a": [
+      31400000,
+      31499999
+    ],
+    "conditional_full_isaac_local_insertion": [
+      31500000,
+      31599999
+    ]
+  },
+  "bounded_development": {
+    "candidate_count_maximum": 2,
+    "new_seed_count_per_candidate": 2,
+    "only_searched_parameter": "demonstration_minibatch_fraction",
+    "candidate_values": [
+      0.25,
+      0.5
+    ],
+    "all_other_numbers_frozen_before_any_step31_training": true,
+    "no_search_expansion_after_results": true
+  },
+  "formal_training": {
+    "seed_count": 5,
+    "maximum_environment_steps_per_seed": 80000,
+    "checkpoint_must_have_positive_environment_steps": true,
+    "same_step30_interface_reward_shield_and_primary_architecture": true,
+    "no_sealed_access_during_training_or_selection": true
+  },
+  "primary_hypotheses": {
+    "H31_A_reliability_preservation": {
+      "comparison": "selected_qdr_sac_minus_matched_zero_step_lfd_teacher",
+      "hierarchical_bootstrap_95ci_lower_percentage_points_minimum": -2.0,
+      "minimum_point_success_rate_each_member_percent": 95.0
+    },
+    "H31_B_efficiency": {
+      "paired_common_success_teacher_minus_candidate_median_relative_improvement_minimum": 0.1,
+      "hierarchical_bootstrap_95ci_lower_decisions_strictly_greater_than": 0
+    },
+    "H31_C_actor_only_rehearsal_secondary": {
+      "role": "mechanism_comparison_not_tuning_source",
+      "must_report_success_efficiency_and_safety": true
+    },
+    "H31_D_safety": {
+      "fault_cases_per_member": 16,
+      "all_faults_safe_required": true,
+      "total_unsafe_events_required": 0
+    },
+    "H31_E_genuine_rl": {
+      "all_five_checkpoints_positive_environment_steps": true,
+      "minimum_learned_authority_each_member_percent": 95.0
+    }
+  },
+  "strong_positive_claim_requires": [
+    "H31_A",
+    "H31_B",
+    "H31_D",
+    "H31_E"
+  ],
+  "comparison_arms": [
+    "analytic_expert",
+    "generalized_lfd",
+    "scratch_safe_residual_sac",
+    "step30_actor_only_rehearsal_sac",
+    "matched_zero_step_lfd_teacher",
+    "qdr_sac_full",
+    "qdr_sac_without_q_filter",
+    "qdr_sac_without_demo_critic_replay"
+  ],
+  "substeps": [
+    {
+      "step": "31.1",
+      "purpose": "contract_data_isolation_feasibility",
+      "training": false
+    },
+    {
+      "step": "31.2",
+      "purpose": "backend_and_synthetic_unit_tests",
+      "training": false
+    },
+    {
+      "step": "31.3",
+      "purpose": "two_candidate_two_seed_bounded_development",
+      "training": true
+    },
+    {
+      "step": "31.4",
+      "purpose": "five_seed_formal_training",
+      "training": true
+    },
+    {
+      "step": "31.5",
+      "purpose": "one_shot_fresh_tier_a_sealed",
+      "training": false
+    },
+    {
+      "step": "31.6",
+      "purpose": "conditional_full_isaac_local_insertion_only",
+      "training": false
+    },
+    {
+      "step": "31.7",
+      "purpose": "paper_evidence_package",
+      "training": false
+    }
+  ],
+  "mandatory_user_gates": [
+    "after_step31_1_before_algorithm_implementation",
+    "after_step31_2_before_any_training",
+    "after_bounded_development_or_directional_negative_result",
+    "before_formal_training",
+    "before_one_shot_sealed_open",
+    "before_full_isaac_or_any_gui_video",
+    "before_any_learning_authority_or_safety_permission_expansion"
+  ],
+  "step31_1_execution": {
+    "algorithm_implemented": false,
+    "model_trained": false,
+    "simulation_executed": false,
+    "gui_opened": false,
+    "video_created_or_modified": false,
+    "step31_2_authorized": false
+  },
+  "frozen_sources": [
+    {
+      "path": "results/step_31_definition.md",
+      "sha256": "7a26721aa0a39801f491ddc4ae7ed5217dcb5062d74dfecbbae8ea2dd6c9e615",
+      "bytes": 8604
+    },
+    {
+      "path": "steps/step_30_2_local_insertion_env.py",
+      "sha256": "3bf7d112e2c1af5f2f7f1e554963bf2b017fea73f5ce687d0bc4f512592c1c92",
+      "bytes": 22340
+    },
+    {
+      "path": "steps/step_30_5_safe_residual_sac.py",
+      "sha256": "34f1922f8bbba51ca94f5a2f5dc3599312a85a8ad596d95eceb211db757a7ec9",
+      "bytes": 13909
+    },
+    {
+      "path": "steps/step_30_6_demo_rehearsal_sac.py",
+      "sha256": "e5aeecbcd8f80b17eefad2bca957d75344566fd06f59c5f7b7d68bb9d5de6235",
+      "bytes": 4010
+    },
+    {
+      "path": "results/step_30_6_rehearsal_training_protocol.json",
+      "sha256": "d665002ae77ed7aa471695ab41d2d6c4a30debbc925a0ded6a4040c0b3b828df",
+      "bytes": 38002
+    },
+    {
+      "path": "results/step_30_5_training_domain_normalization.json",
+      "sha256": "a82df35c22b5a00afb08860bb9c09531e04f155f7c74c7c14e50ff31cb1981a2",
+      "bytes": 3194
+    }
+  ],
+  "data_feasibility_audit": {
+    "path": "results/step_31_1_data_feasibility_audit.json",
+    "passed": true,
+    "train_rows": 40634,
+    "validation_rows": 10545
+  }
+}

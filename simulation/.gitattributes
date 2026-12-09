@@ -1,0 +1,4 @@
+# Indexed snapshots and protocols are verified against the original bytes.
+*.py -text
+*.json -text
+code-index.tsv text eol=lf

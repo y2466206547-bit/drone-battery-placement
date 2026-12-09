@@ -1,0 +1,76 @@
+{
+  "schema": "step_19_16_visible_physical_friction_protocol_v1",
+  "date": "2026-08-25",
+  "status": "frozen_unexecuted",
+  "classification": "physical_gripper_baseline_correction_not_machine_learning",
+  "definition": {
+    "path": "results/step_19_16_definition.md",
+    "sha256": "bc1179442c21625a41c68b0a4eac4776feeb9d1d5b1073b762d46d8aa7efaaba"
+  },
+  "candidate": {
+    "path": "steps/step_19_16_visible_physical_friction_grasp.py",
+    "sha256": "55a906838ebbc38e567a309f74e333fce016084ca0fdeed665bb38ecec56e41a"
+  },
+  "frozen_parent": {
+    "path": "pick_place_ik.py",
+    "sha256": "f625ca7a1e99825209cfdd5a7984e184af7579f3b4b090fc9f65ba510e2962fc"
+  },
+  "cases": [
+    {
+      "case_id": "nominal_visible_friction",
+      "battery_mass_kg": 0.366,
+      "friction_scale": 1.0,
+      "old_battery_xy_mm": [
+        0.0,
+        0.0
+      ],
+      "new_battery_xy_mm": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case_id": "heavy_lower_friction_visible_friction",
+      "battery_mass_kg": 0.5,
+      "friction_scale": 0.85,
+      "old_battery_xy_mm": [
+        0.0,
+        0.35
+      ],
+      "new_battery_xy_mm": [
+        0.0,
+        -0.35
+      ]
+    }
+  ],
+  "machine_gates": {
+    "completed_case_count": 2,
+    "success_count": 2,
+    "minimum_normal_force_each_pad_n": 5.0,
+    "maximum_absolute_contact_surface_gap_mm": 0.2,
+    "maximum_grasp_slip_mm": 6.0,
+    "forbidden_contact_force_n": 0.0,
+    "visible_surface_is_collision_prim": true,
+    "imported_decorative_pad_hidden": true,
+    "fixed_transport_joint_created_count": 0,
+    "surface_gripper_or_attachment_allowed": false
+  },
+  "gui_gate": {
+    "required_after_machine_pass": true,
+    "performance_denominator": false,
+    "video_created": false,
+    "human_review_required": true
+  },
+  "learning_boundary": {
+    "model_change_allowed": false,
+    "training_allowed": false,
+    "reward_or_learning_gate_change_allowed": false,
+    "counts_as_step30_machine_learning_result": false
+  },
+  "outputs": {
+    "development": "results/step_19_16_development.json",
+    "audit": "results/step_19_16_result_audit.json",
+    "summary": "results/step_19_16_summary.md",
+    "manifest": "results/step_19_16_manifest.json"
+  }
+}

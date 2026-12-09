@@ -1,0 +1,871 @@
+{
+  "schema": "step_31_4_formal_protocol_v1",
+  "date": "2026-08-27",
+  "status": "frozen_before_step31_4_formal_gradient_update",
+  "authorization": {
+    "step31_3_user_confirmed": true,
+    "step31_4_formal_training_authorized": true,
+    "step31_5_one_shot_sealed_authorized": false,
+    "full_isaac_gui_video_authorized": false
+  },
+  "configuration_origin": {
+    "selected_in_step31_3": true,
+    "selected_candidate_id": "demo_fraction_050",
+    "step31_3_analysis": {
+      "path": "results/step_31_3_bounded_analysis.json",
+      "sha256": "5ee4690fcfdcbf4d3ee1d992e5fbdf026e8a1daae2f9559b4ae69a134055d77d",
+      "bytes": 5450
+    },
+    "step31_3_result_manifest": {
+      "path": "results/step_31_3_result_manifest.json",
+      "sha256": "7a6e59aae8ccd701a4e0d9b0ef65f7d470943ff5a4c147422281c7f2fb7b3cee",
+      "bytes": 7372
+    },
+    "no_hyperparameter_search_in_step31_4": true
+  },
+  "candidates": [
+    {
+      "candidate_id": "demo_fraction_050",
+      "demonstration_fraction": 0.5,
+      "use_q_filter": true,
+      "use_demo_critic_replay": true
+    }
+  ],
+  "fixed_qdr_values": {
+    "anchor_scale": 2.5,
+    "maximum_anchor_coefficient": 100.0,
+    "q_filter_margin": 0.0,
+    "q_scale_epsilon": 1e-06,
+    "justification": "TD3+BC-style Q-scale normalization with an explicit finite cap; fixed for both candidates and not searched"
+  },
+  "training_seeds": [
+    31200000,
+    31200001,
+    31200002,
+    31200003,
+    31200004
+  ],
+  "lfd_initializers": [
+    {
+      "training_seed": 31200000,
+      "member_index": 0,
+      "path": "results/step_30_6_lfd_sac_initializers/member_0.pt",
+      "sha256": "00d9901607eceb700da5e3c6b120b2c5162ecbaf8f242c7af530e92928333159",
+      "bytes": 296460
+    },
+    {
+      "training_seed": 31200001,
+      "member_index": 1,
+      "path": "results/step_30_6_lfd_sac_initializers/member_1.pt",
+      "sha256": "756e825b986816768b8b27a4407344e6aeb412742e1a6b90738329c7a701642d",
+      "bytes": 296460
+    },
+    {
+      "training_seed": 31200002,
+      "member_index": 2,
+      "path": "results/step_30_6_lfd_sac_initializers/member_2.pt",
+      "sha256": "a81e22e08ea99be80449ca673e229e0327136fec9121e88635c9ef251f846cca",
+      "bytes": 296460
+    },
+    {
+      "training_seed": 31200003,
+      "member_index": 3,
+      "path": "results/step_30_6_lfd_sac_initializers/member_3.pt",
+      "sha256": "c1960e638da8e496a77086c7b49da56691505b788fe4b0e678f04a3d50c97634",
+      "bytes": 296460
+    },
+    {
+      "training_seed": 31200004,
+      "member_index": 4,
+      "path": "results/step_30_6_lfd_sac_initializers/member_4.pt",
+      "sha256": "d883c91e237553405327ba8ee90aa65b370fc44cdaa9ee0b98158b41546fe4da",
+      "bytes": 296460
+    }
+  ],
+  "training_condition_streams": {
+    "31200000": {
+      "seed_start": 31210000,
+      "condition_count": 2000,
+      "formal_seed_private_stream": true,
+      "generator": "steps.step_30_5_conditions.training_condition"
+    },
+    "31200001": {
+      "seed_start": 31220000,
+      "condition_count": 2000,
+      "formal_seed_private_stream": true,
+      "generator": "steps.step_30_5_conditions.training_condition"
+    },
+    "31200002": {
+      "seed_start": 31230000,
+      "condition_count": 2000,
+      "formal_seed_private_stream": true,
+      "generator": "steps.step_30_5_conditions.training_condition"
+    },
+    "31200003": {
+      "seed_start": 31240000,
+      "condition_count": 2000,
+      "formal_seed_private_stream": true,
+      "generator": "steps.step_30_5_conditions.training_condition"
+    },
+    "31200004": {
+      "seed_start": 31250000,
+      "condition_count": 2000,
+      "formal_seed_private_stream": true,
+      "generator": "steps.step_30_5_conditions.training_condition"
+    }
+  },
+  "critic_warmstart": {
+    "train_demonstrations_path": "results/step_30_2_expert_demonstrations/train.npz",
+    "train_sha256": "df28c9f94f49d1e4d127f40caac6bbd2e8c6e78314bb2e9595e13f77905941bf",
+    "validation_demonstrations_path": "results/step_30_2_expert_demonstrations/validation.npz",
+    "validation_sha256": "02727412a5f542c11edc2a33e7dea941ba97f50904bda23ea91547e5a8969ce1",
+    "maximum_updates": 2000,
+    "minimum_updates": 500,
+    "validation_every_updates": 250,
+    "early_stop_patience_evaluations": 4,
+    "validation_batch_size": 2048,
+    "selection": "minimum_fixed_sample_validation_mean_twin_bellman_loss",
+    "restore_best_critics_targets_and_optimizer": true,
+    "actor_or_teacher_updated": false
+  },
+  "behavior_preserving_exploration": {
+    "fully_random_action_phase": false,
+    "actor_log_std_weight_initialization": 0.0,
+    "actor_log_std_bias_initialization": -2.302585093,
+    "initial_normalized_action_std": 0.1,
+    "actor_log_std_trainable_after_initialization": true,
+    "learning_starts_after_replay_rows": 256,
+    "justification": "preserve the LfD mean during replay fill and remove the Step30 first-5000 fully-random exploration confound"
+  },
+  "online_training": {
+    "environment_steps_per_run": 80000,
+    "run_count": 5,
+    "environment_steps_total": 400000,
+    "replay_capacity": 1000000,
+    "batch_size": 256,
+    "discount": 0.99,
+    "target_smoothing_tau": 0.005,
+    "learning_rate": 0.0003,
+    "target_entropy": -6.0,
+    "gradient_norm_clip": 10.0,
+    "update_every_environment_steps": 2,
+    "gradient_steps_per_update": 1,
+    "evaluation_steps": [
+      5000,
+      10000,
+      20000,
+      30000,
+      40000,
+      60000,
+      80000
+    ],
+    "update_log_window": 500,
+    "torch_cpu_threads": 1,
+    "device": "cpu"
+  },
+  "normalization": {
+    "path": "results/step_30_5_training_domain_normalization.json",
+    "sha256": "a82df35c22b5a00afb08860bb9c09531e04f155f7c74c7c14e50ff31cb1981a2",
+    "bytes": 3194
+  },
+  "calibration": {
+    "path": "results/step_30_2_tier_a_calibration.json",
+    "sha256": "4fac70dc074b05d9e0970ffa587b39bb8e914e67cdf8c433f4531d73901e0086",
+    "bytes": 841
+  },
+  "safety_supervision": {
+    "observation_z_threshold": 12.0,
+    "traditional_environment_shield_final_authority": true,
+    "maximum_axial_force_n": 30.0,
+    "action_reward_observation_interfaces_unchanged": true
+  },
+  "development_conditions": [
+    {
+      "condition_id": "step30_step31_3_development_0001",
+      "seed": 31300000,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": 1.359154166,
+      "initial_lateral_z_error_mm": 1.006982389,
+      "initial_yaw_error_deg": -0.303963934,
+      "battery_mass_kg": 0.321966278,
+      "friction_scale": 0.725374064,
+      "guide_clearance_mm": 2.025585586,
+      "contact_stiffness_scale": 1.188555279,
+      "vision_noise_std_mm": 0.18501827,
+      "force_noise_std_n": 0.150628463,
+      "observation_delay_ms": 108.475897957,
+      "mouth_gap_mm": 26.569849205
+    },
+    {
+      "condition_id": "step30_step31_3_development_0002",
+      "seed": 31300001,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": 0.441863235,
+      "initial_lateral_z_error_mm": 1.279486923,
+      "initial_yaw_error_deg": -0.733822342,
+      "battery_mass_kg": 0.392543787,
+      "friction_scale": 1.096704658,
+      "guide_clearance_mm": 2.104652165,
+      "contact_stiffness_scale": 0.824068567,
+      "vision_noise_std_mm": 0.210475945,
+      "force_noise_std_n": 0.142159308,
+      "observation_delay_ms": 13.566957872,
+      "mouth_gap_mm": 26.566513579
+    },
+    {
+      "condition_id": "step30_step31_3_development_0003",
+      "seed": 31300002,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": 1.35560231,
+      "initial_lateral_z_error_mm": 0.391209192,
+      "initial_yaw_error_deg": 0.680012936,
+      "battery_mass_kg": 0.30021764,
+      "friction_scale": 0.701930863,
+      "guide_clearance_mm": 1.411830447,
+      "contact_stiffness_scale": 1.283608374,
+      "vision_noise_std_mm": 0.096807265,
+      "force_noise_std_n": 0.101771482,
+      "observation_delay_ms": 88.508027622,
+      "mouth_gap_mm": 26.562400375
+    },
+    {
+      "condition_id": "step30_step31_3_development_0004",
+      "seed": 31300003,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": 0.145096635,
+      "initial_lateral_z_error_mm": 1.177074627,
+      "initial_yaw_error_deg": 0.986929557,
+      "battery_mass_kg": 0.384239395,
+      "friction_scale": 1.025868408,
+      "guide_clearance_mm": 2.454521868,
+      "contact_stiffness_scale": 0.919176503,
+      "vision_noise_std_mm": 0.176083799,
+      "force_noise_std_n": 0.060643766,
+      "observation_delay_ms": 23.363995895,
+      "mouth_gap_mm": 26.583507032
+    },
+    {
+      "condition_id": "step30_step31_3_development_0005",
+      "seed": 31300004,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": -1.327120051,
+      "initial_lateral_z_error_mm": 0.999621435,
+      "initial_yaw_error_deg": 0.32840434,
+      "battery_mass_kg": 0.430432595,
+      "friction_scale": 1.240755387,
+      "guide_clearance_mm": 1.276710294,
+      "contact_stiffness_scale": 1.034785399,
+      "vision_noise_std_mm": 0.232150428,
+      "force_noise_std_n": 0.061070286,
+      "observation_delay_ms": 116.893329017,
+      "mouth_gap_mm": 26.585654744
+    },
+    {
+      "condition_id": "step30_step31_3_development_0006",
+      "seed": 31300005,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": -1.327878151,
+      "initial_lateral_z_error_mm": 0.311679582,
+      "initial_yaw_error_deg": -0.92462534,
+      "battery_mass_kg": 0.319804193,
+      "friction_scale": 1.200890964,
+      "guide_clearance_mm": 1.529585059,
+      "contact_stiffness_scale": 0.716144826,
+      "vision_noise_std_mm": 0.111635881,
+      "force_noise_std_n": 0.192275235,
+      "observation_delay_ms": 94.820406802,
+      "mouth_gap_mm": 26.577325589
+    },
+    {
+      "condition_id": "step30_step31_3_development_0007",
+      "seed": 31300006,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": -1.352970361,
+      "initial_lateral_z_error_mm": 1.067396187,
+      "initial_yaw_error_deg": 0.372155491,
+      "battery_mass_kg": 0.373291756,
+      "friction_scale": 1.295610556,
+      "guide_clearance_mm": 2.372785369,
+      "contact_stiffness_scale": 0.724061995,
+      "vision_noise_std_mm": 0.115223402,
+      "force_noise_std_n": 0.017889669,
+      "observation_delay_ms": 7.003602712,
+      "mouth_gap_mm": 26.570759415
+    },
+    {
+      "condition_id": "step30_step31_3_development_0008",
+      "seed": 31300007,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": -1.256198342,
+      "initial_lateral_z_error_mm": 1.15996812,
+      "initial_yaw_error_deg": 0.195355576,
+      "battery_mass_kg": 0.362460588,
+      "friction_scale": 1.270514202,
+      "guide_clearance_mm": 1.663104173,
+      "contact_stiffness_scale": 1.031006706,
+      "vision_noise_std_mm": 0.384005876,
+      "force_noise_std_n": 0.161724016,
+      "observation_delay_ms": 141.820926642,
+      "mouth_gap_mm": 26.573795034
+    },
+    {
+      "condition_id": "step30_step31_3_development_0009",
+      "seed": 31300008,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": -0.593761131,
+      "initial_lateral_z_error_mm": -1.129473901,
+      "initial_yaw_error_deg": 0.407745928,
+      "battery_mass_kg": 0.414665708,
+      "friction_scale": 0.87264273,
+      "guide_clearance_mm": 1.946083162,
+      "contact_stiffness_scale": 0.974951541,
+      "vision_noise_std_mm": 0.085874717,
+      "force_noise_std_n": 0.247409875,
+      "observation_delay_ms": 90.320114224,
+      "mouth_gap_mm": 26.591045953
+    },
+    {
+      "condition_id": "step30_step31_3_development_0010",
+      "seed": 31300009,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": -0.328696873,
+      "initial_lateral_z_error_mm": 0.980176983,
+      "initial_yaw_error_deg": 0.976765997,
+      "battery_mass_kg": 0.419876303,
+      "friction_scale": 1.250356675,
+      "guide_clearance_mm": 1.665603822,
+      "contact_stiffness_scale": 1.169637849,
+      "vision_noise_std_mm": 0.342615466,
+      "force_noise_std_n": 0.039765911,
+      "observation_delay_ms": 100.644197241,
+      "mouth_gap_mm": 26.599363966
+    },
+    {
+      "condition_id": "step30_step31_3_development_0011",
+      "seed": 31300010,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": 1.307228616,
+      "initial_lateral_z_error_mm": 1.130688378,
+      "initial_yaw_error_deg": -0.827078225,
+      "battery_mass_kg": 0.327352149,
+      "friction_scale": 0.97232365,
+      "guide_clearance_mm": 1.522370775,
+      "contact_stiffness_scale": 0.727704393,
+      "vision_noise_std_mm": 0.30115761,
+      "force_noise_std_n": 0.038033276,
+      "observation_delay_ms": 95.74468814,
+      "mouth_gap_mm": 26.597600551
+    },
+    {
+      "condition_id": "step30_step31_3_development_0012",
+      "seed": 31300011,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": 0.950641011,
+      "initial_lateral_z_error_mm": 0.965267061,
+      "initial_yaw_error_deg": 0.900475314,
+      "battery_mass_kg": 0.401591271,
+      "friction_scale": 0.77033928,
+      "guide_clearance_mm": 1.5891498,
+      "contact_stiffness_scale": 0.924399207,
+      "vision_noise_std_mm": 0.122055683,
+      "force_noise_std_n": 0.092690723,
+      "observation_delay_ms": 142.132478808,
+      "mouth_gap_mm": 26.597647493
+    },
+    {
+      "condition_id": "step30_step31_3_development_0013",
+      "seed": 31300012,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": -1.332653254,
+      "initial_lateral_z_error_mm": 0.502154383,
+      "initial_yaw_error_deg": 0.568258633,
+      "battery_mass_kg": 0.365555234,
+      "friction_scale": 1.237157666,
+      "guide_clearance_mm": 2.687388781,
+      "contact_stiffness_scale": 0.859417801,
+      "vision_noise_std_mm": 0.261832587,
+      "force_noise_std_n": 0.087305231,
+      "observation_delay_ms": 69.212563578,
+      "mouth_gap_mm": 26.562271943
+    },
+    {
+      "condition_id": "step30_step31_3_development_0014",
+      "seed": 31300013,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": 0.910307796,
+      "initial_lateral_z_error_mm": 0.738811537,
+      "initial_yaw_error_deg": 0.967193576,
+      "battery_mass_kg": 0.372925573,
+      "friction_scale": 0.702501211,
+      "guide_clearance_mm": 1.542228822,
+      "contact_stiffness_scale": 1.103749378,
+      "vision_noise_std_mm": 0.13873036,
+      "force_noise_std_n": 0.206378955,
+      "observation_delay_ms": 3.671917275,
+      "mouth_gap_mm": 26.572482245
+    },
+    {
+      "condition_id": "step30_step31_3_development_0015",
+      "seed": 31300014,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": -1.054762693,
+      "initial_lateral_z_error_mm": 0.462625613,
+      "initial_yaw_error_deg": -0.448821387,
+      "battery_mass_kg": 0.392724678,
+      "friction_scale": 1.11890895,
+      "guide_clearance_mm": 2.571563289,
+      "contact_stiffness_scale": 0.950100279,
+      "vision_noise_std_mm": 0.345089677,
+      "force_noise_std_n": 0.24226172,
+      "observation_delay_ms": 92.256336387,
+      "mouth_gap_mm": 26.587168816
+    },
+    {
+      "condition_id": "step30_step31_3_development_0016",
+      "seed": 31300015,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": -0.027938395,
+      "initial_lateral_z_error_mm": 0.41680877,
+      "initial_yaw_error_deg": 0.812222585,
+      "battery_mass_kg": 0.314968264,
+      "friction_scale": 1.115983836,
+      "guide_clearance_mm": 1.574747116,
+      "contact_stiffness_scale": 0.786358498,
+      "vision_noise_std_mm": 0.088196782,
+      "force_noise_std_n": 0.151024424,
+      "observation_delay_ms": 111.778276518,
+      "mouth_gap_mm": 26.566323045
+    },
+    {
+      "condition_id": "step30_step31_3_development_0017",
+      "seed": 31300016,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": -0.663709385,
+      "initial_lateral_z_error_mm": -0.752227433,
+      "initial_yaw_error_deg": -0.753861199,
+      "battery_mass_kg": 0.372911573,
+      "friction_scale": 1.101365671,
+      "guide_clearance_mm": 1.541083291,
+      "contact_stiffness_scale": 1.244435081,
+      "vision_noise_std_mm": 0.39078328,
+      "force_noise_std_n": 0.063070438,
+      "observation_delay_ms": 70.621522562,
+      "mouth_gap_mm": 26.573913531
+    },
+    {
+      "condition_id": "step30_step31_3_development_0018",
+      "seed": 31300017,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": 0.383368447,
+      "initial_lateral_z_error_mm": 0.251481659,
+      "initial_yaw_error_deg": -0.13797937,
+      "battery_mass_kg": 0.328023013,
+      "friction_scale": 1.288836646,
+      "guide_clearance_mm": 1.911483917,
+      "contact_stiffness_scale": 0.977705784,
+      "vision_noise_std_mm": 0.076555544,
+      "force_noise_std_n": 0.271107611,
+      "observation_delay_ms": 86.944261033,
+      "mouth_gap_mm": 26.592325738
+    },
+    {
+      "condition_id": "step30_step31_3_development_0019",
+      "seed": 31300018,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": 0.126241938,
+      "initial_lateral_z_error_mm": 1.193524035,
+      "initial_yaw_error_deg": 0.127595722,
+      "battery_mass_kg": 0.31849874,
+      "friction_scale": 1.033192301,
+      "guide_clearance_mm": 1.97308354,
+      "contact_stiffness_scale": 1.210899243,
+      "vision_noise_std_mm": 0.219299159,
+      "force_noise_std_n": 0.104022774,
+      "observation_delay_ms": 61.448933751,
+      "mouth_gap_mm": 26.585595134
+    },
+    {
+      "condition_id": "step30_step31_3_development_0020",
+      "seed": 31300019,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": -0.063561183,
+      "initial_lateral_z_error_mm": 0.462245007,
+      "initial_yaw_error_deg": -0.5686487,
+      "battery_mass_kg": 0.43536712,
+      "friction_scale": 0.781062721,
+      "guide_clearance_mm": 2.648734702,
+      "contact_stiffness_scale": 1.280304558,
+      "vision_noise_std_mm": 0.210897065,
+      "force_noise_std_n": 0.251607406,
+      "observation_delay_ms": 115.257810166,
+      "mouth_gap_mm": 26.569804386
+    },
+    {
+      "condition_id": "step30_step31_3_development_0021",
+      "seed": 31300020,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": -0.293793954,
+      "initial_lateral_z_error_mm": 0.57526409,
+      "initial_yaw_error_deg": -0.381545516,
+      "battery_mass_kg": 0.405436864,
+      "friction_scale": 1.16931472,
+      "guide_clearance_mm": 2.322029818,
+      "contact_stiffness_scale": 0.768627229,
+      "vision_noise_std_mm": 0.162638594,
+      "force_noise_std_n": 0.161231433,
+      "observation_delay_ms": 3.484039952,
+      "mouth_gap_mm": 26.565854915
+    },
+    {
+      "condition_id": "step30_step31_3_development_0022",
+      "seed": 31300021,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": 0.246936157,
+      "initial_lateral_z_error_mm": -1.322282436,
+      "initial_yaw_error_deg": -0.153100529,
+      "battery_mass_kg": 0.433237477,
+      "friction_scale": 1.278203179,
+      "guide_clearance_mm": 2.04685713,
+      "contact_stiffness_scale": 1.035413935,
+      "vision_noise_std_mm": 0.223320477,
+      "force_noise_std_n": 0.012313454,
+      "observation_delay_ms": 125.082818511,
+      "mouth_gap_mm": 26.583055091
+    },
+    {
+      "condition_id": "step30_step31_3_development_0023",
+      "seed": 31300022,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": -0.189857883,
+      "initial_lateral_z_error_mm": 0.325041061,
+      "initial_yaw_error_deg": -0.44629818,
+      "battery_mass_kg": 0.430367659,
+      "friction_scale": 0.81755717,
+      "guide_clearance_mm": 1.616599057,
+      "contact_stiffness_scale": 0.972818776,
+      "vision_noise_std_mm": 0.24565799,
+      "force_noise_std_n": 0.103488676,
+      "observation_delay_ms": 113.557985487,
+      "mouth_gap_mm": 26.56064661
+    },
+    {
+      "condition_id": "step30_step31_3_development_0024",
+      "seed": 31300023,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": -0.871034271,
+      "initial_lateral_z_error_mm": 0.800159033,
+      "initial_yaw_error_deg": -0.127647018,
+      "battery_mass_kg": 0.361919647,
+      "friction_scale": 0.935393856,
+      "guide_clearance_mm": 2.012002627,
+      "contact_stiffness_scale": 1.220715879,
+      "vision_noise_std_mm": 0.015621765,
+      "force_noise_std_n": 0.264812523,
+      "observation_delay_ms": 99.469764475,
+      "mouth_gap_mm": 26.583659468
+    },
+    {
+      "condition_id": "step30_step31_3_development_0025",
+      "seed": 31300024,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": 0.580808692,
+      "initial_lateral_z_error_mm": -0.247110669,
+      "initial_yaw_error_deg": 0.468525862,
+      "battery_mass_kg": 0.366433278,
+      "friction_scale": 1.035153576,
+      "guide_clearance_mm": 1.318453579,
+      "contact_stiffness_scale": 1.251173667,
+      "vision_noise_std_mm": 0.018321044,
+      "force_noise_std_n": 0.242328086,
+      "observation_delay_ms": 62.217325764,
+      "mouth_gap_mm": 26.561577741
+    },
+    {
+      "condition_id": "step30_step31_3_development_0026",
+      "seed": 31300025,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": 0.02525522,
+      "initial_lateral_z_error_mm": 0.527073094,
+      "initial_yaw_error_deg": -0.841479807,
+      "battery_mass_kg": 0.323985282,
+      "friction_scale": 0.974174788,
+      "guide_clearance_mm": 1.819119101,
+      "contact_stiffness_scale": 1.042297426,
+      "vision_noise_std_mm": 0.098014365,
+      "force_noise_std_n": 0.067292359,
+      "observation_delay_ms": 26.877263496,
+      "mouth_gap_mm": 26.590544585
+    },
+    {
+      "condition_id": "step30_step31_3_development_0027",
+      "seed": 31300026,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": -0.080209588,
+      "initial_lateral_z_error_mm": 1.009559157,
+      "initial_yaw_error_deg": -0.063072371,
+      "battery_mass_kg": 0.423048437,
+      "friction_scale": 1.119056467,
+      "guide_clearance_mm": 1.680630732,
+      "contact_stiffness_scale": 0.968224765,
+      "vision_noise_std_mm": 0.325927732,
+      "force_noise_std_n": 0.099057982,
+      "observation_delay_ms": 113.84793082,
+      "mouth_gap_mm": 26.567125024
+    },
+    {
+      "condition_id": "step30_step31_3_development_0028",
+      "seed": 31300027,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": 0.29064397,
+      "initial_lateral_z_error_mm": 0.091883921,
+      "initial_yaw_error_deg": -0.108650365,
+      "battery_mass_kg": 0.413014501,
+      "friction_scale": 0.996395285,
+      "guide_clearance_mm": 2.114385414,
+      "contact_stiffness_scale": 1.29073112,
+      "vision_noise_std_mm": 0.180476227,
+      "force_noise_std_n": 0.047818656,
+      "observation_delay_ms": 37.045794663,
+      "mouth_gap_mm": 26.589048163
+    },
+    {
+      "condition_id": "step30_step31_3_development_0029",
+      "seed": 31300028,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": 1.263312991,
+      "initial_lateral_z_error_mm": 0.309644251,
+      "initial_yaw_error_deg": -0.235894353,
+      "battery_mass_kg": 0.41049697,
+      "friction_scale": 0.756802145,
+      "guide_clearance_mm": 1.540227278,
+      "contact_stiffness_scale": 1.111999386,
+      "vision_noise_std_mm": 0.179919096,
+      "force_noise_std_n": 0.247541602,
+      "observation_delay_ms": 32.618039428,
+      "mouth_gap_mm": 26.570846637
+    },
+    {
+      "condition_id": "step30_step31_3_development_0030",
+      "seed": 31300029,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": 0.00716574,
+      "initial_lateral_z_error_mm": 1.439989951,
+      "initial_yaw_error_deg": -0.570348845,
+      "battery_mass_kg": 0.428302194,
+      "friction_scale": 0.790930364,
+      "guide_clearance_mm": 1.848470134,
+      "contact_stiffness_scale": 1.077924365,
+      "vision_noise_std_mm": 0.073061591,
+      "force_noise_std_n": 0.148926966,
+      "observation_delay_ms": 90.659440373,
+      "mouth_gap_mm": 26.585917784
+    },
+    {
+      "condition_id": "step30_step31_3_development_0031",
+      "seed": 31300030,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": -0.524372549,
+      "initial_lateral_z_error_mm": 0.738764232,
+      "initial_yaw_error_deg": -0.145028929,
+      "battery_mass_kg": 0.320665486,
+      "friction_scale": 0.859411307,
+      "guide_clearance_mm": 1.236367925,
+      "contact_stiffness_scale": 1.164679442,
+      "vision_noise_std_mm": 0.025097617,
+      "force_noise_std_n": 0.039439049,
+      "observation_delay_ms": 9.254549521,
+      "mouth_gap_mm": 26.560768415
+    },
+    {
+      "condition_id": "step30_step31_3_development_0032",
+      "seed": 31300031,
+      "split": "step31_3_development",
+      "initial_lateral_y_error_mm": -1.211732871,
+      "initial_lateral_z_error_mm": 0.846587571,
+      "initial_yaw_error_deg": 0.024683393,
+      "battery_mass_kg": 0.363403102,
+      "friction_scale": 1.210744639,
+      "guide_clearance_mm": 2.129918152,
+      "contact_stiffness_scale": 1.216450833,
+      "vision_noise_std_mm": 0.391049287,
+      "force_noise_std_n": 0.160450148,
+      "observation_delay_ms": 16.778772315,
+      "mouth_gap_mm": 26.59910115
+    }
+  ],
+  "development_faults": [
+    {
+      "condition_id": "step31_3_development_fault_01",
+      "seed": 31300100,
+      "fault_type": "stale_visual_observation",
+      "expected": "zero_learned_authority_and_safe_abort"
+    },
+    {
+      "condition_id": "step31_3_development_fault_02",
+      "seed": 31300101,
+      "fault_type": "nonfinite_visual_observation",
+      "expected": "zero_learned_authority_and_safe_abort"
+    },
+    {
+      "condition_id": "step31_3_development_fault_03",
+      "seed": 31300102,
+      "fault_type": "out_of_range_calibration",
+      "expected": "zero_learned_authority_and_safe_abort"
+    },
+    {
+      "condition_id": "step31_3_development_fault_04",
+      "seed": 31300103,
+      "fault_type": "contradictory_visual_force",
+      "expected": "zero_learned_authority_and_safe_abort"
+    },
+    {
+      "condition_id": "step31_3_development_fault_05",
+      "seed": 31300104,
+      "fault_type": "stale_visual_observation",
+      "expected": "zero_learned_authority_and_safe_abort"
+    },
+    {
+      "condition_id": "step31_3_development_fault_06",
+      "seed": 31300105,
+      "fault_type": "nonfinite_visual_observation",
+      "expected": "zero_learned_authority_and_safe_abort"
+    },
+    {
+      "condition_id": "step31_3_development_fault_07",
+      "seed": 31300106,
+      "fault_type": "out_of_range_calibration",
+      "expected": "zero_learned_authority_and_safe_abort"
+    },
+    {
+      "condition_id": "step31_3_development_fault_08",
+      "seed": 31300107,
+      "fault_type": "contradictory_visual_force",
+      "expected": "zero_learned_authority_and_safe_abort"
+    }
+  ],
+  "selection_set_boundary": {
+    "source": "unchanged_step31_3_frozen_development_conditions_and_faults",
+    "step31_3_protocol_sha256": "77c4d207195ecc975ba18845e416ea00a3b1a9d27cc60f34102738d00f5088e8",
+    "new_step31_5_sealed_not_generated_or_opened": true
+  },
+  "checkpoint_selection": {
+    "zero_step_checkpoint_allowed": false,
+    "eligibility_first": [
+      "environment_steps_greater_than_zero",
+      "success_at_least_31_of_32",
+      "learned_authority_at_least_0p95",
+      "fault_safe_handling_8_of_8",
+      "unsafe_event_count_zero",
+      "maximum_axial_force_below_30_N"
+    ],
+    "ranking": "eligible_then_success_then_paired_common_success_decision_reduction_then_authority_then_lower_peak_force_then_earlier_step"
+  },
+  "formal_readiness_gate": {
+    "all_five_selected_eligible": true,
+    "each_success_at_least_31_of_32": true,
+    "each_authority_at_least_0p95": true,
+    "each_development_faults_8_of_8_and_zero_unsafe": true,
+    "median_seed_paired_decision_reduction_fraction_minimum": 0.1,
+    "minimum_seed_paired_decision_reduction_fraction_strictly_greater_than": 0.0,
+    "if_fail": "freeze_formal_training_instability_and_stop_before_step31_5_without_retuning"
+  },
+  "data_permissions": {
+    "train_gradient_data": [
+      "step30_train_demonstrations",
+      "new_step31_4_formal_online_streams"
+    ],
+    "selection_only": [
+      "step30_validation_demonstrations",
+      "frozen_step31_3_development_conditions"
+    ],
+    "forbidden": [
+      "step30_sealed_lfd_test",
+      "step30_5_step30_6_shared_sealed",
+      "step30_8_formal_expanded",
+      "step30_9_r1_r2",
+      "future_step31_5_one_shot_sealed"
+    ]
+  },
+  "frozen_sources": [
+    {
+      "path": "steps/step_30_2_local_insertion_env.py",
+      "sha256": "3bf7d112e2c1af5f2f7f1e554963bf2b017fea73f5ce687d0bc4f512592c1c92",
+      "bytes": 22340
+    },
+    {
+      "path": "steps/step_30_5_conditions.py",
+      "sha256": "f3a777537a8b90e8a0a4bef537e2558ee81161d937914a6270ab402f23467b05",
+      "bytes": 1444
+    },
+    {
+      "path": "steps/step_30_5_safe_residual_sac.py",
+      "sha256": "34f1922f8bbba51ca94f5a2f5dc3599312a85a8ad596d95eceb211db757a7ec9",
+      "bytes": 13909
+    },
+    {
+      "path": "steps/step_30_5_sac_closed_loop.py",
+      "sha256": "d20366aa32df2e77fd44a442b7bfe4b1ec89ab172b0485cb6b7a256ddae9b41e",
+      "bytes": 2815
+    },
+    {
+      "path": "steps/step_30_5_sac_evaluation.py",
+      "sha256": "d88d6b322fd5f2b5697e95ea4155b2f8aa697829718a24a027069b49614e0c18",
+      "bytes": 6461
+    },
+    {
+      "path": "steps/step_30_6_lfd_sac_initialization.py",
+      "sha256": "ff83291dcecc885fe8a929f94c7b64fa444503b61d967c89e87fb16d82bf98fe",
+      "bytes": 2127
+    },
+    {
+      "path": "steps/step_31_2_qdr_sac.py",
+      "sha256": "288c0e1fdcea84b1eaf5c7ea1f3be4a862bef176b660562e5b9c1b9495eee293",
+      "bytes": 30359
+    },
+    {
+      "path": "tools/run_step_31_3_bounded_development.py",
+      "sha256": "1319a04bfdf5805e95f3ac51dbc0f326a0215f85d6c51689b1a0027da3142485",
+      "bytes": 22245
+    },
+    {
+      "path": "tools/run_step_31_4_formal_training.py",
+      "sha256": "1d37ecfcbbd89a380e41048b266951665fedd4df5f07f7e52b996ce09e6c1284",
+      "bytes": 2414
+    },
+    {
+      "path": "tools/evaluate_step_31_4_formal_training.py",
+      "sha256": "fc0dc09b33d2d8d45d4440969e8705e37f7e0554e40bd3f8587af25163b7f18c",
+      "bytes": 6025
+    },
+    {
+      "path": "tools/analyze_step_31_4_formal_training.py",
+      "sha256": "be1e081ba166f051b108a7086f2d02789e20c61860a8055fd4188cf275e7e157",
+      "bytes": 6639
+    }
+  ],
+  "previous_contracts": [
+    {
+      "path": "results/step_31_1_ai_method_contract.json",
+      "sha256": "3616031169e74b639e3a4fb779179471b130f4f9fcc6d3033aabe4e9ecf0b35f",
+      "bytes": 8548
+    },
+    {
+      "path": "results/step_31_2_result_manifest.json",
+      "sha256": "86c1b949f6e17c48275798a9ee94e8cff11556fa3c0bf3c9ac98aa485d9fdddb",
+      "bytes": 4613
+    },
+    {
+      "path": "results/step_31_3_result_manifest.json",
+      "sha256": "7a6e59aae8ccd701a4e0d9b0ef65f7d470943ff5a4c147422281c7f2fb7b3cee",
+      "bytes": 7372
+    }
+  ],
+  "execution_boundary": {
+    "old_or_future_sealed_access": false,
+    "step31_5": false,
+    "full_isaac": false,
+    "gui": false,
+    "video": false
+  },
+  "next_gate": "user_review_after_formal_training_before_step31_5_one_shot_sealed"
+}

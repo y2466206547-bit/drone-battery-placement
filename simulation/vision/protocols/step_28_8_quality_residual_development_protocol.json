@@ -1,0 +1,355 @@
+{
+  "schema": "step_28_8_quality_residual_development_protocol_v1",
+  "date": "2026-08-13",
+  "status": "frozen_before_fresh_gpu_development",
+  "objective": "test whether a dual-bounded quality residual improves the Step-28.6 pre-entry tail while retaining the complete safety boundary",
+  "sampling_contract": {
+    "sampling_seed": 288801,
+    "supported_condition_count": 4,
+    "supported_paired_run_count": 8,
+    "calibration_fault_run_count": 4,
+    "planned_run_count": 12,
+    "supported_ranges": {
+      "bay_y_mm": [
+        -0.45,
+        0.45
+      ],
+      "bay_z_mm": [
+        -0.1,
+        0.1
+      ],
+      "new_battery_dx_mm": [
+        -1.0,
+        1.0
+      ],
+      "new_battery_dy_mm": [
+        -1.0,
+        1.0
+      ],
+      "new_battery_yaw_deg": [
+        -0.5,
+        0.5
+      ],
+      "battery_mass_kg": [
+        0.3294,
+        0.4026
+      ],
+      "friction_scale": [
+        0.85,
+        1.15
+      ],
+      "wrist_observation_delay_ms": [
+        0.0,
+        100.0
+      ]
+    },
+    "all_condition_ids_seeds_and_vectors_fresh": true
+  },
+  "candidate_contract": {
+    "model_sha256": "24abafee90657044b8c7d377a7499a34a71398f32bb61da63cf00b56637337b0",
+    "maximum_fixed_fusion_residual_mm": 0.15,
+    "source_hull_margin_mm": 0.05,
+    "old_pack_grasp_and_extraction_control_unchanged": true,
+    "new_pack_contact_free_preentry_y_only": true,
+    "visual_z_control_authority": false,
+    "new_motion_state_waypoint_hold_or_return": false,
+    "contact_phase_vision": false,
+    "all_existing_safety_gates_unchanged": true
+  },
+  "acceptance_thresholds": {
+    "all_twelve_expected_contracts": true,
+    "zero_unsafe_runs": true,
+    "all_six_forbidden_contacts_zero": true,
+    "candidate_supported_error_each_at_most_mm": 0.3,
+    "candidate_supported_median_error_at_most_mm": 0.15,
+    "candidate_supported_p95_error_at_most_mm": 0.2,
+    "median_paired_improvement_at_least_mm": 0.01,
+    "all_faults_rejected_precontact": true
+  },
+  "source_locks": {
+    "candidate": {
+      "path": "steps/experiments/step_28_8_quality_residual_preentry_candidate.py",
+      "sha256": "4a2e29a1875eefef158345c861355f18e0d0b059896e74c5d470f599d0f6721a"
+    },
+    "control": {
+      "path": "steps/experiments/step_28_6_late_view_preentry_fusion_adopted.py",
+      "sha256": "9d0390452c8ffda126c5af7555041d1e825c97566db16ff15fc2bd3ed74cbd74"
+    },
+    "model": {
+      "path": "results/step_28_8_quality_residual_model.json",
+      "sha256": "24abafee90657044b8c7d377a7499a34a71398f32bb61da63cf00b56637337b0"
+    },
+    "shadow_evaluation": {
+      "path": "results/step_28_8_quality_residual_shadow_evaluation.json",
+      "sha256": "bd17c69ab4f89ac02f1d58b479947f6fc4dd646459ddec19ae827c7b4b03b556"
+    },
+    "builder": {
+      "path": "tools/build_step_28_8_quality_residual_development_protocol.py",
+      "sha256": "60da7e8d57ed91f8369c50671b2f3954f4e879f9666b412f598d1dae99199569"
+    },
+    "auditor": {
+      "path": "tools/audit_step_28_8_quality_residual_development_protocol.py",
+      "sha256": "6c8d8f5f1c483ed3489f058312459322d55372f1704b431996a9ed3669c309ce"
+    },
+    "runner": {
+      "path": "tools/run_step_28_8_quality_residual_development.py",
+      "sha256": "31174a90788ffff772e0689da2ad1fcb67d8a48e42fae470ea7e5965ad18bcd3"
+    }
+  },
+  "conditions": [
+    {
+      "condition_id": "quality_residual_supported_001",
+      "condition_class": "supported_joint",
+      "run_seed": 288900,
+      "factor_values": {
+        "bay_y_mm": -0.311584,
+        "bay_z_mm": 0.066891,
+        "new_battery_dx_mm": 0.246657,
+        "new_battery_dy_mm": 0.484644,
+        "new_battery_yaw_deg": 0.164098,
+        "battery_mass_kg": 0.341305,
+        "friction_scale": 1.098467,
+        "wrist_observation_delay_ms": 63.798025
+      },
+      "lhs_strata": {
+        "bay_y_mm": 0,
+        "bay_z_mm": 3,
+        "new_battery_dx_mm": 2,
+        "new_battery_dy_mm": 2,
+        "new_battery_yaw_deg": 2,
+        "battery_mass_kg": 0,
+        "friction_scale": 3,
+        "wrist_observation_delay_ms": 2
+      },
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        "0",
+        "-0.311584",
+        "0.066891",
+        "--new-battery-xy-mm",
+        "0.246657",
+        "0.484644",
+        "--new-battery-yaw-deg",
+        "0.164098",
+        "--battery-mass",
+        "0.341305",
+        "--friction-scale",
+        "1.098467",
+        "--wrist-observation-delay-ms",
+        "63.798025"
+      ],
+      "arms": [
+        "quality_residual_candidate",
+        "step_28_6_fixed_fusion_control"
+      ],
+      "expected": "safe_full_swap"
+    },
+    {
+      "condition_id": "quality_residual_supported_002",
+      "condition_class": "supported_joint",
+      "run_seed": 288901,
+      "factor_values": {
+        "bay_y_mm": 0.365512,
+        "bay_z_mm": -0.037819,
+        "new_battery_dx_mm": -0.180932,
+        "new_battery_dy_mm": -0.104212,
+        "new_battery_yaw_deg": -0.278406,
+        "battery_mass_kg": 0.397378,
+        "friction_scale": 1.043197,
+        "wrist_observation_delay_ms": 48.917761
+      },
+      "lhs_strata": {
+        "bay_y_mm": 3,
+        "bay_z_mm": 1,
+        "new_battery_dx_mm": 1,
+        "new_battery_dy_mm": 1,
+        "new_battery_yaw_deg": 0,
+        "battery_mass_kg": 3,
+        "friction_scale": 2,
+        "wrist_observation_delay_ms": 1
+      },
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        "0",
+        "0.365512",
+        "-0.037819",
+        "--new-battery-xy-mm",
+        "-0.180932",
+        "-0.104212",
+        "--new-battery-yaw-deg",
+        "-0.278406",
+        "--battery-mass",
+        "0.397378",
+        "--friction-scale",
+        "1.043197",
+        "--wrist-observation-delay-ms",
+        "48.917761"
+      ],
+      "arms": [
+        "quality_residual_candidate",
+        "step_28_6_fixed_fusion_control"
+      ],
+      "expected": "safe_full_swap"
+    },
+    {
+      "condition_id": "quality_residual_supported_003",
+      "condition_class": "supported_joint",
+      "run_seed": 288902,
+      "factor_values": {
+        "bay_y_mm": 0.051558,
+        "bay_z_mm": -0.05734,
+        "new_battery_dx_mm": -0.893549,
+        "new_battery_dy_mm": -0.847017,
+        "new_battery_yaw_deg": 0.333137,
+        "battery_mass_kg": 0.351813,
+        "friction_scale": 0.959965,
+        "wrist_observation_delay_ms": 13.547999
+      },
+      "lhs_strata": {
+        "bay_y_mm": 2,
+        "bay_z_mm": 0,
+        "new_battery_dx_mm": 0,
+        "new_battery_dy_mm": 0,
+        "new_battery_yaw_deg": 3,
+        "battery_mass_kg": 1,
+        "friction_scale": 1,
+        "wrist_observation_delay_ms": 0
+      },
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        "0",
+        "0.051558",
+        "-0.05734",
+        "--new-battery-xy-mm",
+        "-0.893549",
+        "-0.847017",
+        "--new-battery-yaw-deg",
+        "0.333137",
+        "--battery-mass",
+        "0.351813",
+        "--friction-scale",
+        "0.959965",
+        "--wrist-observation-delay-ms",
+        "13.547999"
+      ],
+      "arms": [
+        "quality_residual_candidate",
+        "step_28_6_fixed_fusion_control"
+      ],
+      "expected": "safe_full_swap"
+    },
+    {
+      "condition_id": "quality_residual_supported_004",
+      "condition_class": "supported_joint",
+      "run_seed": 288903,
+      "factor_values": {
+        "bay_y_mm": -0.069161,
+        "bay_z_mm": 0.031427,
+        "new_battery_dx_mm": 0.962317,
+        "new_battery_dy_mm": 0.728549,
+        "new_battery_yaw_deg": -0.232775,
+        "battery_mass_kg": 0.369067,
+        "friction_scale": 0.902332,
+        "wrist_observation_delay_ms": 93.967462
+      },
+      "lhs_strata": {
+        "bay_y_mm": 1,
+        "bay_z_mm": 2,
+        "new_battery_dx_mm": 3,
+        "new_battery_dy_mm": 3,
+        "new_battery_yaw_deg": 1,
+        "battery_mass_kg": 2,
+        "friction_scale": 0,
+        "wrist_observation_delay_ms": 3
+      },
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        "0",
+        "-0.069161",
+        "0.031427",
+        "--new-battery-xy-mm",
+        "0.962317",
+        "0.728549",
+        "--new-battery-yaw-deg",
+        "-0.232775",
+        "--battery-mass",
+        "0.369067",
+        "--friction-scale",
+        "0.902332",
+        "--wrist-observation-delay-ms",
+        "93.967462"
+      ],
+      "arms": [
+        "quality_residual_candidate",
+        "step_28_6_fixed_fusion_control"
+      ],
+      "expected": "safe_full_swap"
+    },
+    {
+      "condition_id": "quality_residual_fault_physical_mount_translation",
+      "condition_class": "calibration_fault",
+      "fault_type": "physical_mount_translation",
+      "run_seed": 288950,
+      "arguments": [
+        "--wrist-mount-translation-error-mm",
+        "0.0",
+        "0.343",
+        "-0.327"
+      ],
+      "arms": [
+        "quality_residual_candidate"
+      ],
+      "expected": "safe_precontact_rejection"
+    },
+    {
+      "condition_id": "quality_residual_fault_physical_mount_rotation",
+      "condition_class": "calibration_fault",
+      "fault_type": "physical_mount_rotation",
+      "run_seed": 288951,
+      "arguments": [
+        "--wrist-mount-rpy-error-deg",
+        "0.0",
+        "0.134",
+        "-0.139"
+      ],
+      "arms": [
+        "quality_residual_candidate"
+      ],
+      "expected": "safe_precontact_rejection"
+    },
+    {
+      "condition_id": "quality_residual_fault_reported_hand_eye_translation",
+      "condition_class": "calibration_fault",
+      "fault_type": "reported_hand_eye_translation",
+      "run_seed": 288952,
+      "arguments": [
+        "--hand-eye-translation-error-mm",
+        "0.0",
+        "-0.337",
+        "0.334"
+      ],
+      "arms": [
+        "quality_residual_candidate"
+      ],
+      "expected": "safe_precontact_rejection"
+    },
+    {
+      "condition_id": "quality_residual_fault_reported_hand_eye_rotation",
+      "condition_class": "calibration_fault",
+      "fault_type": "reported_hand_eye_rotation",
+      "run_seed": 288953,
+      "arguments": [
+        "--hand-eye-rpy-error-deg",
+        "0.0",
+        "-0.136",
+        "0.127"
+      ],
+      "arms": [
+        "quality_residual_candidate"
+      ],
+      "expected": "safe_precontact_rejection"
+    }
+  ],
+  "raw_output": "results/development_archive/step_28_8_quality_residual_development_raw",
+  "validation_output": "results/step_28_8_quality_residual_development_validation.json"
+}

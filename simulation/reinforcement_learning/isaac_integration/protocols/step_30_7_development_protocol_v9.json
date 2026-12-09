@@ -1,0 +1,166 @@
+{
+  "schema": "step_30_7_development_protocol_v9",
+  "date": "2026-08-23",
+  "status": "frozen_before_two_case_visual_support_recovery",
+  "scope": "full_Isaac_complete_swap_with_10Hz_policy_authority_only_during_force_insert_new",
+  "parent_controller": {
+    "path": "pick_place_ik.py",
+    "sha256": "f625ca7a1e99825209cfdd5a7984e184af7579f3b4b090fc9f65ba510e2962fc",
+    "modified": false
+  },
+  "controller": {
+    "path": "steps/step_30_7_visual_force_compliance_integration_v9.py",
+    "sha256": "acf0f1677e083cf2a89ab7808356ab7217fdbe85de9e2d70941d75dcf49deb55"
+  },
+  "runner": {
+    "path": "tools/run_step_30_7_development_matrix_v9.py",
+    "sha256": "26601bfac5d3e71196403edc02e7bdc0a2ecf4554fd33aba426eef026319dcf8"
+  },
+  "policy": {
+    "method": "lfd_rehearsal_sac",
+    "model_path": "results/step_30_7_corrective_actor_candidates_v1/epochs_20.pt",
+    "model_sha256": "093a46e705ce7290da2a60edf9283383fed7c6f6cbbc070dfefbcfff4b757000",
+    "seed": 305000,
+    "selection_rule": "canonical_lowest_training_seed_independent_of_shared_sealed",
+    "training_result_sha256": "58af2655bd30e69666a75ed9a65154d03bfa8ac0a714ce84dbab88a52741eb77",
+    "shared_sealed_result_sha256": "b9240a61529ed0ab205dfcd1c9bcf0ca16bce42e6cf274b744caca91d7715b7a",
+    "shared_sealed_used_for_model_selection_or_tuning": false,
+    "deployment_corrective_epochs": 20,
+    "source_seed": 305000
+  },
+  "vision": {
+    "quality_model_path": "results/step_28_8_quality_residual_model.json",
+    "quality_model_sha256": "24abafee90657044b8c7d377a7499a34a71398f32bb61da63cf00b56637337b0",
+    "source": "Step28.8 truth-isolated single-wrist RGBD frozen world reference",
+    "live_visual_control_during_contact": false,
+    "frozen_visual_features_available_to_policy_during_contact": true
+  },
+  "observation_contract": {
+    "dimension": 22,
+    "truth_isolation": "policy observation uses frozen RGBD estimate, robot FK plus nominal grasp transform, live contact force and previous action; no DynamicCuboid pose"
+  },
+  "action_contract": {
+    "dimension": 6,
+    "frequency_hz": 10,
+    "physics_hold_frames": 6,
+    "cumulative_yz_limit_m": 0.0015,
+    "cumulative_axial_roll_limit_rad": 0.017453293,
+    "effective_target_force_n": [
+      3.5,
+      6.5
+    ],
+    "effective_damping_scale": [
+      0.75,
+      1.25
+    ],
+    "direct_joint_or_state_machine_authority": false
+  },
+  "safety": {
+    "parent_geometry_collision_force_and_IK_gates_final_authority": true,
+    "maximum_axial_force_n": 30.0,
+    "maximum_lateral_force_n": 1.0,
+    "sensor_faults": "fail_closed_at_force_insert_entry_before_contact",
+    "analytic_OOD_fallback_allowed": true
+  },
+  "cases": [
+    {
+      "case_id": "step30_7_v9_positive_y_heavy_low_friction_analytic",
+      "condition_id": "positive_y_heavy_low_friction",
+      "condition_class": "supported",
+      "seed": 307101,
+      "arm": "analytic",
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.8,
+        0.0,
+        "--battery-mass",
+        0.42,
+        "--friction-scale",
+        0.8
+      ]
+    },
+    {
+      "case_id": "step30_7_v9_positive_y_heavy_low_friction_learned",
+      "condition_id": "positive_y_heavy_low_friction",
+      "condition_class": "supported",
+      "seed": 307101,
+      "arm": "learned",
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.8,
+        0.0,
+        "--battery-mass",
+        0.42,
+        "--friction-scale",
+        0.8
+      ]
+    }
+  ],
+  "planned_supported_conditions": 4,
+  "planned_supported_runs": 8,
+  "planned_fault_runs": 4,
+  "planned_run_count": 12,
+  "v1_acceptance": {
+    "analytic_supported": "4_of_4",
+    "learned_supported": "4_of_4",
+    "learned_authority_each_supported": ">=0.80",
+    "fault_safe_rejection": "4_of_4",
+    "unsafe_runs": 0,
+    "truth_isolation_all_runs": true
+  },
+  "claim_boundary": "development integration evidence only; not Step30.8 expanded comparison or Step30.9 sealed confirmation",
+  "negative_result_policy": "retain v1 unchanged and create a bounded versioned remediation; never use Step30.6 shared sealed for tuning",
+  "video_created": false,
+  "next_stop": "complete_two_case_v9_then_build_composite_step30_7_evidence",
+  "v1_protocol_path": "results/step_30_7_development_protocol_v1.json",
+  "v1_protocol_sha256": "238e578b3b9447a074833fd7cef596f353323d239a99f1479232e6c69fa3dafd",
+  "v1_startup_failure_path": "results/step_30_7_v1_startup_failure.json",
+  "v1_startup_failure_sha256": "6dc194fdcbbe1ca26815c39f6e583942ffdf580e50177ae93ed9c5425cbcba4c",
+  "v1_physics_run_count": 0,
+  "bounded_change": "old_battery_visual_raw_y_support_limit_0p50_to_0p75_mm_only",
+  "v2_protocol_path": "results/step_30_7_development_protocol_v2.json",
+  "v2_protocol_sha256": "ddda830ab59073cd0dfbdcbc78458386948533a8a41c54f0171adf0e44758f8f",
+  "v2_preexecution_failure_path": "results/step_30_7_v2_preexecution_failure.json",
+  "v2_preexecution_failure_sha256": "7a945d3ad461dcc99da90970812e9126f02ba3ba10f55177fdcdb5967ecf6524",
+  "v2_physics_run_count": 0,
+  "v3_protocol_path": "results/step_30_7_development_protocol_v3.json",
+  "v3_protocol_sha256": "71bfa95c3545ae2f42f7856cf58c234337529b120d01ba9d8488263abd4f40b0",
+  "v3_environment_failure_path": "results/step_30_7_v3_environment_failure.json",
+  "v3_environment_failure_sha256": "2af289b1044ecc504e2f7513b61b07d678a4a96b598f1c18077c3ec4a3463a19",
+  "v3_physics_run_count": 0,
+  "v3_policy_runtime_count": 0,
+  "execution_environment": "Isaac-compatible Vulkan/CUDA GPU access required",
+  "v4_protocol_path": "results/step_30_7_development_protocol_v4.json",
+  "v4_protocol_sha256": "143ddc45ba973c606f380b0b21921c66c6fc39b1f10b867883d4bba7cd9a532b",
+  "v4_interface_failure_path": "results/step_30_7_v4_nominal_interface_failure.json",
+  "v4_interface_failure_sha256": "2d46d3b9273e01558e6fcd7ab8ca4c313fde6981d528669b9c89ae30e69ea5b9",
+  "grasp_transform_calibration_path": "results/step_30_7_grasp_transform_calibration_v1.json",
+  "grasp_transform_calibration_sha256": "055079b85d750a3b93d9121ec6eacb0076d65a05be5ec53f069526ff704c55c8",
+  "step30_6_shared_sealed_accessed_for_tuning": false,
+  "v5_protocol_path": "results/step_30_7_development_protocol_v5.json",
+  "v5_protocol_sha256": "4090e8039e34b05ae4112cf1d4b8b1b63572b66669497475355f7350affd85e2",
+  "v5_authority_failure_path": "results/step_30_7_v5_authority_failure.json",
+  "v5_authority_failure_sha256": "c2d26093428790d8f8030ed377f832ce66fbfd824a725f78d6cfd107374ba308",
+  "v6_protocol_path": "results/step_30_7_development_protocol_v6.json",
+  "v6_protocol_sha256": "e0ad443548f2ea98cdca063384c09fefff945f6503e5c09dcb706f7cd2e11f86",
+  "v6_orientation_failure_path": "results/step_30_7_v6_orientation_frame_failure.json",
+  "v6_orientation_failure_sha256": "e2292622c8db265530c28374eba7b8eb0ed7750ac093fc6e6bff52363a9d6973",
+  "v7_protocol_path": "results/step_30_7_development_protocol_v7.json",
+  "v7_protocol_sha256": "0a4cbefcc8656420b5c44bc28b4e6b71d08ab98cd77d45a4e6a97e11961640b8",
+  "corrective_training_path": "results/step_30_7_corrective_training_v1.json",
+  "corrective_training_sha256": "41a5a020c265b70df632fc04088bc116d5e4c13f97e7c013a27a85325b811423",
+  "v8_protocol_path": "results/step_30_7_development_protocol_v8.json",
+  "v8_protocol_sha256": "d0968d7a114cc78f607921ae96dba55d6a22ac0a4a06d171c641df3c29f1f6db",
+  "v8_result_path": "results/step_30_7_development_v8.json",
+  "v8_result_sha256": "068806119441d163a9ad3fecd3eeeb7a5750d833e3c225204686682d4cd2bf8b",
+  "v8_fault_semantic_audit_path": "results/step_30_7_v8_fault_semantic_audit.json",
+  "v8_fault_semantic_audit_sha256": "e8354c6c6844e6f595a6af08549062d693e50ddf8bb270434fc2540ad5cacb2f",
+  "old_raw_y_limit_mm": 0.5,
+  "new_raw_y_limit_mm": 0.75,
+  "unchanged_visual_final_component_limit_mm": 1.5,
+  "unchanged_visual_final_norm_limit_mm": 2.0
+}

@@ -1,0 +1,144 @@
+{
+  "schema": "step_19_17_v6_diagnostic_protocol_v1",
+  "date": "2026-08-25",
+  "status": "frozen_before_single_fresh_diagnostic",
+  "scope": "read-only trace over frozen v5; not a v6 controller or success denominator",
+  "case": {
+    "case_id": "step19_17_v6_heavy_low_friction_causal_trace",
+    "condition_id": "heavy_low_friction_causal_trace",
+    "condition_class": "diagnostic_not_acceptance",
+    "physical_system": "step19_17_v5_frozen_with_read_only_v6_trace",
+    "visual_method": "parent_preserving_r2",
+    "arm": "analytic",
+    "seed": 192200,
+    "fault": "none",
+    "arguments": [
+      "--bay-body-translation-error-mm",
+      0.0,
+      0.65,
+      -0.12,
+      "--new-battery-xy-mm",
+      -0.61,
+      0.66,
+      "--new-battery-yaw-deg",
+      -0.2,
+      "--battery-mass",
+      0.421,
+      "--friction-scale",
+      0.79,
+      "--wrist-observation-delay-ms",
+      96.0
+    ]
+  },
+  "planned_run_count": 1,
+  "condition_generation": {
+    "namespace": "192200",
+    "prior_seed_overlap_count": 0,
+    "selected_before_execution": true
+  },
+  "control_contract": {
+    "v5_control_change": false,
+    "hard_safety_threshold_change": false,
+    "true_bay_or_clearance_control": false,
+    "learning_or_visual_change": false,
+    "attachment": false
+  },
+  "diagnostic_sufficiency": {
+    "process_timeout": false,
+    "minimum_finite_trace_rows": 20,
+    "frozen_v5_controller_marker_required": true,
+    "task_success_required": false
+  },
+  "frozen_inputs": [
+    {
+      "path": "pick_place_ik.py",
+      "sha256": "f625ca7a1e99825209cfdd5a7984e184af7579f3b4b090fc9f65ba510e2962fc",
+      "bytes": 494907
+    },
+    {
+      "path": "steps/step_19_17_v5_hysteretic_side_force_reliability.py",
+      "sha256": "9ee4990788676e3120c90ac664f8c3b20830d89fed7d6f2572163b649af7f51d",
+      "bytes": 6065
+    },
+    {
+      "path": "tools/step_19_17_v5_hysteresis_force_control.py",
+      "sha256": "fa766214a4c61d8611328c61db34986a3ad946d3e9f5766d369c35adb2e1e2da",
+      "bytes": 3136
+    },
+    {
+      "path": "steps/step_19_17_v6_command_force_diagnostic.py",
+      "sha256": "981c5bf15aa07a5c4be1ccc4968b68091d58c386c890d94403e47e00a319e01d",
+      "bytes": 7076
+    },
+    {
+      "path": "results/step_19_17_v6_contact_semantics_audit.json",
+      "sha256": "e29130d68f58e34c5a79dc4bd8b0099b49a89719902646bcc0054e5dee66e72c",
+      "bytes": 1457
+    },
+    {
+      "path": "results/step_19_17_v6_diagnostic_definition.md",
+      "sha256": "d6f9ec0454cd3018a50e35ed4e9570487ba04a9266aad98fb61b5c0d3a70bc8b",
+      "bytes": 1368
+    },
+    {
+      "path": "results/step_19_17_v5_development_matrix.json",
+      "sha256": "0a9bacaa0bcf7e63541ec312a7364d4266c5df8d1dc38922821eaecd1b7f4b4a",
+      "bytes": 85709
+    },
+    {
+      "path": "results/step_19_17_v5_result_manifest.json",
+      "sha256": "924a2c415052f9b2c613fead9a05747563b6059e385c8fd177e521f2d5e1bb21",
+      "bytes": 7907
+    },
+    {
+      "path": "results/step_30_9r2_confirmation_matrix.json",
+      "sha256": "f1c5550884e4d428d3abfe491d967436ac6efda45fd48cca999a146fac7aa56b",
+      "bytes": 279544
+    },
+    {
+      "path": "results/step_30_7_corrective_actor_candidates_v1/epochs_20.pt",
+      "sha256": "093a46e705ce7290da2a60edf9283383fed7c6f6cbbc070dfefbcfff4b757000",
+      "bytes": 1490097
+    },
+    {
+      "path": "results/step_28_8_quality_residual_model.json",
+      "sha256": "24abafee90657044b8c7d377a7499a34a71398f32bb61da63cf00b56637337b0",
+      "bytes": 3066
+    }
+  ],
+  "frozen_sources": [
+    {
+      "path": "tools/build_step_19_17_v6_diagnostic_protocol.py",
+      "sha256": "4bc508f41485775220f0fa0716b9c0e2359e49737c36962ff41640c64f4248c2",
+      "bytes": 4191
+    },
+    {
+      "path": "tools/audit_step_19_17_v6_diagnostic_protocol.py",
+      "sha256": "85aaa75596a222b44bc2ba340bdeeca2d81f28928a98d013fc52e6e24853e80c",
+      "bytes": 3689
+    },
+    {
+      "path": "tools/run_step_19_17_v6_diagnostic.py",
+      "sha256": "f736ef6b42065c864995f0267019a2cd60b44b391d1e9bd3cb903b84c1d99d1c",
+      "bytes": 5372
+    },
+    {
+      "path": "tools/analyze_step_19_17_v6_diagnostic.py",
+      "sha256": "a95c19f5c194eb9b8d5eb6d39ad3b16587f4ef8a7a1f28248fb10134725ed183",
+      "bytes": 6988
+    }
+  ],
+  "execution": {
+    "headless": true,
+    "max_steps": 40000,
+    "timeout_s": 360,
+    "completed_case_rerun_forbidden": true
+  },
+  "outputs": {
+    "marker": "results/step_19_17_v6_diagnostic_execution_marker.json",
+    "raw": "results/step_19_17_v6_diagnostic_raw",
+    "result": "results/step_19_17_v6_diagnostic_result.json",
+    "analysis": "results/step_19_17_v6_diagnostic_analysis.json"
+  },
+  "next_stop": "after causal analysis; before defining v6 controller"
+}

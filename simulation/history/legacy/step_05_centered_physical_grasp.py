@@ -1,0 +1,546 @@
+#!/usr/bin/env python3
+"""Flexiv Rizon 4 fixed-coordinate pick-and-place using Lula numerical IK.
+
+This is the first baseline for the drone battery replacement project.  It
+creates a clean scene, moves a Rizon 4 through a small state machine, picks a
+dynamic cube with a physical Robotiq 2F-140, and places it at a fixed target.
+No learned policy or motion planner is used: every arm target is solved by
+Lula inverse kinematics.
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+import time
+
+from isaacsim import SimulationApp
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--headless", action="store_true", help="Run without the Isaac Sim window")
+    parser.add_argument(
+        "--max-steps",
+        type=int,
+        default=6000,
+        help="Stop after this many physics steps (default: 6000)",
+    )
+    parser.add_argument(
+        "--step-delay",
+        type=float,
+        default=0.0,
+        help="Wall-clock delay after each physics step; use 0.04 for a slower demo",
+    )
+    parser.add_argument(
+        "--keep-open",
+        action="store_true",
+        help="Keep the Isaac Sim window open after the task finishes",
+    )
+    return parser.parse_args()
+
+
+ARGS = parse_args()
+sys.stdout.reconfigure(line_buffering=True)
+simulation_app = SimulationApp({"headless": ARGS.headless})
+
+# Isaac Sim modules must be imported after SimulationApp is created.
+import carb
+import numpy as np
+from isaacsim.core.api import World
+from isaacsim.core.api.materials import PhysicsMaterial
+from isaacsim.core.api.objects import DynamicCuboid, VisualCuboid
+from isaacsim.core.api.robots import Robot
+from isaacsim.core.prims import SingleXFormPrim
+from isaacsim.core.utils.numpy.rotations import quats_to_rot_matrices
+from isaacsim.core.utils.rotations import euler_angles_to_quat
+from isaacsim.core.utils.stage import add_reference_to_stage, get_current_stage
+from isaacsim.core.utils.viewports import set_camera_view
+from isaacsim.core.utils.xforms import get_world_pose
+from isaacsim.robot_motion.motion_generation import ArticulationKinematicsSolver, LulaKinematicsSolver
+from isaacsim.robot_motion.motion_generation.interface_config_loader import (
+    load_supported_lula_kinematics_solver_config,
+)
+from isaacsim.storage.native import get_assets_root_path
+from pxr import PhysxSchema, Usd, UsdPhysics
+
+ROBOT_PRIM_PATH = "/World/Rizon4"
+ROBOT_NAME = "rizon4"
+LULA_ROBOT_NAME = "Rizon4"
+END_EFFECTOR_FRAME = "flange"
+END_EFFECTOR_PRIM_PATH = f"{ROBOT_PRIM_PATH}/flange"
+PHYSICAL_GRIPPER_ROOT_PATH = f"{END_EFFECTOR_PRIM_PATH}/Robotiq2F140"
+LEFT_FINGER_PATH = "/World/PhysicalGripper/LeftFinger"
+RIGHT_FINGER_PATH = "/World/PhysicalGripper/RightFinger"
+GRIPPER_STEM_PATH = "/World/PhysicalGripper/Stem"
+GRIPPER_PALM_PATH = "/World/PhysicalGripper/Palm"
+
+CUBE_SIZE = 0.05
+PICK_POSITION = np.array([0.45, -0.25, CUBE_SIZE / 2.0])
+PLACE_POSITION = np.array([0.45, 0.25, CUBE_SIZE / 2.0])
+
+# Distance from the Rizon flange to the proxy fingertip center.
+FLANGE_TO_GRIP_POINT_OFFSET = 0.20
+APPROACH_CLEARANCE = 0.15
+POSITION_TOLERANCE = 0.008
+REQUIRED_STABLE_STEPS = 12
+STATE_TIMEOUT_STEPS = 900
+GRIPPER_OPEN_APERTURE = 0.09
+GRIPPER_FAST_APERTURE = 0.060
+GRIPPER_CLOSED_APERTURE = 0.030
+FINGER_THICKNESS = 0.012
+FINGER_LENGTH = 0.04
+FINGER_WIDTH = 0.04
+GRIPPER_COMMAND_STEPS = 240
+GRIPPER_ALIGN_STEPS = 90
+
+# The flange local +Z points down in the world at this orientation.
+TOOL_DOWN_ORIENTATION = euler_angles_to_quat(np.array([0.0, np.pi, 0.0]))
+
+
+def tool_position_for_object(object_center: np.ndarray, clearance: float = 0.0) -> np.ndarray:
+    """Return flange position with the fingertip center at the object center."""
+    result = object_center.copy()
+    result[2] += FLANGE_TO_GRIP_POINT_OFFSET + clearance
+    return result
+
+
+def add_robotiq_visual_model(assets_root: str) -> None:
+    """Attach a physics-free Robotiq visual shell to the flange."""
+    gripper_asset = assets_root + "/Isaac/Robots/Robotiq/2F-140/2f140_instanceable.usd"
+    add_reference_to_stage(gripper_asset, PHYSICAL_GRIPPER_ROOT_PATH)
+    SingleXFormPrim(PHYSICAL_GRIPPER_ROOT_PATH).set_local_pose(
+        translation=np.zeros(3),
+        orientation=np.array([np.sqrt(0.5), 0.0, -np.sqrt(0.5), 0.0]),
+    )
+    root = get_current_stage().GetPrimAtPath(PHYSICAL_GRIPPER_ROOT_PATH)
+    for prim in Usd.PrimRange(root):
+        if prim.IsA(UsdPhysics.Joint):
+            prim.SetActive(False)
+        if prim.HasAPI(UsdPhysics.CollisionAPI):
+            prim.RemoveAPI(UsdPhysics.CollisionAPI)
+        if prim.HasAPI(UsdPhysics.RigidBodyAPI):
+            prim.RemoveAPI(UsdPhysics.RigidBodyAPI)
+        if prim.HasAPI(UsdPhysics.ArticulationRootAPI):
+            prim.RemoveAPI(UsdPhysics.ArticulationRootAPI)
+
+
+class PhysicalRobotiqGripper:
+    """Kinematic two-finger collision proxy mounted on the Rizon flange."""
+
+    def __init__(
+        self,
+        left_finger: DynamicCuboid,
+        right_finger: DynamicCuboid,
+        stem: VisualCuboid,
+        palm: VisualCuboid,
+    ) -> None:
+        self.left_finger = left_finger
+        self.right_finger = right_finger
+        self.stem = stem
+        self.palm = palm
+        self.aperture = GRIPPER_OPEN_APERTURE
+        self.velocity_control_enabled = False
+        self.collisions_enabled = False
+
+    def open_step(self) -> None:
+        self.aperture = min(
+            GRIPPER_OPEN_APERTURE,
+            self.aperture + (GRIPPER_OPEN_APERTURE - GRIPPER_CLOSED_APERTURE) / (GRIPPER_COMMAND_STEPS / 2),
+        )
+
+    def close_step(self) -> None:
+        if self.aperture > GRIPPER_FAST_APERTURE:
+            delta = (GRIPPER_OPEN_APERTURE - GRIPPER_FAST_APERTURE) / 60.0
+        else:
+            delta = (GRIPPER_FAST_APERTURE - GRIPPER_CLOSED_APERTURE) / 180.0
+        self.aperture = max(
+            GRIPPER_CLOSED_APERTURE,
+            self.aperture - delta,
+        )
+
+    def set_collisions_enabled(self, enabled: bool) -> None:
+        for finger_path in (LEFT_FINGER_PATH, RIGHT_FINGER_PATH):
+            root = get_current_stage().GetPrimAtPath(finger_path)
+            for prim in Usd.PrimRange(root):
+                if prim.HasAPI(UsdPhysics.CollisionAPI):
+                    UsdPhysics.CollisionAPI(prim).GetCollisionEnabledAttr().Set(enabled)
+        self.collisions_enabled = enabled
+
+    @staticmethod
+    def get_tool_center() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        flange_position, flange_orientation = get_world_pose(END_EFFECTOR_PRIM_PATH)
+        rotation = quats_to_rot_matrices(flange_orientation)
+        tool_center = flange_position + rotation @ np.array([0.0, 0.0, FLANGE_TO_GRIP_POINT_OFFSET])
+        return tool_center, flange_orientation, rotation
+
+    def sync_to_flange(self) -> None:
+        tool_center, flange_orientation, rotation = self.get_tool_center()
+        flange_position, _ = get_world_pose(END_EFFECTOR_PRIM_PATH)
+        self.stem.set_world_pose(
+            flange_position + rotation @ np.array([0.0, 0.0, 0.085]), flange_orientation
+        )
+        self.palm.set_world_pose(
+            flange_position + rotation @ np.array([0.0, 0.0, 0.165]), flange_orientation
+        )
+        center_offset = self.aperture / 2.0 + FINGER_THICKNESS / 2.0
+        lateral = rotation @ np.array([0.0, center_offset, 0.0])
+        targets = (tool_center + lateral, tool_center - lateral)
+        if not self.velocity_control_enabled:
+            self.left_finger.set_world_pose(targets[0], np.array([1.0, 0.0, 0.0, 0.0]))
+            self.right_finger.set_world_pose(targets[1], np.array([1.0, 0.0, 0.0, 0.0]))
+            return
+        for finger, target in zip((self.left_finger, self.right_finger), targets):
+            current, _ = finger.get_world_pose()
+            velocity = np.clip(40.0 * (target - current), -3.0, 3.0)
+            finger.set_linear_velocity(velocity)
+            finger.set_angular_velocity(np.zeros(3))
+
+    def print_fingertip_diagnostics(self, label: str, cube: DynamicCuboid) -> None:
+        cube_position, _ = cube.get_world_pose()
+        left_position, _ = self.left_finger.get_world_pose()
+        right_position, _ = self.right_finger.get_world_pose()
+        separation = float(np.linalg.norm(left_position - right_position))
+        print(
+            f"  {label}: left={np.round(left_position, 4)}, "
+            f"right={np.round(right_position, 4)}, cube={np.round(cube_position, 4)}, "
+            f"tip separation={separation * 1000.0:.1f} mm"
+        )
+
+
+class FixedPickPlace:
+    """Small deterministic state machine driven by numerical IK."""
+
+    MOTION_STATES = {
+        "approach_pick",
+        "descend_pick",
+        "lift",
+        "transfer",
+        "descend_place",
+        "retreat",
+    }
+
+    def __init__(self, robot: Robot, gripper: PhysicalRobotiqGripper, cube: DynamicCuboid) -> None:
+        self.robot = robot
+        self.gripper = gripper
+        self.cube = cube
+        solver_config = load_supported_lula_kinematics_solver_config(LULA_ROBOT_NAME)
+        if solver_config is None:
+            raise RuntimeError(f"Isaac Sim has no Lula kinematics configuration for {LULA_ROBOT_NAME}")
+
+        lula_solver = LulaKinematicsSolver(**solver_config)
+        self.ik = ArticulationKinematicsSolver(robot, lula_solver, END_EFFECTOR_FRAME)
+        self.controller = robot.get_articulation_controller()
+
+        self.targets = {
+            "approach_pick": tool_position_for_object(PICK_POSITION, APPROACH_CLEARANCE),
+            "descend_pick": tool_position_for_object(PICK_POSITION),
+            "lift": tool_position_for_object(PICK_POSITION, APPROACH_CLEARANCE),
+            "transfer": tool_position_for_object(PLACE_POSITION, APPROACH_CLEARANCE),
+            # Release slightly above the ground.  Driving to the exact ideal
+            # contact height over-constrains the arm once the held cube first
+            # touches the ground.
+            "descend_place": tool_position_for_object(PLACE_POSITION, 0.015),
+            "retreat": tool_position_for_object(PLACE_POSITION, APPROACH_CLEARANCE),
+        }
+        self.sequence = [
+            "approach_pick",
+            "descend_pick",
+            "align_gripper",
+            "close_gripper",
+            "lift",
+            "transfer",
+            "descend_place",
+            "open_gripper",
+            "retreat",
+            "done",
+        ]
+        self.index = 0
+        self.steps_in_state = 0
+        self.stable_steps = 0
+        self.ik_failures = 0
+        self.failed = False
+        self.failure_reason = ""
+        self.grasp_offset = np.zeros(3)
+        print(f"STATE -> {self.state}")
+
+    @property
+    def state(self) -> str:
+        return self.sequence[self.index]
+
+    @property
+    def done(self) -> bool:
+        return self.state == "done"
+
+    def _advance(self) -> None:
+        self.index += 1
+        self.steps_in_state = 0
+        self.stable_steps = 0
+        print(f"STATE -> {self.state}")
+
+    def _fail(self, reason: str) -> None:
+        self.failed = True
+        self.failure_reason = reason
+        carb.log_error(reason)
+
+    def step(self) -> None:
+        if self.done or self.failed:
+            return
+
+        self.steps_in_state += 1
+        if self.steps_in_state > STATE_TIMEOUT_STEPS:
+            self._fail(f"State '{self.state}' timed out after {STATE_TIMEOUT_STEPS} steps")
+            return
+
+        if self.state == "align_gripper":
+            self.gripper.set_collisions_enabled(False)
+            self.gripper.open_step()
+            if self.steps_in_state >= GRIPPER_ALIGN_STEPS:
+                cube_position, _ = self.cube.get_world_pose()
+                pregrasp_error = float(np.linalg.norm(cube_position[:2] - PICK_POSITION[:2]))
+                if pregrasp_error > 0.005:
+                    self._fail(f"Pre-grasp centering failed: cube shifted {pregrasp_error * 1000.0:.2f} mm")
+                    return
+                self.gripper.set_collisions_enabled(True)
+                print(f"  pre-grasp cube centering error={pregrasp_error * 1000.0:.2f} mm")
+                self._advance()
+            return
+
+        if self.state == "close_gripper":
+            if self.steps_in_state == 1:
+                self.gripper.print_fingertip_diagnostics("before close", self.cube)
+            self.gripper.close_step()
+            if self.steps_in_state >= GRIPPER_COMMAND_STEPS:
+                self.gripper.print_fingertip_diagnostics("after close", self.cube)
+                print(f"  physical finger aperture={self.gripper.aperture * 1000.0:.1f} mm")
+                cube_position, _ = self.cube.get_world_pose()
+                tool_center, _, _ = self.gripper.get_tool_center()
+                self.grasp_offset = cube_position - tool_center
+                lateral_offset = float(np.linalg.norm(self.grasp_offset[:2]))
+                if lateral_offset > 0.015:
+                    self._fail(f"Grasp is off-center by {lateral_offset * 1000.0:.2f} mm")
+                    return
+                compensation = np.array([self.grasp_offset[0], self.grasp_offset[1], 0.0])
+                self.targets["transfer"] -= compensation
+                self.targets["descend_place"] -= compensation
+                print(
+                    f"  measured grasp offset={np.round(self.grasp_offset * 1000.0, 2)} mm; "
+                    "placement target compensated"
+                )
+                self._advance()
+            return
+
+        if self.state == "open_gripper":
+            self.gripper.open_step()
+            if self.steps_in_state >= GRIPPER_COMMAND_STEPS // 2:
+                self._advance()
+            return
+
+        if self.state not in self.MOTION_STATES:
+            self._fail(f"Unknown controller state: {self.state}")
+            return
+
+        target = self.targets[self.state]
+        action, success = self.ik.compute_inverse_kinematics(
+            target_position=target,
+            target_orientation=TOOL_DOWN_ORIENTATION,
+            position_tolerance=POSITION_TOLERANCE / 2.0,
+            orientation_tolerance=0.05,
+        )
+        if not success:
+            self.ik_failures += 1
+            if self.ik_failures > 120:
+                self._fail(f"Numerical IK repeatedly failed in state '{self.state}'")
+            return
+
+        if action.joint_positions is None or not np.all(np.isfinite(action.joint_positions)):
+            self._fail(f"Numerical IK returned a non-finite action in state '{self.state}'")
+            return
+
+        self.ik_failures = 0
+        self.controller.apply_action(action)
+
+        current_position, _ = self.ik.compute_end_effector_pose(position_only=True)
+        error = float(np.linalg.norm(current_position - target))
+        self.stable_steps = self.stable_steps + 1 if error <= POSITION_TOLERANCE else 0
+        if self.stable_steps >= REQUIRED_STABLE_STEPS:
+            print(f"  reached target; position error={error * 1000.0:.2f} mm")
+            if self.state == "lift":
+                cube_position, _ = self.cube.get_world_pose()
+                if cube_position[2] < 0.10:
+                    self._fail(
+                        "Physical grasp failed: cube did not rise above 100 mm "
+                        f"(z={cube_position[2]:.4f} m)"
+                    )
+                    return
+                print(f"  physical grasp verified; cube z={cube_position[2]:.3f} m")
+            self._advance()
+
+
+def build_world() -> tuple[World, Robot, PhysicalRobotiqGripper, DynamicCuboid]:
+    assets_root = get_assets_root_path()
+    if not assets_root:
+        raise RuntimeError("Isaac Sim assets root is unavailable")
+
+    world = World(stage_units_in_meters=1.0, physics_dt=1.0 / 60.0, rendering_dt=1.0 / 60.0)
+    world.scene.add_default_ground_plane()
+    high_friction_material = PhysicsMaterial(
+        prim_path="/World/HighFrictionMaterial",
+        name="high_friction_material",
+        static_friction=2.0,
+        dynamic_friction=1.5,
+        restitution=0.0,
+    )
+
+    robot_asset = assets_root + "/Isaac/Robots/Flexiv/Rizon4/flexiv_rizon4.usd"
+    add_reference_to_stage(robot_asset, ROBOT_PRIM_PATH)
+    add_robotiq_visual_model(assets_root)
+    robot = world.scene.add(Robot(prim_path=ROBOT_PRIM_PATH, name=ROBOT_NAME))
+    robot.set_joints_default_state(
+        positions=np.array([0.0, -0.5, 0.0002, 0.5, 0.0, 0.0, 0.0])
+    )
+
+    cube = world.scene.add(
+        DynamicCuboid(
+            prim_path="/World/PickCube",
+            name="pick_cube",
+            position=PICK_POSITION,
+            size=CUBE_SIZE,
+            color=np.array([0.1, 0.35, 0.95]),
+            mass=0.15,
+            physics_material=high_friction_material,
+        )
+    )
+    VisualCuboid(
+        prim_path="/World/PlaceMarker",
+        name="place_marker",
+        position=np.array([PLACE_POSITION[0], PLACE_POSITION[1], 0.001]),
+        size=0.08,
+        scale=np.array([1.0, 1.0, 0.02]),
+        color=np.array([0.1, 0.8, 0.2]),
+    )
+
+    left_finger = world.scene.add(
+        DynamicCuboid(
+            prim_path=LEFT_FINGER_PATH,
+            name="physical_left_finger",
+            position=np.array([0.0, 0.0, 0.5]),
+            size=1.0,
+            scale=np.array([FINGER_WIDTH, FINGER_THICKNESS, FINGER_LENGTH]),
+            color=np.array([0.25, 0.25, 0.28]),
+            mass=2.0,
+            physics_material=high_friction_material,
+        )
+    )
+    right_finger = world.scene.add(
+        DynamicCuboid(
+            prim_path=RIGHT_FINGER_PATH,
+            name="physical_right_finger",
+            position=np.array([0.0, 0.0, 0.5]),
+            size=1.0,
+            scale=np.array([FINGER_WIDTH, FINGER_THICKNESS, FINGER_LENGTH]),
+            color=np.array([0.25, 0.25, 0.28]),
+            mass=2.0,
+            physics_material=high_friction_material,
+        )
+    )
+    stem = VisualCuboid(
+        prim_path=GRIPPER_STEM_PATH,
+        name="gripper_stem",
+        position=np.array([0.0, 0.0, 0.5]),
+        size=1.0,
+        scale=np.array([0.055, 0.055, 0.15]),
+        color=np.array([0.18, 0.18, 0.20]),
+    )
+    palm = VisualCuboid(
+        prim_path=GRIPPER_PALM_PATH,
+        name="gripper_palm",
+        position=np.array([0.0, 0.0, 0.5]),
+        size=1.0,
+        scale=np.array([0.060, 0.14, 0.03]),
+        color=np.array([0.18, 0.18, 0.20]),
+    )
+    gripper = PhysicalRobotiqGripper(left_finger, right_finger, stem, palm)
+    cube_physx = PhysxSchema.PhysxRigidBodyAPI.Apply(get_current_stage().GetPrimAtPath("/World/PickCube"))
+    cube_physx.CreateAngularDampingAttr(10.0)
+    cube_physx.CreateLinearDampingAttr(0.5)
+    gripper.sync_to_flange()
+
+    world.reset()
+    gripper.sync_to_flange()
+    gripper.velocity_control_enabled = True
+    gripper.set_collisions_enabled(False)
+    if not ARGS.headless:
+        set_camera_view(
+            eye=np.array([1.35, 1.15, 0.90]),
+            target=np.array([0.35, 0.00, 0.25]),
+            camera_prim_path="/OmniverseKit_Persp",
+        )
+    return world, robot, gripper, cube
+
+
+def main() -> int:
+    try:
+        world, robot, gripper, cube = build_world()
+        controller = FixedPickPlace(robot, gripper, cube)
+
+        for _ in range(ARGS.max_steps):
+            if not simulation_app.is_running():
+                break
+            gripper.sync_to_flange()
+            world.step(render=not ARGS.headless)
+            if ARGS.step_delay > 0.0:
+                time.sleep(ARGS.step_delay)
+            if world.is_playing():
+                controller.step()
+            if controller.done or controller.failed:
+                # Let the released cube settle before measuring the result.
+                for _ in range(120):
+                    gripper.sync_to_flange()
+                    world.step(render=not ARGS.headless)
+                break
+
+        if controller.failed:
+            print(f"RESULT: FAILED - {controller.failure_reason}")
+            return 1
+        if not controller.done:
+            print(f"RESULT: FAILED - global step limit ({ARGS.max_steps}) reached")
+            return 1
+
+        final_position, _ = cube.get_world_pose()
+        flange_position, flange_orientation = get_world_pose(END_EFFECTOR_PRIM_PATH)
+        rotation = quats_to_rot_matrices(flange_orientation)
+        expected_tool_center = flange_position + rotation @ np.array([0.0, 0.0, FLANGE_TO_GRIP_POINT_OFFSET])
+        left_position, _ = gripper.left_finger.get_world_pose()
+        right_position, _ = gripper.right_finger.get_world_pose()
+        mount_error = float(np.linalg.norm((left_position + right_position) / 2.0 - expected_tool_center))
+        xy_error = float(np.linalg.norm(final_position[:2] - PLACE_POSITION[:2]))
+        z_error = abs(float(final_position[2] - PLACE_POSITION[2]))
+        print(f"Final cube position: {np.round(final_position, 5)}")
+        print(f"Physical finger mount error: {mount_error * 1000.0:.2f} mm")
+        print(f"Placement error: xy={xy_error * 1000.0:.2f} mm, z={z_error * 1000.0:.2f} mm")
+        if mount_error > 0.005:
+            print("RESULT: FAILED - physical finger proxy is not mounted to the flange")
+            return 1
+        if xy_error > 0.03 or z_error > 0.03:
+            print("RESULT: FAILED - cube is outside the 30 mm acceptance region")
+            return 1
+
+        print("RESULT: SUCCESS")
+        if ARGS.keep_open and not ARGS.headless:
+            print("Demo complete. Close the Isaac Sim window to exit.")
+            while simulation_app.is_running():
+                gripper.sync_to_flange()
+                world.step(render=True)
+                time.sleep(max(ARGS.step_delay, 1.0 / 60.0))
+        return 0
+    except Exception as exc:
+        carb.log_error(f"Fatal error: {exc}")
+        print(f"RESULT: FAILED - {exc}", file=sys.stderr)
+        return 1
+    finally:
+        simulation_app.close()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

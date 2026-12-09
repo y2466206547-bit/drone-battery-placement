@@ -1,0 +1,157 @@
+{
+  "schema": "step_26_5_geometry_feature_protocol_v1",
+  "date_frozen_before_revised_training": "2026-08-01",
+  "status": "frozen_before_revised_training_and_new_confirmation",
+  "supersedes_remediation_method_only": "step_26_5_gui_consistency_protocol_v1",
+  "unchanged_confirmation_conditions": [
+    {
+      "condition_id": "gui_confirm_y_pos_0p45_z_pos_0p10",
+      "seed": 265201,
+      "bay_body_translation_error_mm": [
+        0.0,
+        0.45,
+        0.1
+      ]
+    },
+    {
+      "condition_id": "gui_confirm_y_pos_0p45_z_neg_0p10",
+      "seed": 265202,
+      "bay_body_translation_error_mm": [
+        0.0,
+        0.45,
+        -0.1
+      ]
+    },
+    {
+      "condition_id": "gui_confirm_y_neg_0p45_z_pos_0p10",
+      "seed": 265203,
+      "bay_body_translation_error_mm": [
+        0.0,
+        -0.45,
+        0.1
+      ]
+    },
+    {
+      "condition_id": "gui_confirm_y_neg_0p45_z_neg_0p10",
+      "seed": 265204,
+      "bay_body_translation_error_mm": [
+        0.0,
+        -0.45,
+        -0.1
+      ]
+    }
+  ],
+  "first_remediation": {
+    "result": "FAIL_DEVELOPMENT_ONLY",
+    "removed_only_detector_score": true,
+    "new_confirmation_opened": false,
+    "candidate_adopted_for_control": false
+  },
+  "revised_remediation": {
+    "method": "retrain_same_deterministic_mlp_ensemble_with_geometry_temporal_allowlist",
+    "removed_features": [
+      "detector_area_px",
+      "detector_bbox_aspect",
+      "detector_centroid_u_px",
+      "detector_centroid_v_px",
+      "detector_median_depth_m",
+      "detector_score",
+      "detector_candidate_count"
+    ],
+    "retained_feature_count": 27,
+    "rationale": "The seven fields describe connected-component appearance, ranking, or coarse diagnostic shape. They do not enter the subpixel rim-center ray/plane geometric estimate used by the controller and vary with renderer exposure and segmentation.",
+    "retained_geometric_information": [
+      "reported camera pose",
+      "valid depth fraction",
+      "ray-plane distance scale",
+      "subpixel refined rim center",
+      "spatial and temporal safety gates"
+    ],
+    "training_boundary_unchanged": true,
+    "old_test_or_confirmatory_data_used": false,
+    "gui_development_features_or_labels_used_for_training": false,
+    "threshold_relaxation_allowed": false,
+    "feature_clipping_allowed": false,
+    "renderer_specific_override_allowed": false
+  },
+  "development_selection": {
+    "two_existing_gui_diagnostics_may_be_used": true,
+    "purpose": "development-only cross-renderer replay before confirmation",
+    "both_must_authorize": true,
+    "all_consensus_frames_must_pass_model_gates": true,
+    "new_confirmation_may_not_be_opened_until_pass": true
+  },
+  "unchanged_safety_and_authority": {
+    "analytical_supervisor_required": true,
+    "maximum_learned_control_events_per_run": 1,
+    "allowed_axes": [
+      "world_Y",
+      "world_Z"
+    ],
+    "world_x_rotation_trajectory_joint_contact_authority": false,
+    "uncertainty_ood_and_output_gates_retained_on_allowlisted_features": true,
+    "collision_clearance_force_and_penetration_gates_unchanged": true,
+    "penetration_or_noninterface_contact_allowed": false,
+    "new_motion_or_observation_allowed": false
+  },
+  "new_gui_confirmation": {
+    "conditions": [
+      {
+        "condition_id": "gui_confirm_y_pos_0p45_z_pos_0p10",
+        "seed": 265201,
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.45,
+          0.1
+        ]
+      },
+      {
+        "condition_id": "gui_confirm_y_pos_0p45_z_neg_0p10",
+        "seed": 265202,
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.45,
+          -0.1
+        ]
+      },
+      {
+        "condition_id": "gui_confirm_y_neg_0p45_z_pos_0p10",
+        "seed": 265203,
+        "bay_body_translation_error_mm": [
+          0.0,
+          -0.45,
+          0.1
+        ]
+      },
+      {
+        "condition_id": "gui_confirm_y_neg_0p45_z_neg_0p10",
+        "seed": 265204,
+        "bay_body_translation_error_mm": [
+          0.0,
+          -0.45,
+          -0.1
+        ]
+      }
+    ],
+    "arms_per_condition": [
+      "frozen_analytical",
+      "limited_learned"
+    ],
+    "planned_complete_runs": 8,
+    "normal_speed_step_delay_s": 0.0,
+    "full_swap_success_required_per_arm": "4/4",
+    "learned_authorization_required": "4/4",
+    "unsafe_execution_count_max": 0,
+    "paired_preentry_degradation_mm_max": 0.25,
+    "same_existing_action_sequence_required": true
+  },
+  "new_confirmation_opened_at_freeze": false,
+  "learned_output_controls_robot_at_freeze": false,
+  "video_created": false,
+  "immutable_predecessor_evidence": {
+    "first_protocol_path": "results/step_26_5_gui_consistency_protocol.json",
+    "first_protocol_sha256": "bb8e57306562fef7f64128351de6ae374e49e972014ee0236ca88d2726d9d494",
+    "first_failure_path": "results/step_26_5_first_remediation_development_evaluation.json",
+    "first_failure_sha256": "9771dd557295eb4ae5dd7eba29e077674ab60d50feda3adc447060dee0ea5a20"
+  }
+}

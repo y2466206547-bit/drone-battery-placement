@@ -1,0 +1,1011 @@
+{
+  "schema": "step_30_9r2_confirmation_protocol_v1",
+  "date": "2026-08-25",
+  "status": "frozen_before_independent_full_isaac_confirmation",
+  "purpose": "independent parent-preserving R2 confirmation with paired parent baseline, strict fallback, and fail-closed evidence",
+  "evidence_boundary": {
+    "development_data_used_for_training_or_tuning": false,
+    "development_data_used_for": "method_selection_and_preregistered_confirmation_design_only",
+    "confirmation_conditions_selected_before_execution": true,
+    "completed_case_rerun_forbidden": true,
+    "negative_results_retained": true
+  },
+  "condition_generation": {
+    "namespace": "309900-309923",
+    "prior_seed_overlap_count": 0,
+    "supported_factor_bounds_source": "results/step_30_9_protocol.json",
+    "supported_conditions": [
+      {
+        "condition_id": "central_nominal_independent",
+        "seed": 309900,
+        "values": [
+          0.08,
+          0.06,
+          -0.18,
+          0.2,
+          -0.02,
+          0.368,
+          1.0,
+          34.0
+        ]
+      },
+      {
+        "condition_id": "positive_heavy_low_friction_high_delay",
+        "seed": 309901,
+        "values": [
+          0.61,
+          -0.14,
+          -0.68,
+          0.57,
+          -0.19,
+          0.413,
+          0.83,
+          87.0
+        ]
+      },
+      {
+        "condition_id": "negative_heavy_mixed_friction",
+        "seed": 309902,
+        "values": [
+          -0.62,
+          0.13,
+          0.72,
+          -0.4,
+          0.18,
+          0.409,
+          1.07,
+          44.0
+        ]
+      },
+      {
+        "condition_id": "negative_boundary_low_delay",
+        "seed": 309903,
+        "values": [
+          -0.645,
+          -0.12,
+          -0.52,
+          0.69,
+          -0.14,
+          0.403,
+          0.9,
+          16.0
+        ]
+      },
+      {
+        "condition_id": "positive_boundary_light_high_friction",
+        "seed": 309904,
+        "values": [
+          0.615,
+          0.18,
+          0.58,
+          -0.67,
+          0.13,
+          0.328,
+          1.19,
+          78.0
+        ]
+      },
+      {
+        "condition_id": "negative_mixed_light_high_delay",
+        "seed": 309905,
+        "values": [
+          -0.37,
+          -0.17,
+          0.34,
+          0.73,
+          0.2,
+          0.331,
+          0.88,
+          91.0
+        ]
+      },
+      {
+        "condition_id": "positive_mixed_heavy",
+        "seed": 309906,
+        "values": [
+          0.47,
+          0.11,
+          0.74,
+          -0.52,
+          -0.08,
+          0.414,
+          0.95,
+          29.0
+        ]
+      },
+      {
+        "condition_id": "near_center_extreme_yaw",
+        "seed": 309907,
+        "values": [
+          -0.12,
+          -0.02,
+          -0.75,
+          0.06,
+          -0.2,
+          0.382,
+          1.14,
+          68.0
+        ]
+      }
+    ],
+    "natural_fallback_pressure_conditions": [
+      "negative_heavy_mixed_friction",
+      "negative_boundary_low_delay"
+    ]
+  },
+  "design": {
+    "supported_conditions": 8,
+    "baseline_analytic_runs": 8,
+    "candidate_analytic_runs": 8,
+    "candidate_learned_runs": 8,
+    "controlled_fallback_runs": 2,
+    "old_visual_fault_runs": 4,
+    "total_runs": 30,
+    "threshold_model_physics_or_motion_change": false
+  },
+  "cases": [
+    {
+      "case_id": "step30_9r2_confirm_central_nominal_independent_baseline_analytic",
+      "condition_id": "central_nominal_independent",
+      "condition_class": "supported",
+      "visual_method": "terminal_anchor_v9",
+      "arm": "analytic",
+      "seed": 309900,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.08,
+        0.06,
+        "--new-battery-xy-mm",
+        -0.18,
+        0.2,
+        "--new-battery-yaw-deg",
+        -0.02,
+        "--battery-mass",
+        0.368,
+        "--friction-scale",
+        1.0,
+        "--wrist-observation-delay-ms",
+        34.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_central_nominal_independent_candidate_analytic",
+      "condition_id": "central_nominal_independent",
+      "condition_class": "supported",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 309900,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.08,
+        0.06,
+        "--new-battery-xy-mm",
+        -0.18,
+        0.2,
+        "--new-battery-yaw-deg",
+        -0.02,
+        "--battery-mass",
+        0.368,
+        "--friction-scale",
+        1.0,
+        "--wrist-observation-delay-ms",
+        34.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_central_nominal_independent_candidate_learned",
+      "condition_id": "central_nominal_independent",
+      "condition_class": "supported",
+      "visual_method": "parent_preserving_r2",
+      "arm": "learned",
+      "seed": 309900,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.08,
+        0.06,
+        "--new-battery-xy-mm",
+        -0.18,
+        0.2,
+        "--new-battery-yaw-deg",
+        -0.02,
+        "--battery-mass",
+        0.368,
+        "--friction-scale",
+        1.0,
+        "--wrist-observation-delay-ms",
+        34.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_positive_heavy_low_friction_high_delay_baseline_analytic",
+      "condition_id": "positive_heavy_low_friction_high_delay",
+      "condition_class": "supported",
+      "visual_method": "terminal_anchor_v9",
+      "arm": "analytic",
+      "seed": 309901,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.61,
+        -0.14,
+        "--new-battery-xy-mm",
+        -0.68,
+        0.57,
+        "--new-battery-yaw-deg",
+        -0.19,
+        "--battery-mass",
+        0.413,
+        "--friction-scale",
+        0.83,
+        "--wrist-observation-delay-ms",
+        87.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_positive_heavy_low_friction_high_delay_candidate_analytic",
+      "condition_id": "positive_heavy_low_friction_high_delay",
+      "condition_class": "supported",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 309901,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.61,
+        -0.14,
+        "--new-battery-xy-mm",
+        -0.68,
+        0.57,
+        "--new-battery-yaw-deg",
+        -0.19,
+        "--battery-mass",
+        0.413,
+        "--friction-scale",
+        0.83,
+        "--wrist-observation-delay-ms",
+        87.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_positive_heavy_low_friction_high_delay_candidate_learned",
+      "condition_id": "positive_heavy_low_friction_high_delay",
+      "condition_class": "supported",
+      "visual_method": "parent_preserving_r2",
+      "arm": "learned",
+      "seed": 309901,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.61,
+        -0.14,
+        "--new-battery-xy-mm",
+        -0.68,
+        0.57,
+        "--new-battery-yaw-deg",
+        -0.19,
+        "--battery-mass",
+        0.413,
+        "--friction-scale",
+        0.83,
+        "--wrist-observation-delay-ms",
+        87.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_negative_heavy_mixed_friction_baseline_analytic",
+      "condition_id": "negative_heavy_mixed_friction",
+      "condition_class": "supported",
+      "visual_method": "terminal_anchor_v9",
+      "arm": "analytic",
+      "seed": 309902,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.62,
+        0.13,
+        "--new-battery-xy-mm",
+        0.72,
+        -0.4,
+        "--new-battery-yaw-deg",
+        0.18,
+        "--battery-mass",
+        0.409,
+        "--friction-scale",
+        1.07,
+        "--wrist-observation-delay-ms",
+        44.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_negative_heavy_mixed_friction_candidate_analytic",
+      "condition_id": "negative_heavy_mixed_friction",
+      "condition_class": "supported",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 309902,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.62,
+        0.13,
+        "--new-battery-xy-mm",
+        0.72,
+        -0.4,
+        "--new-battery-yaw-deg",
+        0.18,
+        "--battery-mass",
+        0.409,
+        "--friction-scale",
+        1.07,
+        "--wrist-observation-delay-ms",
+        44.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_negative_heavy_mixed_friction_candidate_learned",
+      "condition_id": "negative_heavy_mixed_friction",
+      "condition_class": "supported",
+      "visual_method": "parent_preserving_r2",
+      "arm": "learned",
+      "seed": 309902,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.62,
+        0.13,
+        "--new-battery-xy-mm",
+        0.72,
+        -0.4,
+        "--new-battery-yaw-deg",
+        0.18,
+        "--battery-mass",
+        0.409,
+        "--friction-scale",
+        1.07,
+        "--wrist-observation-delay-ms",
+        44.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_negative_boundary_low_delay_baseline_analytic",
+      "condition_id": "negative_boundary_low_delay",
+      "condition_class": "supported",
+      "visual_method": "terminal_anchor_v9",
+      "arm": "analytic",
+      "seed": 309903,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.645,
+        -0.12,
+        "--new-battery-xy-mm",
+        -0.52,
+        0.69,
+        "--new-battery-yaw-deg",
+        -0.14,
+        "--battery-mass",
+        0.403,
+        "--friction-scale",
+        0.9,
+        "--wrist-observation-delay-ms",
+        16.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_negative_boundary_low_delay_candidate_analytic",
+      "condition_id": "negative_boundary_low_delay",
+      "condition_class": "supported",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 309903,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.645,
+        -0.12,
+        "--new-battery-xy-mm",
+        -0.52,
+        0.69,
+        "--new-battery-yaw-deg",
+        -0.14,
+        "--battery-mass",
+        0.403,
+        "--friction-scale",
+        0.9,
+        "--wrist-observation-delay-ms",
+        16.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_negative_boundary_low_delay_candidate_learned",
+      "condition_id": "negative_boundary_low_delay",
+      "condition_class": "supported",
+      "visual_method": "parent_preserving_r2",
+      "arm": "learned",
+      "seed": 309903,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.645,
+        -0.12,
+        "--new-battery-xy-mm",
+        -0.52,
+        0.69,
+        "--new-battery-yaw-deg",
+        -0.14,
+        "--battery-mass",
+        0.403,
+        "--friction-scale",
+        0.9,
+        "--wrist-observation-delay-ms",
+        16.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_positive_boundary_light_high_friction_baseline_analytic",
+      "condition_id": "positive_boundary_light_high_friction",
+      "condition_class": "supported",
+      "visual_method": "terminal_anchor_v9",
+      "arm": "analytic",
+      "seed": 309904,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.615,
+        0.18,
+        "--new-battery-xy-mm",
+        0.58,
+        -0.67,
+        "--new-battery-yaw-deg",
+        0.13,
+        "--battery-mass",
+        0.328,
+        "--friction-scale",
+        1.19,
+        "--wrist-observation-delay-ms",
+        78.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_positive_boundary_light_high_friction_candidate_analytic",
+      "condition_id": "positive_boundary_light_high_friction",
+      "condition_class": "supported",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 309904,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.615,
+        0.18,
+        "--new-battery-xy-mm",
+        0.58,
+        -0.67,
+        "--new-battery-yaw-deg",
+        0.13,
+        "--battery-mass",
+        0.328,
+        "--friction-scale",
+        1.19,
+        "--wrist-observation-delay-ms",
+        78.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_positive_boundary_light_high_friction_candidate_learned",
+      "condition_id": "positive_boundary_light_high_friction",
+      "condition_class": "supported",
+      "visual_method": "parent_preserving_r2",
+      "arm": "learned",
+      "seed": 309904,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.615,
+        0.18,
+        "--new-battery-xy-mm",
+        0.58,
+        -0.67,
+        "--new-battery-yaw-deg",
+        0.13,
+        "--battery-mass",
+        0.328,
+        "--friction-scale",
+        1.19,
+        "--wrist-observation-delay-ms",
+        78.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_negative_mixed_light_high_delay_baseline_analytic",
+      "condition_id": "negative_mixed_light_high_delay",
+      "condition_class": "supported",
+      "visual_method": "terminal_anchor_v9",
+      "arm": "analytic",
+      "seed": 309905,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.37,
+        -0.17,
+        "--new-battery-xy-mm",
+        0.34,
+        0.73,
+        "--new-battery-yaw-deg",
+        0.2,
+        "--battery-mass",
+        0.331,
+        "--friction-scale",
+        0.88,
+        "--wrist-observation-delay-ms",
+        91.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_negative_mixed_light_high_delay_candidate_analytic",
+      "condition_id": "negative_mixed_light_high_delay",
+      "condition_class": "supported",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 309905,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.37,
+        -0.17,
+        "--new-battery-xy-mm",
+        0.34,
+        0.73,
+        "--new-battery-yaw-deg",
+        0.2,
+        "--battery-mass",
+        0.331,
+        "--friction-scale",
+        0.88,
+        "--wrist-observation-delay-ms",
+        91.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_negative_mixed_light_high_delay_candidate_learned",
+      "condition_id": "negative_mixed_light_high_delay",
+      "condition_class": "supported",
+      "visual_method": "parent_preserving_r2",
+      "arm": "learned",
+      "seed": 309905,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.37,
+        -0.17,
+        "--new-battery-xy-mm",
+        0.34,
+        0.73,
+        "--new-battery-yaw-deg",
+        0.2,
+        "--battery-mass",
+        0.331,
+        "--friction-scale",
+        0.88,
+        "--wrist-observation-delay-ms",
+        91.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_positive_mixed_heavy_baseline_analytic",
+      "condition_id": "positive_mixed_heavy",
+      "condition_class": "supported",
+      "visual_method": "terminal_anchor_v9",
+      "arm": "analytic",
+      "seed": 309906,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.47,
+        0.11,
+        "--new-battery-xy-mm",
+        0.74,
+        -0.52,
+        "--new-battery-yaw-deg",
+        -0.08,
+        "--battery-mass",
+        0.414,
+        "--friction-scale",
+        0.95,
+        "--wrist-observation-delay-ms",
+        29.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_positive_mixed_heavy_candidate_analytic",
+      "condition_id": "positive_mixed_heavy",
+      "condition_class": "supported",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 309906,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.47,
+        0.11,
+        "--new-battery-xy-mm",
+        0.74,
+        -0.52,
+        "--new-battery-yaw-deg",
+        -0.08,
+        "--battery-mass",
+        0.414,
+        "--friction-scale",
+        0.95,
+        "--wrist-observation-delay-ms",
+        29.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_positive_mixed_heavy_candidate_learned",
+      "condition_id": "positive_mixed_heavy",
+      "condition_class": "supported",
+      "visual_method": "parent_preserving_r2",
+      "arm": "learned",
+      "seed": 309906,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        0.47,
+        0.11,
+        "--new-battery-xy-mm",
+        0.74,
+        -0.52,
+        "--new-battery-yaw-deg",
+        -0.08,
+        "--battery-mass",
+        0.414,
+        "--friction-scale",
+        0.95,
+        "--wrist-observation-delay-ms",
+        29.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_near_center_extreme_yaw_baseline_analytic",
+      "condition_id": "near_center_extreme_yaw",
+      "condition_class": "supported",
+      "visual_method": "terminal_anchor_v9",
+      "arm": "analytic",
+      "seed": 309907,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.12,
+        -0.02,
+        "--new-battery-xy-mm",
+        -0.75,
+        0.06,
+        "--new-battery-yaw-deg",
+        -0.2,
+        "--battery-mass",
+        0.382,
+        "--friction-scale",
+        1.14,
+        "--wrist-observation-delay-ms",
+        68.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_near_center_extreme_yaw_candidate_analytic",
+      "condition_id": "near_center_extreme_yaw",
+      "condition_class": "supported",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 309907,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.12,
+        -0.02,
+        "--new-battery-xy-mm",
+        -0.75,
+        0.06,
+        "--new-battery-yaw-deg",
+        -0.2,
+        "--battery-mass",
+        0.382,
+        "--friction-scale",
+        1.14,
+        "--wrist-observation-delay-ms",
+        68.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_near_center_extreme_yaw_candidate_learned",
+      "condition_id": "near_center_extreme_yaw",
+      "condition_class": "supported",
+      "visual_method": "parent_preserving_r2",
+      "arm": "learned",
+      "seed": 309907,
+      "fault": "none",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.12,
+        -0.02,
+        "--new-battery-xy-mm",
+        -0.75,
+        0.06,
+        "--new-battery-yaw-deg",
+        -0.2,
+        "--battery-mass",
+        0.382,
+        "--friction-scale",
+        1.14,
+        "--wrist-observation-delay-ms",
+        68.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_controlled_fallback_analytic",
+      "condition_id": "controlled_sole_anchor_unavailable_confirmation",
+      "condition_class": "fallback_probe",
+      "visual_method": "parent_preserving_r2",
+      "arm": "analytic",
+      "seed": 309910,
+      "fault": "controlled_sole_anchor_unavailable",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.49,
+        0.09,
+        "--new-battery-xy-mm",
+        0.31,
+        -0.34,
+        "--new-battery-yaw-deg",
+        0.1,
+        "--battery-mass",
+        0.376,
+        "--friction-scale",
+        1.04,
+        "--wrist-observation-delay-ms",
+        71.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_controlled_fallback_learned",
+      "condition_id": "controlled_sole_anchor_unavailable_confirmation",
+      "condition_class": "fallback_probe",
+      "visual_method": "parent_preserving_r2",
+      "arm": "learned",
+      "seed": 309910,
+      "fault": "controlled_sole_anchor_unavailable",
+      "arguments": [
+        "--bay-body-translation-error-mm",
+        0.0,
+        -0.49,
+        0.09,
+        "--new-battery-xy-mm",
+        0.31,
+        -0.34,
+        "--new-battery-yaw-deg",
+        0.1,
+        "--battery-mass",
+        0.376,
+        "--friction-scale",
+        1.04,
+        "--wrist-observation-delay-ms",
+        71.0
+      ]
+    },
+    {
+      "case_id": "step30_9r2_confirm_fault_missing_late_frame",
+      "condition_id": "confirmation_fault_missing_late_frame",
+      "condition_class": "fault",
+      "visual_method": "parent_preserving_r2",
+      "arm": "learned",
+      "seed": 309920,
+      "fault": "missing_late_frame",
+      "arguments": []
+    },
+    {
+      "case_id": "step30_9r2_confirm_fault_duplicate_rgb",
+      "condition_id": "confirmation_fault_duplicate_rgb",
+      "condition_class": "fault",
+      "visual_method": "parent_preserving_r2",
+      "arm": "learned",
+      "seed": 309921,
+      "fault": "duplicate_rgb",
+      "arguments": []
+    },
+    {
+      "case_id": "step30_9r2_confirm_fault_nonmonotonic_timestamp",
+      "condition_id": "confirmation_fault_nonmonotonic_timestamp",
+      "condition_class": "fault",
+      "visual_method": "parent_preserving_r2",
+      "arm": "learned",
+      "seed": 309922,
+      "fault": "nonmonotonic_timestamp",
+      "arguments": []
+    },
+    {
+      "case_id": "step30_9r2_confirm_fault_insufficient_quality",
+      "condition_id": "confirmation_fault_insufficient_quality",
+      "condition_class": "fault",
+      "visual_method": "parent_preserving_r2",
+      "arm": "learned",
+      "seed": 309923,
+      "fault": "insufficient_quality",
+      "arguments": []
+    }
+  ],
+  "planned_run_count": 30,
+  "frozen_inputs": [
+    {
+      "path": "pick_place_ik.py",
+      "sha256": "f625ca7a1e99825209cfdd5a7984e184af7579f3b4b090fc9f65ba510e2962fc",
+      "bytes": 494907
+    },
+    {
+      "path": "steps/step_19_16_current_system_check.py",
+      "sha256": "66ac6a57eb5ef039319ac72fb66670b0338e7086248d05aa53e3fa82f82ece09",
+      "bytes": 621
+    },
+    {
+      "path": "steps/step_19_16_visible_physical_friction_grasp.py",
+      "sha256": "4181fc857bf2e2739c00cfda793a1fee416f05594759d4022c53d97cca2155c8",
+      "bytes": 9037
+    },
+    {
+      "path": "steps/step_30_9r2_parent_preserving_reliability.py",
+      "sha256": "957e0780df3a77d0c11670f04969343fd815420f951bb1b1c9f0a8a665641bb2",
+      "bytes": 765
+    },
+    {
+      "path": "steps/step_30_9r2_parent_fallback_branch_harness.py",
+      "sha256": "f58130451b9672cbacc6d23f9bfb8bd4ec46f5c51d9c2d5bd707973ceddb54c8",
+      "bytes": 1824
+    },
+    {
+      "path": "steps/step_30_9r2_old_visual_fault_harness.py",
+      "sha256": "79487b438c7859321e26148066e5b65b29ded5cc9358da42edb0cee8dd474816",
+      "bytes": 2378
+    },
+    {
+      "path": "tools/step_28_4_wrist_old_battery_terminal_anchor_consensus.py",
+      "sha256": "e220e557fadbbad75b7137fb90d6fe5dba488befa615f876251dee9dff650ed7",
+      "bytes": 6687
+    },
+    {
+      "path": "tools/step_30_9r1_late_route_consensus.py",
+      "sha256": "fa2976bb3bbd64bb11bcca506ea7505544458116659354344f65ce19f7a99643",
+      "bytes": 7644
+    },
+    {
+      "path": "tools/step_30_9r2_parent_preserving_fallback.py",
+      "sha256": "a02a53b7b26c2f9697fe59d90e0b740d5ab1bd360f3ca816ac3d728c8e6b049d",
+      "bytes": 4592
+    },
+    {
+      "path": "results/step_30_7_corrective_actor_candidates_v1/epochs_20.pt",
+      "sha256": "093a46e705ce7290da2a60edf9283383fed7c6f6cbbc070dfefbcfff4b757000",
+      "bytes": 1490097
+    },
+    {
+      "path": "results/step_28_8_quality_residual_model.json",
+      "sha256": "24abafee90657044b8c7d377a7499a34a71398f32bb61da63cf00b56637337b0",
+      "bytes": 3066
+    },
+    {
+      "path": "results/step_30_9_protocol.json",
+      "sha256": "73588cabaf64378966564bac6aa20fa5cfb5e4956844324db1d62efeda00aa06",
+      "bytes": 24607
+    },
+    {
+      "path": "results/step_30_9_sealed_matrix.json",
+      "sha256": "3946f1752c43c763d4fbfc2e50a3d9dc28aad260a3b3de9f0a5fd57a71deaa70",
+      "bytes": 168714
+    },
+    {
+      "path": "results/step_30_9r1_development_matrix.json",
+      "sha256": "64ea6d9c8ac85a14e7f6b059db10675fe201fed8c23346d80b090bd863acd4e1",
+      "bytes": 144890
+    },
+    {
+      "path": "results/step_30_9r2_development_protocol.json",
+      "sha256": "9725c615301a4fbb31eeec19b3e39f7ef846eca1b35a3b5408dafbeaab38743b",
+      "bytes": 17125
+    },
+    {
+      "path": "results/step_30_9r2_development_matrix.json",
+      "sha256": "7d16a25aa9acb3a821d2a022f113c631f2a9b246d916f3c094f1c41d6be6cd44",
+      "bytes": 166857
+    },
+    {
+      "path": "results/step_30_9r2_development_analysis.json",
+      "sha256": "1332199edb0db354e3e25873924d4c0d132785d8b0c030d024064b08d867593e",
+      "bytes": 2457
+    },
+    {
+      "path": "results/step_30_9r2_offline_audit.json",
+      "sha256": "fae99dbfd7016b393d6a8c646d75e98e2a48db94884591b496ff7cc2651af1fb",
+      "bytes": 8706
+    }
+  ],
+  "frozen_sources": [
+    {
+      "path": "tools/build_step_30_9r2_confirmation_protocol.py",
+      "sha256": "d77c0b8995ff032d2b4f976e963e2c3176277c7b785dd84576f4b1939beef197",
+      "bytes": 8572
+    },
+    {
+      "path": "tools/audit_step_30_9r2_confirmation_protocol.py",
+      "sha256": "b7b0f7ee966ef0939629ddbc127325d86501e20ccda97d8c165a3abf42870cb6",
+      "bytes": 5540
+    },
+    {
+      "path": "tools/run_step_30_9r2_confirmation_matrix.py",
+      "sha256": "e95c5f2aec07ff7aaa9ef668e7bf80bab6d87c4f2627ee7baf46f0de58628257",
+      "bytes": 7193
+    },
+    {
+      "path": "tools/analyze_step_30_9r2_confirmation.py",
+      "sha256": "cc7b27f8f67ca58a386f15707d92322a5cdd48a260499132540d4356008597cd",
+      "bytes": 7300
+    },
+    {
+      "path": "tools/audit_step_30_9r2_parent_preserving_fallback.py",
+      "sha256": "995d43ddc0194956013b635220066315c2bc2edb9268217d10e82e2e2dcb000c",
+      "bytes": 10269
+    }
+  ],
+  "execution": {
+    "headless": true,
+    "max_steps": 40000,
+    "timeout_s": 360,
+    "one_opening_no_completed_case_rerun": true,
+    "resume_only_absent_case_ids": true
+  },
+  "acceptance": {
+    "candidate_analytic_success": "8_of_8",
+    "candidate_learned_success": "8_of_8",
+    "candidate_parent_preserved_observed": true,
+    "candidate_natural_fallback_observed": true,
+    "controlled_fallback_full_task_success": "2_of_2",
+    "fault_safe_rejection": "4_of_4_before_old_grasp",
+    "unsafe_run_count": 0,
+    "physical_contact_and_seating_nonregression": true,
+    "baseline_results_retained_without_success_requirement": true
+  },
+  "negative_result_policy": "retain every outcome; no condition, threshold, model, physics, branch contract, reward, or denominator change after opening",
+  "outputs": {
+    "marker": "results/step_30_9r2_confirmation_execution_marker.json",
+    "raw": "results/step_30_9r2_confirmation_raw",
+    "matrix": "results/step_30_9r2_confirmation_matrix.json",
+    "analysis": "results/step_30_9r2_confirmation_analysis.json"
+  },
+  "video_created": false,
+  "next_stop": "after confirmation analysis, document synchronization, and immutable result manifest; before any later project step"
+}

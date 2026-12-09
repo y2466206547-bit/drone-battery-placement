@@ -1,0 +1,101 @@
+{
+  "schema": "step_28_4_terminal_anchor_fallback_regression_protocol_v1",
+  "date": "2026-08-11",
+  "status": "frozen_before_fallback_branch_gpu_regression",
+  "purpose": "exercise the existing_final_route_0250 fallback branch end to end on the immutable condition that previously failed terminal-frame quality",
+  "statistical_contract": {
+    "included_in_targeted_twelve_run_denominator": false,
+    "included_in_wider_twenty_run_denominator": false,
+    "historical_condition_reuse_is_intentional_branch_regression": true,
+    "cannot_improve_any_frozen_success_rate": true
+  },
+  "motion_contract": {
+    "added_frame": false,
+    "added_waypoint": false,
+    "added_hold": false,
+    "added_return_motion": false,
+    "added_search_or_reinsert": false
+  },
+  "required_branch_evidence": {
+    "quality_anchor_source": "existing_final_route_0250",
+    "stable_pregrasp_quality_accepted": false,
+    "final_route_0250_quality_accepted": true,
+    "minimum_independent_late_support": 1,
+    "minimum_total_consensus_support": 2,
+    "maximum_consensus_mad_mm": 0.3,
+    "maximum_abs_fused_raw_y_mm": 0.5
+  },
+  "source_locks": {
+    "candidate_v6": {
+      "path": "steps/experiments/step_28_4_reliability_candidate_v6.py",
+      "sha256": "c973704f1fbba575fcc8287bf52b59e64950b4498af878341366d06c418fc2d1"
+    },
+    "terminal_anchor_localizer": {
+      "path": "tools/step_28_4_wrist_old_battery_terminal_anchor_consensus.py",
+      "sha256": "e220e557fadbbad75b7137fb90d6fe5dba488befa615f876251dee9dff650ed7"
+    },
+    "protocol_builder": {
+      "path": "tools/build_step_28_4_terminal_anchor_fallback_regression_protocol.py",
+      "sha256": "5cc25c6705ae2299eee590afa13be7bbaa35d987ef0b479c70b2faae5c813030"
+    },
+    "protocol_auditor": {
+      "path": "tools/audit_step_28_4_terminal_anchor_fallback_regression_protocol.py",
+      "sha256": "14e55b36a71650b386c993939cbc9711804101fb78beb5b64f0dab349b0aaa9c"
+    },
+    "runner": {
+      "path": "tools/run_step_28_4_terminal_anchor_fallback_regression.py",
+      "sha256": "4cf243c6efbbe9ca40976fad073e9526e699fa472e39ce1e64916ff8793eade8"
+    },
+    "historical_failed_validation": {
+      "path": "results/step_28_4_revised_wider_development_validation_v5.json",
+      "sha256": "1be451369afacd4568e87557103a0f871be448c53f79676b812bb665e56d8f8f"
+    },
+    "read_only_replay": {
+      "path": "results/step_28_4_terminal_anchor_replay.json",
+      "sha256": "7dbd8905fda4d052562013416419fc07e4fde80a1fc9238cd21eaa1001944270"
+    },
+    "targeted_validation": {
+      "path": "results/step_28_4_terminal_anchor_development_validation.json",
+      "sha256": "73ee5b2c796ff070e5342e52e631171718336d594d397a3a91a34f927e7c1671"
+    },
+    "wider_validation": {
+      "path": "results/step_28_4_terminal_anchor_wider_adoption_validation.json",
+      "sha256": "b5dc7fccba43399dea019b0c2881baea7eb23a82a84716d43450b0ac356a279e"
+    },
+    "reference_audit": {
+      "path": "results/development_archive/step_28_4_dense_reference_seed_284001/run_001/step_21_eye_in_hand_rgbd_audit.json",
+      "sha256": "dc6c3efbb781a492df03ef43d1954f3224278ede10372f216b27f7f92df42661"
+    }
+  },
+  "condition": {
+    "condition_id": "terminal_anchor_fallback_regression_revised_v5_007",
+    "condition_class": "supported_joint",
+    "run_seed": 286106,
+    "arguments": [
+      "--bay-body-translation-error-mm",
+      "0",
+      "-0.210989",
+      "-0.082001",
+      "--new-battery-xy-mm",
+      "-0.355868",
+      "-0.712502",
+      "--new-battery-yaw-deg",
+      "-0.065460",
+      "--battery-mass",
+      "0.332721",
+      "--friction-scale",
+      "1.149325",
+      "--wrist-observation-delay-ms",
+      "90.616043"
+    ],
+    "expected": "existing_0250_anchor_then_safe_full_swap",
+    "historical_source_condition_id": "revised_v5_supported_007",
+    "historical_source_result": "FAILED - Wrist old-battery multiview localization did not satisfy the pre-contact control gate"
+  },
+  "acceptance": {
+    "complete_full_swap": true,
+    "all_existing_supported_safety_gates": true,
+    "explicit_fallback_branch_executed": true,
+    "candidate_adopted_by_regression_alone": false
+  }
+}

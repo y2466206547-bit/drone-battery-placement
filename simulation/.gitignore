@@ -1,0 +1,12 @@
+/.runtime/
+/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.hdf5
+*.mp4
+.env

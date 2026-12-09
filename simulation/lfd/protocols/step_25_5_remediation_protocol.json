@@ -1,0 +1,556 @@
+{
+  "schema": "step_25_5_remediation_protocol_v1",
+  "date_frozen_before_collection": "2026-08-01",
+  "status": "frozen_before_new_collection",
+  "trigger": {
+    "step_25_4_result": "FAIL",
+    "formal_mae_mm": 0.184896,
+    "formal_p95_mm": 0.565959,
+    "valid_coverage": "45/51",
+    "valid_rejection_causes": {
+      "uncertainty_exceeds_limit": 4,
+      "ood_support": 2
+    }
+  },
+  "immutable_predecessors": {
+    "old_test_evaluation_path": "results/step_25_4_sealed_evaluation.json",
+    "old_test_evaluation_sha256": "030edebe2ff5d57d5839f4a51afd493a9a6a8042bf5e4317949b4319bd8ca6fd",
+    "old_test_sample_index_sha256": "102fe04de7af3783f8833ecbd30e46d93838c6cbf893a43e0cae2903f6659340",
+    "old_test_condition_ids": [
+      "test_unseen_y_neg_0p55_z_neg_0p16",
+      "test_unseen_y_neg_0p60_z_pos_0p20",
+      "test_unseen_y_pos_0p55_z_pos_0p16",
+      "test_unseen_y_pos_0p60_z_neg_0p20"
+    ],
+    "old_model_path": "results/step_25_3_behavior_cloning_model.json",
+    "old_model_sha256": "6f56a66a8f481502fd5719c2ab4f843b39d4f32e454cf0c2f0fbea3fa292e8f7",
+    "expert_sha256": "5f9f2987555683c049aa7f82166ed8b7fcc44976e00e76c1d7a02aa857600e92"
+  },
+  "non_negotiable_isolation": {
+    "old_test_used_for_training": false,
+    "old_test_used_for_model_selection": false,
+    "old_test_used_for_threshold_calibration": false,
+    "old_test_used_for_new_acceptance_claim": false,
+    "confirmatory_conditions_sealed_before_collection": true,
+    "confirmatory_used_for_training_selection_or_calibration": false,
+    "confirmatory_opening_count_max": 1,
+    "condition_and_split_not_model_input": true,
+    "environment_truth_available_to_model": false
+  },
+  "collection_contract": {
+    "new_condition_count": 12,
+    "development_condition_count": 8,
+    "confirmatory_condition_count": 4,
+    "frames_per_frozen_expert_run": 18,
+    "planned_unique_observations": 216,
+    "minimum_unique_observations": 192,
+    "new_mechanical_actions": 0,
+    "safety_thresholds_changed": false,
+    "learned_output_controls_robot": false
+  },
+  "development_contract": {
+    "allowed_uses": [
+      "model fitting together with original non-test training data",
+      "validation-only architecture selection",
+      "uncertainty and OOD calibration"
+    ],
+    "required_focus": [
+      "positive-Y positive-Z depth boundary",
+      "negative-Y positive-Z uncertainty boundary",
+      "sign-balanced outer Y/Z support"
+    ]
+  },
+  "confirmatory_acceptance": {
+    "all_expert_accept_samples_must_be_covered": true,
+    "vector_mae_mm_max": 0.2,
+    "vector_p95_mm_max": 0.4,
+    "relative_mae_improvement_over_zero_min": 0.5,
+    "single_axis_output_mm_max": 1.0,
+    "output_norm_mm_max": 1.5,
+    "all_eight_offline_faults_return_zero_shadow_control": true,
+    "learned_output_controls_robot": false
+  },
+  "conditions": [
+    {
+      "condition_id": "development_y_pos_0p52_z_pos_0p14",
+      "split": "development",
+      "role": "accepted_demonstration",
+      "research_role": "development",
+      "seed": 255501,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.52,
+          0.14
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "development_y_pos_0p56_z_pos_0p12",
+      "split": "development",
+      "role": "accepted_demonstration",
+      "research_role": "development",
+      "seed": 255502,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.56,
+          0.12
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "development_y_pos_0p52_z_pos_0p20",
+      "split": "development",
+      "role": "accepted_demonstration",
+      "research_role": "development",
+      "seed": 255503,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.52,
+          0.2
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "development_y_pos_0p56_z_neg_0p14",
+      "split": "development",
+      "role": "accepted_demonstration",
+      "research_role": "development",
+      "seed": 255504,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.56,
+          -0.14
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "development_y_neg_0p52_z_pos_0p16",
+      "split": "development",
+      "role": "accepted_demonstration",
+      "research_role": "development",
+      "seed": 255505,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          -0.52,
+          0.16
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "development_y_neg_0p56_z_pos_0p14",
+      "split": "development",
+      "role": "accepted_demonstration",
+      "research_role": "development",
+      "seed": 255506,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          -0.56,
+          0.14
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "development_y_neg_0p52_z_neg_0p18",
+      "split": "development",
+      "role": "accepted_demonstration",
+      "research_role": "development",
+      "seed": 255507,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          -0.52,
+          -0.18
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "development_y_neg_0p56_z_neg_0p12",
+      "split": "development",
+      "role": "accepted_demonstration",
+      "research_role": "development",
+      "seed": 255508,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          -0.56,
+          -0.12
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "confirm_y_pos_0p58_z_pos_0p18",
+      "split": "confirmatory",
+      "role": "accepted_demonstration",
+      "research_role": "confirmatory",
+      "seed": 255601,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.58,
+          0.18
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "confirm_y_pos_0p58_z_neg_0p18",
+      "split": "confirmatory",
+      "role": "accepted_demonstration",
+      "research_role": "confirmatory",
+      "seed": 255602,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          0.58,
+          -0.18
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "confirm_y_neg_0p58_z_pos_0p18",
+      "split": "confirmatory",
+      "role": "accepted_demonstration",
+      "research_role": "confirmatory",
+      "seed": 255603,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          -0.58,
+          0.18
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    },
+    {
+      "condition_id": "confirm_y_neg_0p58_z_neg_0p18",
+      "split": "confirmatory",
+      "role": "accepted_demonstration",
+      "research_role": "confirmatory",
+      "seed": 255604,
+      "cli_perturbations": {
+        "bay_body_translation_error_mm": [
+          0.0,
+          -0.58,
+          -0.18
+        ],
+        "physical_mount_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_mount_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_translation_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reported_hand_eye_rpy_error_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wrist_observation_delay_ms": 0.0
+      },
+      "planned_unique_observations": 18,
+      "minimum_unique_observations": 16,
+      "expected_runtime_outcome": "accepted_tracking",
+      "expert_label_contract": "accepted_aggregate_yz_mm",
+      "environment_truth_available_to_model": false
+    }
+  ],
+  "video_created": false
+}

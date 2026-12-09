@@ -1,0 +1,1675 @@
+#!/usr/bin/env python3
+"""Stage-6 drone battery swap with numerical IK and hybrid insertion control.
+
+The deterministic workflow uses a Flexiv Rizon 4 and a physical friction
+gripper to extract an old battery, recycle it, grasp a new battery, align it
+above a collision-enabled bay, and insert it with XY/attitude position control
+plus Z-axis force/admittance control.  No learned policy or motion planner is
+used; arm targets are solved with Lula inverse kinematics.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import sys
+import time
+from pathlib import Path
+
+from isaacsim import SimulationApp
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--headless", action="store_true", help="Run without the Isaac Sim window")
+    parser.add_argument(
+        "--max-steps",
+        type=int,
+        default=6000,
+        help="Stop after this many physics steps (default: 6000)",
+    )
+    parser.add_argument(
+        "--step-delay",
+        type=float,
+        default=0.0,
+        help="Wall-clock delay after each physics step; use 0.04 for a slower demo",
+    )
+    parser.add_argument(
+        "--keep-open",
+        action="store_true",
+        help="Keep the Isaac Sim window open after the task finishes",
+    )
+    parser.add_argument(
+        "--old-battery-xy-mm",
+        type=float,
+        nargs=2,
+        metavar=("DX", "DY"),
+        default=(0.0, 0.0),
+        help="Initial old-battery XY perturbation in millimeters, relative to the nominal bay pose",
+    )
+    parser.add_argument(
+        "--new-battery-xy-mm",
+        type=float,
+        nargs=2,
+        metavar=("DX", "DY"),
+        default=(0.0, 0.0),
+        help="Initial new-battery XY perturbation in millimeters, relative to the nominal pickup pose",
+    )
+    parser.add_argument(
+        "--old-battery-yaw-deg",
+        type=float,
+        default=0.0,
+        help="Initial old-battery yaw perturbation in degrees",
+    )
+    parser.add_argument(
+        "--new-battery-yaw-deg",
+        type=float,
+        default=0.0,
+        help="Initial new-battery yaw perturbation in degrees",
+    )
+    parser.add_argument(
+        "--battery-mass",
+        type=float,
+        default=0.50,
+        help="Battery mass in kilograms for regression tests",
+    )
+    parser.add_argument(
+        "--friction-scale",
+        type=float,
+        default=1.0,
+        help="Scale factor applied to battery/finger static and dynamic friction",
+    )
+    parser.add_argument(
+        "--trace-axial-force",
+        type=Path,
+        default=None,
+        help="Optional CSV path for per-step force_insert_new axial force diagnostics",
+    )
+    return parser.parse_args()
+
+
+ARGS = parse_args()
+sys.stdout.reconfigure(line_buffering=True)
+simulation_app = SimulationApp({"headless": ARGS.headless})
+
+# Isaac Sim modules must be imported after SimulationApp is created.
+import carb
+import numpy as np
+from isaacsim.core.api import World
+from isaacsim.core.api.materials import PhysicsMaterial
+from isaacsim.core.api.objects import DynamicCuboid, FixedCuboid, VisualCuboid
+from isaacsim.core.api.robots import Robot
+from isaacsim.core.api.sensors import RigidContactView
+from isaacsim.core.prims import SingleXFormPrim
+from isaacsim.core.utils.numpy.rotations import quats_to_rot_matrices
+from isaacsim.core.utils.rotations import euler_angles_to_quat
+from isaacsim.core.utils.stage import add_reference_to_stage, get_current_stage
+from isaacsim.core.utils.viewports import set_camera_view
+from isaacsim.core.utils.xforms import get_world_pose
+from isaacsim.robot_motion.motion_generation import ArticulationKinematicsSolver, LulaKinematicsSolver
+from isaacsim.robot_motion.motion_generation.interface_config_loader import (
+    load_supported_lula_kinematics_solver_config,
+)
+from isaacsim.storage.native import get_assets_root_path
+from pxr import Gf, PhysxSchema, Sdf, Usd, UsdGeom, UsdLux, UsdPhysics
+
+ROBOT_PRIM_PATH = "/World/Rizon4"
+ROBOT_NAME = "rizon4"
+LULA_ROBOT_NAME = "Rizon4"
+END_EFFECTOR_FRAME = "flange"
+END_EFFECTOR_PRIM_PATH = f"{ROBOT_PRIM_PATH}/flange"
+PHYSICAL_GRIPPER_ROOT_PATH = f"{END_EFFECTOR_PRIM_PATH}/Robotiq2F140"
+LEFT_FINGER_PATH = "/World/PhysicalGripper/LeftFinger"
+RIGHT_FINGER_PATH = "/World/PhysicalGripper/RightFinger"
+GRIPPER_STEM_PATH = f"{END_EFFECTOR_PRIM_PATH}/GripperStem"
+GRIPPER_MOUNT_PLATE_PATH = f"{END_EFFECTOR_PRIM_PATH}/GripperMountPlate"
+GRIPPER_PALM_PATH = f"{END_EFFECTOR_PRIM_PATH}/GripperPalmVisual"
+GRIPPER_PALM_BODY_PATH = "/World/PhysicalGripper/PalmBody"
+GRIPPER_FIXED_JOINT_PATH = "/World/PhysicalGripper/FlangeFixedJoint"
+LEFT_SLIDE_PATH = "/World/PhysicalGripper/LeftSlide"
+RIGHT_SLIDE_PATH = "/World/PhysicalGripper/RightSlide"
+
+BATTERY_SIZE = np.array([0.10, 0.05, 0.04])
+BATTERY_MASS = 0.50
+BATTERY_CENTER_Z = BATTERY_SIZE[2] / 2.0
+BAY_BASE_TOP_Z = 0.0005
+BATTERY_BAY_POSITION = np.array([0.45, -0.25, BATTERY_CENTER_Z + BAY_BASE_TOP_Z])
+RECYCLE_POSITION = np.array([0.45, 0.25, BATTERY_CENTER_Z])
+NEW_BATTERY_POSITION = np.array([0.62, 0.00, BATTERY_CENTER_Z])
+BATTERY_BAY_CLEARANCE = 0.005
+BATTERY_BAY_WALL_THICKNESS = 0.010
+BATTERY_BAY_GUIDE_HEIGHT = 0.010
+PRE_INSERTION_CLEARANCE = 0.035
+PRE_INSERTION_MIN_BOTTOM_CLEARANCE = 0.020
+ENTRY_HOVER_BOTTOM_CLEARANCE = 0.003
+BAY_CONTACT_PATHS = [
+    "/World/BatteryBay/XMinus",
+    "/World/BatteryBay/XPlus",
+    "/World/BatteryBay/YMinusLeft",
+    "/World/BatteryBay/YMinusRight",
+    "/World/BatteryBay/YPlusLeft",
+    "/World/BatteryBay/YPlusRight",
+]
+BAY_BASE_PATH = "/World/BatteryBay/InsertionBase"
+
+# Distance from the Rizon flange to the proxy fingertip center.
+FLANGE_TO_GRIP_POINT_OFFSET = 0.20
+APPROACH_CLEARANCE = 0.15
+POSITION_TOLERANCE = 0.008
+REQUIRED_STABLE_STEPS = 12
+STATE_TIMEOUT_STEPS = 900
+GRIPPER_OPEN_APERTURE = 0.09
+GRIPPER_FAST_APERTURE = 0.060
+GRIPPER_CLOSED_APERTURE = 0.030
+FINGER_THICKNESS = 0.012
+# The collision proxy represents the lower fingertip pads, not the full visual
+# Robotiq finger.  Keeping this shorter than the 40 mm battery height lets the
+# gripper hold the upper side faces while the battery bottom seats in the bay,
+# which matches a realistic access-slot design and avoids impossible fingertip
+# penetration into the battery box.
+FINGER_LENGTH = 0.030
+FINGER_WIDTH = 0.04
+GRIPPER_COMMAND_STEPS = 90
+GRIPPER_ALIGN_STEPS = 30
+BATTERY_CLOSED_LOOP_TOLERANCE = 0.0015
+BATTERY_CLOSED_LOOP_STABLE_STEPS = 12
+BATTERY_CLOSED_LOOP_MAX_STEP = 0.003
+BATTERY_YAW_TOLERANCE = np.deg2rad(0.2)
+BATTERY_YAW_MAX_STEP = np.deg2rad(1.0)
+AXIAL_FORCE_TARGET = 5.0
+AXIAL_FORCE_TOLERANCE = 2.0
+AXIAL_FORCE_FILTER_ALPHA = 0.10
+AXIAL_FORCE_STABLE_STEPS = 5
+AXIAL_FORCE_MAX_SAFE = 30.0
+AXIAL_FREE_SPACE_MAX_DOWN_STEP = 0.00010
+AXIAL_CONTACT_MAX_DOWN_STEP = 0.000010
+AXIAL_ADMITTANCE_MAX_UP_STEP = 0.00015
+GRIPPER_BAY_CONTACT_MAX_SAFE = 1.0
+OLD_EXTRACTION_MAX_CENTER_ERROR = 0.003
+# Measured deterministic XY displacement caused by opening the physical fingers.
+# The pre-release target is biased in the opposite direction so that the battery
+# settles at the bay center after contact forces disappear.
+NEW_BATTERY_RELEASE_SHIFT = np.zeros(2)
+INSERTION_ENTRY_BIAS = np.zeros(2)
+
+# The flange local +Z points down in the world at this orientation.
+TOOL_DOWN_ORIENTATION = euler_angles_to_quat(np.array([0.0, np.pi, 0.0]))
+
+
+def tool_position_for_object(object_center: np.ndarray, clearance: float = 0.0) -> np.ndarray:
+    """Return flange position with the fingertip center at the object center."""
+    result = object_center.copy()
+    result[2] += FLANGE_TO_GRIP_POINT_OFFSET + clearance
+    return result
+
+
+def xy_perturbation_mm(values: tuple[float, float]) -> np.ndarray:
+    """Return a 3D position offset from a 2D millimeter perturbation."""
+    return np.array([values[0], values[1], 0.0], dtype=float) * 0.001
+
+
+def yaw_orientation(degrees: float) -> np.ndarray:
+    """Return a world orientation quaternion with only a yaw perturbation."""
+    return euler_angles_to_quat(np.array([0.0, 0.0, np.deg2rad(degrees)]))
+
+
+def print_regression_configuration() -> None:
+    print(
+        "Regression configuration: "
+        f"old_xy_mm={tuple(ARGS.old_battery_xy_mm)}, "
+        f"new_xy_mm={tuple(ARGS.new_battery_xy_mm)}, "
+        f"old_yaw_deg={ARGS.old_battery_yaw_deg:.3f}, "
+        f"new_yaw_deg={ARGS.new_battery_yaw_deg:.3f}, "
+        f"battery_mass={ARGS.battery_mass:.3f} kg, "
+        f"friction_scale={ARGS.friction_scale:.3f}"
+    )
+
+
+def quaternion_yaw(quaternion: np.ndarray) -> float:
+    """Return world-frame yaw from a scalar-first quaternion."""
+    w, x, y, z = quaternion
+    return float(np.arctan2(2.0 * (w * z + x * y), 1.0 - 2.0 * (y * y + z * z)))
+
+
+def battery_bay_clearance_xy(position: np.ndarray, quaternion: np.ndarray) -> tuple[float, float, float]:
+    """Return minimum XY clearance from the battery footprint to the bay guide walls.
+
+    The bay is axis-aligned.  The battery can have a small yaw error, so the
+    projected half extents are computed from the current yaw rather than using
+    only the nominal cuboid dimensions.
+    """
+    yaw = quaternion_yaw(quaternion)
+    c = abs(float(np.cos(yaw)))
+    s = abs(float(np.sin(yaw)))
+    half_x = 0.5 * BATTERY_SIZE[0]
+    half_y = 0.5 * BATTERY_SIZE[1]
+    projected_half_x = c * half_x + s * half_y
+    projected_half_y = s * half_x + c * half_y
+    inner_x = half_x + BATTERY_BAY_CLEARANCE
+    inner_y = half_y + BATTERY_BAY_CLEARANCE
+    delta = np.asarray(position[:2]) - BATTERY_BAY_POSITION[:2]
+    clearance_x = inner_x - abs(float(delta[0])) - projected_half_x
+    clearance_y = inner_y - abs(float(delta[1])) - projected_half_y
+    return min(clearance_x, clearance_y), clearance_x, clearance_y
+
+
+def quaternion_multiply(left: np.ndarray, right: np.ndarray) -> np.ndarray:
+    """Multiply scalar-first quaternions."""
+    lw, lx, ly, lz = left
+    rw, rx, ry, rz = right
+    return np.array(
+        [
+            lw * rw - lx * rx - ly * ry - lz * rz,
+            lw * rx + lx * rw + ly * rz - lz * ry,
+            lw * ry - lx * rz + ly * rw + lz * rx,
+            lw * rz + lx * ry - ly * rx + lz * rw,
+        ]
+    )
+
+
+def limited_upright_correction(quaternion: np.ndarray, max_angle: float) -> tuple[np.ndarray, float]:
+    """Return a bounded world-frame rotation that drives an object to identity orientation."""
+    normalized = np.asarray(quaternion, dtype=float) / np.linalg.norm(quaternion)
+    error = np.array([normalized[0], -normalized[1], -normalized[2], -normalized[3]])
+    if error[0] < 0.0:
+        error = -error
+    angle = 2.0 * float(np.arccos(np.clip(error[0], -1.0, 1.0)))
+    if angle < 1e-9:
+        return np.array([1.0, 0.0, 0.0, 0.0]), 0.0
+    axis_norm = float(np.linalg.norm(error[1:]))
+    if axis_norm < 1e-9:
+        return np.array([1.0, 0.0, 0.0, 0.0]), angle
+    step = min(angle, max_angle)
+    axis = error[1:] / axis_norm
+    return np.concatenate(([np.cos(step / 2.0)], axis * np.sin(step / 2.0))), angle
+
+
+def add_demo_lighting() -> None:
+    """Add bright neutral lighting focused on the gripper workspace."""
+    stage = get_current_stage()
+    dome = UsdLux.DomeLight.Define(stage, "/World/Lights/Dome")
+    dome.CreateIntensityAttr(700.0)
+    dome.CreateColorAttr(Gf.Vec3f(0.95, 0.97, 1.0))
+
+    key = UsdLux.SphereLight.Define(stage, "/World/Lights/GripperKey")
+    key.CreateIntensityAttr(35000.0)
+    key.CreateRadiusAttr(0.25)
+    key.CreateColorAttr(Gf.Vec3f(1.0, 0.96, 0.90))
+    SingleXFormPrim("/World/Lights/GripperKey").set_world_pose(
+        position=np.array([0.75, -0.15, 0.95])
+    )
+
+    fill = UsdLux.SphereLight.Define(stage, "/World/Lights/GripperFill")
+    fill.CreateIntensityAttr(18000.0)
+    fill.CreateRadiusAttr(0.20)
+    fill.CreateColorAttr(Gf.Vec3f(0.85, 0.92, 1.0))
+    SingleXFormPrim("/World/Lights/GripperFill").set_world_pose(
+        position=np.array([0.15, 0.35, 0.60])
+    )
+
+
+def add_battery_bay_guides(world: World) -> None:
+    """Build a collision-enabled bay with finger access slots and configured clearance."""
+    color = np.array([0.18, 0.22, 0.28])
+    cx, cy, _ = BATTERY_BAY_POSITION
+    wall = BATTERY_BAY_WALL_THICKNESS
+    height = BATTERY_BAY_GUIDE_HEIGHT
+    inner_x = BATTERY_SIZE[0] / 2.0 + BATTERY_BAY_CLEARANCE
+    inner_y = BATTERY_SIZE[1] / 2.0 + BATTERY_BAY_CLEARANCE
+
+    # A named physical bottom plate provides an unambiguous axial-force
+    # channel.  Its top surface is flush with z=0, matching the old ground
+    # support without changing the nominal battery pose.
+    world.scene.add(
+        FixedCuboid(
+            prim_path=BAY_BASE_PATH,
+            name="battery_bay_insertion_base",
+            position=np.array([cx, cy, BAY_BASE_TOP_Z - 0.002]),
+            scale=np.array([0.14, 0.09, 0.004]),
+            color=np.array([0.22, 0.22, 0.25]),
+        )
+    )
+
+    # End guides constrain X translation and yaw while remaining clear of the
+    # fingers, which approach the battery from the +/-Y sides.
+    for label, sign in (("XMinus", -1.0), ("XPlus", 1.0)):
+        world.scene.add(
+            FixedCuboid(
+                prim_path=f"/World/BatteryBay/{label}",
+                name=f"bay_{label.lower()}",
+                position=np.array([cx + sign * (inner_x + wall / 2.0), cy, height / 2.0]),
+                scale=np.array([wall, 2.0 * inner_y + 2.0 * wall, height]),
+                color=color,
+            )
+        )
+
+    # Split side guides leave a central 50 mm access slot for the two fingers.
+    corner_length = 0.022
+    corner_x = inner_x - corner_length / 2.0
+    for side_label, y_sign in (("YMinus", -1.0), ("YPlus", 1.0)):
+        for end_label, x_sign in (("Left", -1.0), ("Right", 1.0)):
+            label = f"{side_label}{end_label}"
+            world.scene.add(
+                FixedCuboid(
+                    prim_path=f"/World/BatteryBay/{label}",
+                    name=f"bay_{label.lower()}",
+                    position=np.array(
+                        [cx + x_sign * corner_x, cy + y_sign * (inner_y + wall / 2.0), height / 2.0]
+                    ),
+                    scale=np.array([corner_length, wall, height]),
+                    color=color,
+                )
+            )
+
+
+def set_battery_bay_collisions(enabled: bool) -> None:
+    root = get_current_stage().GetPrimAtPath("/World/BatteryBay")
+    for prim in Usd.PrimRange(root):
+        if prim.HasAPI(UsdPhysics.CollisionAPI):
+            UsdPhysics.CollisionAPI(prim).GetCollisionEnabledAttr().Set(enabled)
+
+
+def add_robotiq_visual_model(assets_root: str) -> None:
+    """Attach a physics-free Robotiq visual shell to the flange."""
+    gripper_asset = assets_root + "/Isaac/Robots/Robotiq/2F-140/2f140_instanceable.usd"
+    add_reference_to_stage(gripper_asset, PHYSICAL_GRIPPER_ROOT_PATH)
+    SingleXFormPrim(PHYSICAL_GRIPPER_ROOT_PATH).set_local_pose(
+        translation=np.zeros(3),
+        orientation=np.array([np.sqrt(0.5), 0.0, -np.sqrt(0.5), 0.0]),
+    )
+    root = get_current_stage().GetPrimAtPath(PHYSICAL_GRIPPER_ROOT_PATH)
+    for prim in Usd.PrimRange(root):
+        if prim.IsA(UsdPhysics.Joint):
+            prim.SetActive(False)
+        if prim.HasAPI(UsdPhysics.CollisionAPI):
+            prim.RemoveAPI(UsdPhysics.CollisionAPI)
+        if prim.HasAPI(UsdPhysics.RigidBodyAPI):
+            prim.RemoveAPI(UsdPhysics.RigidBodyAPI)
+        if prim.HasAPI(UsdPhysics.ArticulationRootAPI):
+            prim.RemoveAPI(UsdPhysics.ArticulationRootAPI)
+
+
+class PhysicalRobotiqGripper:
+    """Mechanically constrained parallel gripper driven by prismatic joints."""
+
+    def __init__(
+        self,
+        left_finger: DynamicCuboid,
+        right_finger: DynamicCuboid,
+        stem: VisualCuboid,
+        palm: SingleXFormPrim,
+        left_drive: UsdPhysics.DriveAPI,
+        right_drive: UsdPhysics.DriveAPI,
+    ) -> None:
+        self.left_finger = left_finger
+        self.right_finger = right_finger
+        self.stem = stem
+        self.palm = palm
+        self.left_drive = left_drive
+        self.right_drive = right_drive
+        self.aperture = GRIPPER_OPEN_APERTURE
+        self.collisions_enabled = False
+        self.max_mount_error = 0.0
+        self.max_base_mount_error = 0.0
+
+    def open_step(self) -> None:
+        self.aperture = min(
+            GRIPPER_OPEN_APERTURE,
+            self.aperture + (GRIPPER_OPEN_APERTURE - GRIPPER_CLOSED_APERTURE) / (GRIPPER_COMMAND_STEPS / 2),
+        )
+        self._write_drive_targets()
+
+    def close_step(self) -> None:
+        if self.aperture > GRIPPER_FAST_APERTURE:
+            delta = (GRIPPER_OPEN_APERTURE - GRIPPER_FAST_APERTURE) / 30.0
+        else:
+            delta = (GRIPPER_FAST_APERTURE - GRIPPER_CLOSED_APERTURE) / 60.0
+        self.aperture = max(
+            GRIPPER_CLOSED_APERTURE,
+            self.aperture - delta,
+        )
+        self._write_drive_targets()
+
+    def _write_drive_targets(self) -> None:
+        center_offset = self.aperture / 2.0 + FINGER_THICKNESS / 2.0
+        self.left_drive.GetTargetPositionAttr().Set(center_offset)
+        self.right_drive.GetTargetPositionAttr().Set(-center_offset)
+
+    def set_collisions_enabled(self, enabled: bool) -> None:
+        for finger_path in (LEFT_FINGER_PATH, RIGHT_FINGER_PATH):
+            root = get_current_stage().GetPrimAtPath(finger_path)
+            for prim in Usd.PrimRange(root):
+                if prim.HasAPI(UsdPhysics.CollisionAPI):
+                    UsdPhysics.CollisionAPI(prim).GetCollisionEnabledAttr().Set(enabled)
+        self.collisions_enabled = enabled
+
+    @staticmethod
+    def get_tool_center() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        flange_position, flange_orientation = get_world_pose(END_EFFECTOR_PRIM_PATH)
+        rotation = quats_to_rot_matrices(flange_orientation)
+        tool_center = flange_position + rotation @ np.array([0.0, 0.0, FLANGE_TO_GRIP_POINT_OFFSET])
+        return tool_center, flange_orientation, rotation
+
+    def sync_to_flange(self) -> None:
+        tool_center, _, rotation = self.get_tool_center()
+        flange_position, _ = get_world_pose(END_EFFECTOR_PRIM_PATH)
+        expected_palm = flange_position + rotation @ np.array([0.0, 0.0, 0.165])
+        palm_position, _ = self.palm.get_world_pose()
+        self.max_base_mount_error = max(
+            self.max_base_mount_error, float(np.linalg.norm(palm_position - expected_palm))
+        )
+        left_position, _ = self.left_finger.get_world_pose()
+        right_position, _ = self.right_finger.get_world_pose()
+        self.max_mount_error = max(
+            self.max_mount_error,
+            float(np.linalg.norm((left_position + right_position) / 2.0 - tool_center)),
+        )
+
+    def print_fingertip_diagnostics(self, label: str, battery: DynamicCuboid) -> None:
+        battery_position, _ = battery.get_world_pose()
+        left_position, _ = self.left_finger.get_world_pose()
+        right_position, _ = self.right_finger.get_world_pose()
+        separation = float(np.linalg.norm(left_position - right_position))
+        print(
+            f"  {label}: left={np.round(left_position, 4)}, "
+            f"right={np.round(right_position, 4)}, battery={np.round(battery_position, 4)}, "
+            f"tip separation={separation * 1000.0:.1f} mm"
+        )
+
+
+class BatterySwapController:
+    """Deterministic old-battery removal and new-battery insertion state machine."""
+
+    def __init__(
+        self,
+        robot: Robot,
+        gripper: PhysicalRobotiqGripper,
+        old_battery: DynamicCuboid,
+        new_battery: DynamicCuboid,
+        old_bay_contact_view: RigidContactView,
+        bay_contact_view: RigidContactView,
+        gripper_bay_contact_view: RigidContactView,
+    ) -> None:
+        self.robot = robot
+        self.gripper = gripper
+        self.old_battery = old_battery
+        self.new_battery = new_battery
+        self.old_bay_contact_view = old_bay_contact_view
+        self.bay_contact_view = bay_contact_view
+        self.gripper_bay_contact_view = gripper_bay_contact_view
+        self.max_old_extraction_lateral_force = 0.0
+        self.max_lateral_bay_force = 0.0
+        self.max_axial_bay_force = 0.0
+        self.max_gripper_bay_force = 0.0
+        self.gripper_bay_contact_steps = 0
+        self.min_old_extraction_clearance = float("inf")
+        self.min_new_insertion_clearance = float("inf")
+        self.lateral_contact_steps = 0
+        self.filtered_axial_force = 0.0
+        self.axial_trace_rows: list[dict[str, float | int | bool]] = []
+        self.last_insert_battery_z: float | None = None
+        solver_config = load_supported_lula_kinematics_solver_config(LULA_ROBOT_NAME)
+        if solver_config is None:
+            raise RuntimeError(f"Isaac Sim has no Lula kinematics configuration for {LULA_ROBOT_NAME}")
+
+        lula_solver = LulaKinematicsSolver(**solver_config)
+        self.ik = ArticulationKinematicsSolver(robot, lula_solver, END_EFFECTOR_FRAME)
+        self.controller = robot.get_articulation_controller()
+
+        self.targets = {
+            "approach_old": tool_position_for_object(BATTERY_BAY_POSITION, APPROACH_CLEARANCE),
+            "descend_old": tool_position_for_object(BATTERY_BAY_POSITION),
+            "lift_old": tool_position_for_object(BATTERY_BAY_POSITION, APPROACH_CLEARANCE),
+            "transfer_old": tool_position_for_object(RECYCLE_POSITION, APPROACH_CLEARANCE),
+            "descend_recycle": tool_position_for_object(RECYCLE_POSITION, 0.002),
+            "retreat_recycle": tool_position_for_object(RECYCLE_POSITION, APPROACH_CLEARANCE),
+            "approach_new": tool_position_for_object(NEW_BATTERY_POSITION, APPROACH_CLEARANCE),
+            "descend_new": tool_position_for_object(NEW_BATTERY_POSITION),
+            "lift_new": tool_position_for_object(NEW_BATTERY_POSITION, APPROACH_CLEARANCE),
+            "transfer_new": tool_position_for_object(BATTERY_BAY_POSITION, APPROACH_CLEARANCE),
+            "descend_bay": tool_position_for_object(BATTERY_BAY_POSITION, PRE_INSERTION_CLEARANCE),
+            "retreat_bay": tool_position_for_object(BATTERY_BAY_POSITION, APPROACH_CLEARANCE),
+        }
+        self.MOTION_STATES = set(self.targets)
+        self.sequence = [
+            "approach_old",
+            "descend_old",
+            "align_old",
+            "close_old",
+            "extract_old",
+            "lift_old",
+            "transfer_old",
+            "correct_old_recycle",
+            "descend_recycle",
+            "open_old",
+            "retreat_recycle",
+            "approach_new",
+            "descend_new",
+            "align_new",
+            "close_new",
+            "lift_new",
+            "transfer_new",
+            "descend_bay",
+            "correct_new",
+            "pre_entry_align_new",
+            "force_insert_new",
+            "open_new",
+            "retreat_bay",
+            "done",
+        ]
+        self.index = 0
+        self.steps_in_state = 0
+        self.stable_steps = 0
+        self.ik_failures = 0
+        self.failed = False
+        self.failure_reason = ""
+        self.grasp_offset = np.zeros(3)
+        print(f"STATE -> {self.state}")
+
+    def _active_battery(self) -> DynamicCuboid:
+        return self.old_battery if self.state.endswith("old") or self.state in {
+            "extract_old", "lift_old", "transfer_old", "descend_recycle", "correct_old_recycle", "open_old"
+        } else self.new_battery
+
+    def _pick_position(self) -> np.ndarray:
+        return BATTERY_BAY_POSITION if "old" in self.state else NEW_BATTERY_POSITION
+
+    @property
+    def state(self) -> str:
+        return self.sequence[self.index]
+
+    @property
+    def done(self) -> bool:
+        return self.state == "done"
+
+    def _advance(self) -> None:
+        self.index += 1
+        self.steps_in_state = 0
+        self.stable_steps = 0
+        if self.state == "approach_new":
+            self.bay_contact_view.initialize()
+            print("  new-battery contact view initialized for constrained insertion")
+        if self.state == "extract_old":
+            self.lateral_contact_steps = 0
+        if self.state == "force_insert_new":
+            self.filtered_axial_force = 0.0
+            self.lateral_contact_steps = 0
+            self.last_insert_battery_z = None
+        print(f"STATE -> {self.state}")
+
+    def _fail(self, reason: str) -> None:
+        self.failed = True
+        self.failure_reason = reason
+        carb.log_error(reason)
+
+    def write_axial_trace(self, path: Path) -> None:
+        if not self.axial_trace_rows:
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fieldnames = list(self.axial_trace_rows[0].keys())
+        with path.open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(self.axial_trace_rows)
+
+    def _append_axial_trace(
+        self,
+        *,
+        raw_axial_force: float,
+        lateral_force: float,
+        battery_position: np.ndarray,
+        battery_orientation: np.ndarray,
+        battery_bottom: float,
+        clearance: float,
+        clearance_x: float,
+        clearance_y: float,
+        target_flange_z: float,
+        force_error: float,
+        contact_phase: bool,
+        in_force_band: bool,
+        stable_steps_before_update: int,
+    ) -> None:
+        if ARGS.trace_axial_force is None:
+            return
+        z_velocity = 0.0
+        if self.last_insert_battery_z is not None:
+            z_velocity = (float(battery_position[2]) - self.last_insert_battery_z) * 60.0
+        self.last_insert_battery_z = float(battery_position[2])
+        xy_error = float(np.linalg.norm(BATTERY_BAY_POSITION[:2] - battery_position[:2]))
+        _, angle_error = limited_upright_correction(battery_orientation, 0.0)
+        self.axial_trace_rows.append(
+            {
+                "force_insert_step": self.steps_in_state,
+                "battery_z_m": float(battery_position[2]),
+                "battery_bottom_m": float(battery_bottom),
+                "bottom_clearance_to_guide_mm": float((battery_bottom - BATTERY_BAY_GUIDE_HEIGHT) * 1000.0),
+                "target_flange_z_m": float(target_flange_z),
+                "battery_z_velocity_m_s": z_velocity,
+                "raw_axial_force_n": float(raw_axial_force),
+                "filtered_axial_force_n": float(self.filtered_axial_force),
+                "force_error_n": float(force_error),
+                "lateral_force_n": float(lateral_force),
+                "xy_error_mm": xy_error * 1000.0,
+                "angle_error_deg": float(np.rad2deg(angle_error)),
+                "yaw_deg": float(np.rad2deg(quaternion_yaw(battery_orientation))),
+                "clearance_mm": float(clearance * 1000.0),
+                "clearance_x_mm": float(clearance_x * 1000.0),
+                "clearance_y_mm": float(clearance_y * 1000.0),
+                "contact_phase": contact_phase,
+                "in_force_band": in_force_band,
+                "stable_steps_before_update": stable_steps_before_update,
+                "max_axial_force_so_far_n": float(self.max_axial_bay_force),
+            }
+        )
+
+    def _check_gripper_bay_contact(self) -> None:
+        if self.state not in {
+            "descend_old",
+            "align_old",
+            "close_old",
+            "extract_old",
+            "descend_bay",
+            "correct_new",
+            "force_insert_new",
+            "open_new",
+            "retreat_bay",
+        }:
+            self.gripper_bay_contact_steps = 0
+            return
+        force_matrix = np.asarray(
+            self.gripper_bay_contact_view.get_contact_force_matrix(dt=1.0 / 60.0), dtype=float
+        ).reshape(-1, 3)
+        contact_force = float(np.linalg.norm(force_matrix, axis=1).sum())
+        self.max_gripper_bay_force = max(self.max_gripper_bay_force, contact_force)
+        self.gripper_bay_contact_steps = (
+            self.gripper_bay_contact_steps + 1
+            if contact_force > GRIPPER_BAY_CONTACT_MAX_SAFE
+            else 0
+        )
+        if self.gripper_bay_contact_steps >= 3:
+            self._fail(f"Unsafe gripper-bay contact: {contact_force:.2f} N")
+
+    def step(self) -> None:
+        if self.done or self.failed:
+            return
+
+        self.steps_in_state += 1
+        if self.steps_in_state > STATE_TIMEOUT_STEPS:
+            self._fail(f"State '{self.state}' timed out after {STATE_TIMEOUT_STEPS} steps")
+            return
+        self._check_gripper_bay_contact()
+        if self.failed:
+            return
+
+        if self.state in {"align_old", "align_new"}:
+            self.gripper.set_collisions_enabled(False)
+            self.gripper.open_step()
+            if self.steps_in_state >= GRIPPER_ALIGN_STEPS:
+                battery = self._active_battery()
+                battery_position, _ = battery.get_world_pose()
+                pregrasp_error = float(np.linalg.norm(battery_position[:2] - self._pick_position()[:2]))
+                if pregrasp_error > 0.005:
+                    self._fail(f"Pre-grasp centering failed: battery shifted {pregrasp_error * 1000.0:.2f} mm")
+                    return
+                self.gripper.set_collisions_enabled(True)
+                print(f"  pre-grasp battery centering error={pregrasp_error * 1000.0:.2f} mm")
+                self._advance()
+            return
+
+        if self.state in {"close_old", "close_new"}:
+            battery = self._active_battery()
+            if self.steps_in_state == 1:
+                self.gripper.print_fingertip_diagnostics("before close", battery)
+            self.gripper.close_step()
+            if self.steps_in_state >= GRIPPER_COMMAND_STEPS:
+                self.gripper.print_fingertip_diagnostics("after close", battery)
+                print(f"  physical finger aperture={self.gripper.aperture * 1000.0:.1f} mm")
+                battery_position, _ = battery.get_world_pose()
+                tool_center, _, _ = self.gripper.get_tool_center()
+                self.grasp_offset = battery_position - tool_center
+                lateral_offset = float(np.linalg.norm(self.grasp_offset[:2]))
+                if lateral_offset > 0.015:
+                    self._fail(f"Grasp is off-center by {lateral_offset * 1000.0:.2f} mm")
+                    return
+                compensation = np.array([self.grasp_offset[0], self.grasp_offset[1], 0.0])
+                if self.state == "close_old":
+                    self.targets["transfer_old"] -= compensation
+                    self.targets["descend_recycle"] -= compensation
+                else:
+                    self.targets["transfer_new"] -= compensation
+                    self.targets["descend_bay"] -= compensation
+                print(
+                    f"  measured grasp offset={np.round(self.grasp_offset * 1000.0, 2)} mm; "
+                    "placement target compensated"
+                )
+                self._advance()
+            return
+
+        if self.state in {"open_old", "open_new"}:
+            if self.state == "open_new" and self.steps_in_state == 1:
+                # After axial force has stabilized, the battery is seated in the
+                # bay.  The proxy fingers are disabled during release so their
+                # simplified cuboid geometry does not push the seated battery or
+                # the bay walls while opening; real hardware would retract
+                # through the designed access slots.
+                self.gripper.set_collisions_enabled(False)
+            self.gripper.open_step()
+            if self.steps_in_state >= GRIPPER_COMMAND_STEPS // 2:
+                self._advance()
+            return
+
+        if self.state == "extract_old":
+            battery_position, battery_orientation = self.old_battery.get_world_pose()
+            force_matrix = np.asarray(
+                self.old_bay_contact_view.get_contact_force_matrix(dt=1.0 / 60.0), dtype=float
+            ).reshape(-1, 3)
+            guide_force_xy = force_matrix[3:, :2].sum(axis=0)
+            lateral_force = float(np.linalg.norm(guide_force_xy))
+            self.max_old_extraction_lateral_force = max(
+                self.max_old_extraction_lateral_force, lateral_force
+            )
+            self.lateral_contact_steps = self.lateral_contact_steps + 1 if lateral_force > 5.0 else 0
+            if self.lateral_contact_steps >= 3:
+                self._fail(f"Unsafe sustained side contact during old-battery extraction: {lateral_force:.2f} N")
+                return
+
+            battery_bottom = battery_position[2] - BATTERY_CENTER_Z
+            battery_center_error = float(np.linalg.norm(battery_position[:2] - BATTERY_BAY_POSITION[:2]))
+            if (
+                battery_bottom <= BATTERY_BAY_GUIDE_HEIGHT + 0.001
+                and battery_center_error > OLD_EXTRACTION_MAX_CENTER_ERROR
+            ):
+                self._fail(
+                    "Old battery deviated from bay centerline during guided extraction: "
+                    f"{battery_center_error * 1000.0:.2f} mm"
+                )
+                return
+            if battery_bottom <= BATTERY_BAY_GUIDE_HEIGHT + 0.001:
+                clearance, clearance_x, clearance_y = battery_bay_clearance_xy(
+                    battery_position, battery_orientation
+                )
+                self.min_old_extraction_clearance = min(
+                    self.min_old_extraction_clearance, clearance
+                )
+            if battery_bottom >= BATTERY_BAY_GUIDE_HEIGHT + 0.001:
+                print(
+                    f"  constrained extraction clear; lateral peak="
+                    f"{self.max_old_extraction_lateral_force:.2f} N, "
+                    f"min clearance={self.min_old_extraction_clearance * 1000.0:.2f} mm, "
+                    f"z={battery_position[2]:.5f} m"
+                )
+                self._advance()
+                return
+
+            flange_position, flange_orientation = get_world_pose(END_EFFECTOR_PRIM_PATH)
+            target = flange_position.copy()
+            if lateral_force > 1.0:
+                target[:2] += 0.0001 * guide_force_xy / lateral_force
+                target[2] += 0.00003
+            else:
+                xy_error = BATTERY_BAY_POSITION[:2] - battery_position[:2]
+                xy_norm = float(np.linalg.norm(xy_error))
+                if xy_norm > 0.00012:
+                    xy_error *= 0.00012 / xy_norm
+                target[:2] += xy_error
+                target[2] += 0.00010
+            if self.steps_in_state % 60 == 0:
+                print(
+                    f"  constrained extraction: lateral={lateral_force:.2f} N, "
+                    f"battery z={battery_position[2]:.5f} m"
+                )
+            upright_delta, _ = limited_upright_correction(
+                battery_orientation, 0.50 * BATTERY_YAW_MAX_STEP
+            )
+            target_orientation = quaternion_multiply(upright_delta, flange_orientation)
+            action, success = self.ik.compute_inverse_kinematics(
+                target_position=target,
+                target_orientation=target_orientation,
+                position_tolerance=0.00005,
+                orientation_tolerance=0.002,
+            )
+            if not success or action.joint_positions is None:
+                self.ik_failures += 1
+                if self.ik_failures > 120:
+                    self._fail("IK repeatedly failed during constrained old-battery extraction")
+                return
+            self.ik_failures = 0
+            current = self.robot.get_joint_positions()
+            action.joint_positions = current + np.clip(action.joint_positions - current, -0.0010, 0.0010)
+            self.controller.apply_action(action)
+            return
+
+        if self.state == "correct_old_recycle":
+            battery_position, battery_orientation = self.old_battery.get_world_pose()
+            position_error = RECYCLE_POSITION[:2] - battery_position[:2]
+            xy_error = float(np.linalg.norm(position_error))
+            upright_delta, angle_error = limited_upright_correction(
+                battery_orientation, BATTERY_YAW_MAX_STEP
+            )
+            self.stable_steps = (
+                self.stable_steps + 1
+                if xy_error <= BATTERY_CLOSED_LOOP_TOLERANCE
+                and angle_error <= BATTERY_YAW_TOLERANCE
+                else 0
+            )
+            if self.steps_in_state % 60 == 0:
+                print(
+                    f"  old recycle correction: xy={xy_error * 1000.0:.2f} mm, "
+                    f"3D angle={np.rad2deg(angle_error):.2f} deg, z={battery_position[2]:.5f} m"
+                )
+            if self.stable_steps >= BATTERY_CLOSED_LOOP_STABLE_STEPS:
+                print(
+                    f"  old battery recycle alignment: xy={xy_error * 1000.0:.2f} mm, "
+                    f"3D angle={np.rad2deg(angle_error):.2f} deg"
+                )
+                self._advance()
+                return
+            flange_position, flange_orientation = get_world_pose(END_EFFECTOR_PRIM_PATH)
+            position_norm = float(np.linalg.norm(position_error))
+            if position_norm > 0.0005:
+                position_error *= 0.0005 / position_norm
+            target = flange_position.copy()
+            target[:2] += position_error
+            target_orientation = quaternion_multiply(upright_delta, flange_orientation)
+            action, success = self.ik.compute_inverse_kinematics(
+                target_position=target,
+                target_orientation=target_orientation,
+                position_tolerance=0.00005,
+                orientation_tolerance=0.002,
+            )
+            if not success or action.joint_positions is None:
+                self.ik_failures += 1
+                if self.ik_failures > 120:
+                    self._fail("IK repeatedly failed during old-battery recycle alignment")
+                return
+            self.ik_failures = 0
+            current = self.robot.get_joint_positions()
+            action.joint_positions = current + np.clip(action.joint_positions - current, -0.003, 0.003)
+            self.controller.apply_action(action)
+            return
+
+        if self.state == "correct_new":
+            # Correct the carried battery itself immediately before release.  The
+            # one-shot grasp-offset compensation above cannot observe relative
+            # slip accumulated during transfer and descent.
+            battery_position, battery_orientation = self.new_battery.get_world_pose()
+            battery_yaw = quaternion_yaw(battery_orientation)
+            upright_delta, battery_angle_error = limited_upright_correction(
+                battery_orientation, BATTERY_YAW_MAX_STEP
+            )
+            pre_release_target = (
+                BATTERY_BAY_POSITION[:2] + INSERTION_ENTRY_BIAS - NEW_BATTERY_RELEASE_SHIFT
+            )
+            battery_error = pre_release_target - battery_position[:2]
+            battery_xy_error = float(np.linalg.norm(battery_error))
+            force_matrix = np.asarray(
+                self.bay_contact_view.get_contact_force_matrix(dt=1.0 / 60.0), dtype=float
+            ).reshape(-1, 3)
+            guide_force_xy = force_matrix[3:, :2].sum(axis=0)
+            lateral_force = float(np.linalg.norm(guide_force_xy))
+            self.max_lateral_bay_force = max(self.max_lateral_bay_force, lateral_force)
+            self.lateral_contact_steps = self.lateral_contact_steps + 1 if lateral_force > 5.0 else 0
+            if self.lateral_contact_steps >= 3:
+                self._fail(
+                    f"Unsafe sustained side contact during insertion alignment: {lateral_force:.2f} N"
+                )
+                return
+            self.stable_steps = (
+                self.stable_steps + 1
+                if battery_xy_error <= BATTERY_CLOSED_LOOP_TOLERANCE
+                and battery_angle_error <= BATTERY_YAW_TOLERANCE
+                and battery_position[2] - BATTERY_CENTER_Z
+                >= BATTERY_BAY_GUIDE_HEIGHT + PRE_INSERTION_MIN_BOTTOM_CLEARANCE
+                else 0
+            )
+            if self.stable_steps >= BATTERY_CLOSED_LOOP_STABLE_STEPS:
+                print(
+                    "  pre-insertion battery closed-loop error="
+                    f"{battery_xy_error * 1000.0:.2f} mm; "
+                    f"3D angle={np.rad2deg(battery_angle_error):.2f} deg; "
+                    f"yaw={np.rad2deg(battery_yaw):.2f} deg; "
+                    f"bottom clearance above guide="
+                    f"{(battery_position[2] - BATTERY_CENTER_Z - BATTERY_BAY_GUIDE_HEIGHT) * 1000.0:.2f} mm; "
+                    f"release-bias target={np.round(pre_release_target, 5)}"
+                )
+                self._advance()
+                return
+
+            flange_position, flange_orientation = get_world_pose(END_EFFECTOR_PRIM_PATH)
+            correction_norm = float(np.linalg.norm(battery_error))
+            if correction_norm > BATTERY_CLOSED_LOOP_MAX_STEP:
+                battery_error *= BATTERY_CLOSED_LOOP_MAX_STEP / correction_norm
+            correction_target = flange_position.copy()
+            if lateral_force > 1.0:
+                # Force is reported on the battery and already points away
+                # from the contacting wall: follow it to unload contact.
+                correction_target[:2] += 0.0005 * guide_force_xy / lateral_force
+                if self.steps_in_state % 30 == 0:
+                    print(
+                        f"  side contact {lateral_force:.2f} N; geometric XY correction suspended, unloading"
+                    )
+            else:
+                correction_target[:2] += battery_error
+            correction_orientation = quaternion_multiply(upright_delta, flange_orientation)
+            action, success = self.ik.compute_inverse_kinematics(
+                target_position=correction_target,
+                target_orientation=correction_orientation,
+                position_tolerance=0.0001,
+                orientation_tolerance=0.002,
+            )
+            if not success or action.joint_positions is None:
+                self.ik_failures += 1
+                if self.ik_failures > 120:
+                    self._fail("Numerical IK repeatedly failed during battery closed-loop correction")
+                return
+            self.ik_failures = 0
+            current_joints = self.robot.get_joint_positions()
+            action.joint_positions = current_joints + np.clip(
+                action.joint_positions - current_joints, -0.006, 0.006
+            )
+            self.controller.apply_action(action)
+            return
+
+        if self.state == "pre_entry_align_new":
+            # Move the carried new battery to a fixed hover just above the guide
+            # mouth, then close the loop on battery XY and attitude before any
+            # part of the battery enters the close-fit bay.  This prevents the
+            # visually/physically invalid behavior of inserting first and then
+            # correcting pose inside the box.
+            battery_position, battery_orientation = self.new_battery.get_world_pose()
+            target_battery_center = BATTERY_BAY_POSITION.copy()
+            target_battery_center[2] = (
+                BATTERY_CENTER_Z
+                + BATTERY_BAY_GUIDE_HEIGHT
+                + ENTRY_HOVER_BOTTOM_CLEARANCE
+            )
+            battery_error = target_battery_center - battery_position
+            battery_xy_error = float(np.linalg.norm(battery_error[:2]))
+            battery_z_error = float(battery_error[2])
+            upright_delta, battery_angle_error = limited_upright_correction(
+                battery_orientation, BATTERY_YAW_MAX_STEP
+            )
+            battery_bottom = battery_position[2] - BATTERY_CENTER_Z
+            bottom_clearance = battery_bottom - BATTERY_BAY_GUIDE_HEIGHT
+            force_matrix = np.asarray(
+                self.bay_contact_view.get_contact_force_matrix(dt=1.0 / 60.0), dtype=float
+            ).reshape(-1, 3)
+            guide_force_xy = force_matrix[3:, :2].sum(axis=0)
+            lateral_force = float(np.linalg.norm(guide_force_xy))
+            self.max_lateral_bay_force = max(self.max_lateral_bay_force, lateral_force)
+            if lateral_force > 1.0:
+                self._fail(
+                    "New battery touched guide wall before entry alignment completed: "
+                    f"{lateral_force:.2f} N"
+                )
+                return
+            if battery_bottom <= BATTERY_BAY_GUIDE_HEIGHT:
+                self._fail(
+                    "New battery entered the guide before pre-entry alignment completed"
+                )
+                return
+            self.stable_steps = (
+                self.stable_steps + 1
+                if battery_xy_error <= 0.0005
+                and abs(battery_z_error) <= 0.0005
+                and battery_angle_error <= BATTERY_YAW_TOLERANCE
+                else 0
+            )
+            if self.steps_in_state % 30 == 0 or self.stable_steps == 1:
+                clearance, clearance_x, clearance_y = battery_bay_clearance_xy(
+                    battery_position, battery_orientation
+                )
+                print(
+                    "  pre-entry hover alignment: "
+                    f"xy={battery_xy_error * 1000.0:.2f} mm, "
+                    f"z_err={battery_z_error * 1000.0:.2f} mm, "
+                    f"bottom_clearance={bottom_clearance * 1000.0:.2f} mm, "
+                    f"clearance={clearance * 1000.0:.2f} mm "
+                    f"(x={clearance_x * 1000.0:.2f}, y={clearance_y * 1000.0:.2f}), "
+                    f"angle={np.rad2deg(battery_angle_error):.2f} deg"
+                )
+            if self.stable_steps >= BATTERY_CLOSED_LOOP_STABLE_STEPS:
+                print(
+                    "  pre-entry alignment locked above guide: "
+                    f"xy={battery_xy_error * 1000.0:.2f} mm, "
+                    f"bottom_clearance={bottom_clearance * 1000.0:.2f} mm, "
+                    f"3D angle={np.rad2deg(battery_angle_error):.2f} deg"
+                )
+                self._advance()
+                return
+
+            flange_position, flange_orientation = get_world_pose(END_EFFECTOR_PRIM_PATH)
+            correction = battery_error.copy()
+            xy_norm = float(np.linalg.norm(correction[:2]))
+            if xy_norm > 0.0010:
+                correction[:2] *= 0.0010 / xy_norm
+            correction[2] = float(np.clip(correction[2], -0.00035, 0.00035))
+            correction_target = flange_position + correction
+            correction_orientation = quaternion_multiply(upright_delta, flange_orientation)
+            action, success = self.ik.compute_inverse_kinematics(
+                target_position=correction_target,
+                target_orientation=correction_orientation,
+                position_tolerance=0.00005,
+                orientation_tolerance=0.002,
+            )
+            if not success or action.joint_positions is None:
+                self.ik_failures += 1
+                if self.ik_failures > 120:
+                    self._fail("IK repeatedly failed during pre-entry alignment")
+                return
+            self.ik_failures = 0
+            current_joints = self.robot.get_joint_positions()
+            action.joint_positions = current_joints + np.clip(
+                action.joint_positions - current_joints, -0.004, 0.004
+            )
+            self.controller.apply_action(action)
+            return
+
+        if self.state == "force_insert_new":
+            force_matrix = np.asarray(
+                self.bay_contact_view.get_contact_force_matrix(dt=1.0 / 60.0), dtype=float
+            ).reshape(-1, 3)
+            raw_axial_force = float(abs(force_matrix[0, 2]))
+            guide_force_xy = force_matrix[3:, :2].sum(axis=0)
+            lateral_force = float(np.linalg.norm(guide_force_xy))
+            self.max_axial_bay_force = max(self.max_axial_bay_force, raw_axial_force)
+            self.max_lateral_bay_force = max(self.max_lateral_bay_force, lateral_force)
+            self.filtered_axial_force += AXIAL_FORCE_FILTER_ALPHA * (
+                raw_axial_force - self.filtered_axial_force
+            )
+
+            self.lateral_contact_steps = self.lateral_contact_steps + 1 if lateral_force > 5.0 else 0
+            if self.lateral_contact_steps >= 3:
+                self._fail(f"Unsafe sustained side contact during force insertion: {lateral_force:.2f} N")
+                return
+            if raw_axial_force > AXIAL_FORCE_MAX_SAFE:
+                self._fail(f"Unsafe axial insertion force: {raw_axial_force:.2f} N")
+                return
+
+            battery_position, battery_orientation = self.new_battery.get_world_pose()
+            battery_bottom = battery_position[2] - BATTERY_CENTER_Z
+            clearance, clearance_x, clearance_y = battery_bay_clearance_xy(
+                battery_position, battery_orientation
+            )
+            if battery_bottom <= BATTERY_BAY_GUIDE_HEIGHT + 0.001:
+                self.min_new_insertion_clearance = min(self.min_new_insertion_clearance, clearance)
+                if clearance < 0.0008 and lateral_force > 0.2:
+                    self._fail(
+                        "New battery side clearance collapsed during insertion: "
+                        f"{clearance * 1000.0:.2f} mm, lateral={lateral_force:.2f} N"
+                    )
+                    return
+            in_force_band = (
+                abs(self.filtered_axial_force - AXIAL_FORCE_TARGET) <= AXIAL_FORCE_TOLERANCE
+                and self.max_axial_bay_force > 0.5
+                and battery_position[2] <= BATTERY_BAY_POSITION[2] + 0.0020
+                and lateral_force <= 1.0
+            )
+            stable_steps_before_update = self.stable_steps
+            self.stable_steps = self.stable_steps + 1 if in_force_band else 0
+            if self.steps_in_state % 30 == 0 or self.stable_steps == 1:
+                print(
+                    f"  hybrid insertion: Fz raw={raw_axial_force:.2f} N, "
+                    f"filtered={self.filtered_axial_force:.2f} N, "
+                    f"lateral={lateral_force:.2f} N, z={battery_position[2]:.5f} m, "
+                    f"xy={np.round(battery_position[:2], 5)}, "
+                    f"clearance={clearance * 1000.0:.2f} mm "
+                    f"(x={clearance_x * 1000.0:.2f}, y={clearance_y * 1000.0:.2f}), "
+                    f"yaw={np.rad2deg(quaternion_yaw(battery_orientation)):.2f} deg"
+                )
+            flange_position, flange_orientation = get_world_pose(END_EFFECTOR_PRIM_PATH)
+            correction_target = flange_position.copy()
+            force_error = AXIAL_FORCE_TARGET - self.filtered_axial_force
+            contact_phase = (
+                raw_axial_force > 0.5
+                or battery_bottom <= BATTERY_BAY_GUIDE_HEIGHT + 0.006
+                or battery_position[2] <= BATTERY_BAY_POSITION[2] + 0.003
+            )
+            if self.stable_steps >= AXIAL_FORCE_STABLE_STEPS:
+                self._append_axial_trace(
+                    raw_axial_force=raw_axial_force,
+                    lateral_force=lateral_force,
+                    battery_position=battery_position,
+                    battery_orientation=battery_orientation,
+                    battery_bottom=battery_bottom,
+                    clearance=clearance,
+                    clearance_x=clearance_x,
+                    clearance_y=clearance_y,
+                    target_flange_z=correction_target[2],
+                    force_error=force_error,
+                    contact_phase=contact_phase,
+                    in_force_band=in_force_band,
+                    stable_steps_before_update=stable_steps_before_update,
+                )
+                print(
+                    f"  axial force stabilized at {self.filtered_axial_force:.2f} N "
+                    f"for {AXIAL_FORCE_STABLE_STEPS} steps"
+                )
+                self._advance()
+                return
+
+            upright_delta, _ = limited_upright_correction(
+                battery_orientation, 0.35 * BATTERY_YAW_MAX_STEP
+            )
+            correction_orientation = quaternion_multiply(upright_delta, flange_orientation)
+            if lateral_force > 1.0:
+                # Hybrid selection: suspend axial insertion and unload in the
+                # measured lateral-force direction instead of chasing XY pose.
+                correction_target[:2] += 0.0001 * guide_force_xy / lateral_force
+                correction_target[2] += 0.00005
+            else:
+                # Hybrid selection matrix used in this simplified controller:
+                # XY and yaw remain position-controlled while Z is governed by
+                # the force/admittance loop.  This models the desired real
+                # insertion behavior better than letting the battery drift until
+                # it contacts a guide wall.
+                battery_error = (
+                    BATTERY_BAY_POSITION[:2] + INSERTION_ENTRY_BIAS - battery_position[:2]
+                )
+                error_norm = float(np.linalg.norm(battery_error))
+                xy_step = 0.00080 if battery_bottom > BATTERY_BAY_GUIDE_HEIGHT else 0.00025
+                if error_norm > xy_step:
+                    battery_error *= xy_step / error_norm
+                correction_target[:2] += battery_error
+                if force_error >= 0.0:
+                    max_down_step = (
+                        AXIAL_CONTACT_MAX_DOWN_STEP
+                        if contact_phase
+                        else AXIAL_FREE_SPACE_MAX_DOWN_STEP
+                    )
+                    correction_target[2] -= min(
+                        max_down_step, 0.00005 * force_error
+                    )
+                else:
+                    correction_target[2] += min(
+                        AXIAL_ADMITTANCE_MAX_UP_STEP, -0.00002 * force_error
+                    )
+            self._append_axial_trace(
+                raw_axial_force=raw_axial_force,
+                lateral_force=lateral_force,
+                battery_position=battery_position,
+                battery_orientation=battery_orientation,
+                battery_bottom=battery_bottom,
+                clearance=clearance,
+                clearance_x=clearance_x,
+                clearance_y=clearance_y,
+                target_flange_z=correction_target[2],
+                force_error=force_error,
+                contact_phase=contact_phase,
+                in_force_band=in_force_band,
+                stable_steps_before_update=stable_steps_before_update,
+            )
+            action, success = self.ik.compute_inverse_kinematics(
+                target_position=correction_target,
+                target_orientation=correction_orientation,
+                position_tolerance=0.00005,
+                orientation_tolerance=0.002,
+            )
+            if not success or action.joint_positions is None:
+                self.ik_failures += 1
+                if self.ik_failures > 120:
+                    self._fail("IK repeatedly failed during hybrid force insertion")
+                return
+            current = self.robot.get_joint_positions()
+            action.joint_positions = current + np.clip(action.joint_positions - current, -0.0015, 0.0015)
+            self.controller.apply_action(action)
+            return
+
+        if self.state not in self.MOTION_STATES:
+            self._fail(f"Unknown controller state: {self.state}")
+            return
+
+        target = self.targets[self.state]
+        action, success = self.ik.compute_inverse_kinematics(
+            target_position=target,
+            target_orientation=TOOL_DOWN_ORIENTATION,
+            position_tolerance=POSITION_TOLERANCE / 2.0,
+            orientation_tolerance=0.05,
+        )
+        if not success:
+            self.ik_failures += 1
+            if self.ik_failures > 120:
+                self._fail(f"Numerical IK repeatedly failed in state '{self.state}'")
+            return
+
+        if action.joint_positions is None or not np.all(np.isfinite(action.joint_positions)):
+            self._fail(f"Numerical IK returned a non-finite action in state '{self.state}'")
+            return
+
+        self.ik_failures = 0
+        current_joints = self.robot.get_joint_positions()
+        action.joint_positions = current_joints + np.clip(
+            action.joint_positions - current_joints, -0.012, 0.012
+        )
+        self.controller.apply_action(action)
+
+        current_position, _ = self.ik.compute_end_effector_pose(position_only=True)
+        error = float(np.linalg.norm(current_position - target))
+        self.stable_steps = self.stable_steps + 1 if error <= POSITION_TOLERANCE else 0
+        if self.stable_steps >= REQUIRED_STABLE_STEPS:
+            print(f"  reached target; position error={error * 1000.0:.2f} mm")
+            if self.state == "approach_old":
+                self.gripper.max_mount_error = 0.0
+                self.gripper.max_base_mount_error = 0.0
+            if self.state in {"lift_old", "lift_new"}:
+                battery_position, _ = self._active_battery().get_world_pose()
+                if battery_position[2] < 0.10:
+                    self._fail(
+                        "Physical grasp failed: battery did not rise above 100 mm "
+                        f"(z={battery_position[2]:.4f} m)"
+                    )
+                    return
+                print(f"  physical grasp verified; battery z={battery_position[2]:.3f} m")
+            self._advance()
+
+
+def build_world() -> tuple[
+    World,
+    Robot,
+    PhysicalRobotiqGripper,
+    DynamicCuboid,
+    DynamicCuboid,
+    RigidContactView,
+    RigidContactView,
+    RigidContactView,
+]:
+    assets_root = get_assets_root_path()
+    if not assets_root:
+        raise RuntimeError("Isaac Sim assets root is unavailable")
+    old_initial_position = BATTERY_BAY_POSITION + xy_perturbation_mm(ARGS.old_battery_xy_mm)
+    new_initial_position = NEW_BATTERY_POSITION + xy_perturbation_mm(ARGS.new_battery_xy_mm)
+    old_initial_orientation = yaw_orientation(ARGS.old_battery_yaw_deg)
+    new_initial_orientation = yaw_orientation(ARGS.new_battery_yaw_deg)
+
+    world = World(stage_units_in_meters=1.0, physics_dt=1.0 / 60.0, rendering_dt=1.0 / 60.0)
+    world.scene.add_default_ground_plane()
+    add_demo_lighting()
+    add_battery_bay_guides(world)
+    set_battery_bay_collisions(True)
+    high_friction_material = PhysicsMaterial(
+        prim_path="/World/HighFrictionMaterial",
+        name="high_friction_material",
+        static_friction=2.0 * ARGS.friction_scale,
+        dynamic_friction=1.5 * ARGS.friction_scale,
+        restitution=0.0,
+    )
+
+    robot_asset = assets_root + "/Isaac/Robots/Flexiv/Rizon4/flexiv_rizon4.usd"
+    add_reference_to_stage(robot_asset, ROBOT_PRIM_PATH)
+    # Do not load a second Robotiq shell: the stem, palm and physical fingers
+    # below are the single visible and collision-consistent gripper.
+    robot = world.scene.add(Robot(prim_path=ROBOT_PRIM_PATH, name=ROBOT_NAME))
+    robot.set_joints_default_state(
+        positions=np.array([0.0, -0.5, 0.0002, 0.5, 0.0, 0.0, 0.0])
+    )
+
+    old_battery = world.scene.add(
+        DynamicCuboid(
+            prim_path="/World/OldBattery",
+            name="old_battery",
+            position=old_initial_position,
+            orientation=old_initial_orientation,
+            size=1.0,
+            scale=BATTERY_SIZE,
+            color=np.array([0.1, 0.35, 0.95]),
+            mass=ARGS.battery_mass,
+            physics_material=high_friction_material,
+        )
+    )
+    new_battery = world.scene.add(
+        DynamicCuboid(
+            prim_path="/World/NewBattery",
+            name="new_battery",
+            position=new_initial_position,
+            orientation=new_initial_orientation,
+            size=1.0,
+            scale=BATTERY_SIZE,
+            color=np.array([0.95, 0.45, 0.08]),
+            mass=ARGS.battery_mass,
+            physics_material=high_friction_material,
+        )
+    )
+    bay_contact_view = RigidContactView(
+        prim_paths_expr="/World/NewBattery",
+        filter_paths_expr=[
+            BAY_BASE_PATH,
+            LEFT_FINGER_PATH,
+            RIGHT_FINGER_PATH,
+            *BAY_CONTACT_PATHS,
+        ],
+        name="battery_bay_contact_view",
+        prepare_contact_sensors=True,
+        max_contact_count=64,
+    )
+    old_bay_contact_view = RigidContactView(
+        prim_paths_expr="/World/OldBattery",
+        filter_paths_expr=[
+            BAY_BASE_PATH,
+            LEFT_FINGER_PATH,
+            RIGHT_FINGER_PATH,
+            *BAY_CONTACT_PATHS,
+        ],
+        name="old_battery_bay_contact_view",
+        prepare_contact_sensors=True,
+        max_contact_count=64,
+    )
+    gripper_bay_contact_view = RigidContactView(
+        prim_paths_expr="/World/PhysicalGripper/*Finger",
+        filter_paths_expr=[
+            BAY_BASE_PATH,
+            *BAY_CONTACT_PATHS,
+        ],
+        name="gripper_bay_contact_view",
+        prepare_contact_sensors=True,
+        max_contact_count=128,
+    )
+    VisualCuboid(
+        prim_path="/World/RecycleMarker",
+        name="recycle_marker",
+        position=np.array([RECYCLE_POSITION[0], RECYCLE_POSITION[1], 0.002]),
+        size=1.0,
+        scale=np.array([0.14, 0.09, 0.004]),
+        color=np.array([0.1, 0.8, 0.2]),
+    )
+    for side, x_offset in (("Left", -0.060), ("Right", 0.060)):
+        VisualCuboid(
+            prim_path=f"/World/BatteryBay/{side}Guide",
+            name=f"battery_bay_{side.lower()}_guide",
+            position=BATTERY_BAY_POSITION + np.array([x_offset, 0.0, 0.005]),
+            size=1.0,
+            scale=np.array([0.010, 0.085, 0.030]),
+            color=np.array([0.35, 0.35, 0.38]),
+        )
+
+    flange_position, flange_orientation = get_world_pose(END_EFFECTOR_PRIM_PATH)
+    flange_rotation = quats_to_rot_matrices(flange_orientation)
+    palm_position = flange_position + flange_rotation @ np.array([0.0, 0.0, 0.165])
+    tool_center = flange_position + flange_rotation @ np.array([0.0, 0.0, FLANGE_TO_GRIP_POINT_OFFSET])
+    open_center_offset = GRIPPER_OPEN_APERTURE / 2.0 + FINGER_THICKNESS / 2.0
+    lateral = flange_rotation @ np.array([0.0, open_center_offset, 0.0])
+
+    left_finger = world.scene.add(
+        DynamicCuboid(
+            prim_path=LEFT_FINGER_PATH,
+            name="physical_left_finger",
+            position=tool_center + lateral,
+            orientation=flange_orientation,
+            size=1.0,
+            scale=np.array([FINGER_WIDTH, FINGER_THICKNESS, FINGER_LENGTH]),
+            color=np.array([0.25, 0.25, 0.28]),
+            mass=0.20,
+            physics_material=high_friction_material,
+        )
+    )
+    right_finger = world.scene.add(
+        DynamicCuboid(
+            prim_path=RIGHT_FINGER_PATH,
+            name="physical_right_finger",
+            position=tool_center - lateral,
+            orientation=flange_orientation,
+            size=1.0,
+            scale=np.array([FINGER_WIDTH, FINGER_THICKNESS, FINGER_LENGTH]),
+            color=np.array([0.25, 0.25, 0.28]),
+            mass=0.20,
+            physics_material=high_friction_material,
+        )
+    )
+    stem = VisualCuboid(
+        prim_path=GRIPPER_STEM_PATH,
+        name="gripper_stem",
+        position=flange_position,
+        size=1.0,
+        scale=np.array([0.055, 0.055, 0.15]),
+        color=np.array([0.18, 0.18, 0.20]),
+    )
+    SingleXFormPrim(GRIPPER_STEM_PATH).set_local_pose(
+        translation=np.array([0.0, 0.0, 0.085]), orientation=np.array([1.0, 0.0, 0.0, 0.0])
+    )
+    VisualCuboid(
+        prim_path=GRIPPER_MOUNT_PLATE_PATH,
+        name="gripper_mount_plate",
+        position=flange_position,
+        size=1.0,
+        scale=np.array([0.11, 0.11, 0.025]),
+        color=np.array([0.10, 0.10, 0.12]),
+    )
+    SingleXFormPrim(GRIPPER_MOUNT_PLATE_PATH).set_local_pose(
+        translation=np.array([0.0, 0.0, 0.0]), orientation=np.array([1.0, 0.0, 0.0, 0.0])
+    )
+    VisualCuboid(
+        prim_path=GRIPPER_PALM_PATH,
+        name="gripper_palm_visual",
+        position=palm_position,
+        orientation=flange_orientation,
+        size=1.0,
+        scale=np.array([0.060, 0.14, 0.03]),
+        color=np.array([0.18, 0.18, 0.20]),
+    )
+    SingleXFormPrim(GRIPPER_PALM_PATH).set_local_pose(
+        translation=np.array([0.0, 0.0, 0.165]), orientation=np.array([1.0, 0.0, 0.0, 0.0])
+    )
+    stage = get_current_stage()
+    palm_body_prim = UsdGeom.Xform.Define(stage, GRIPPER_PALM_BODY_PATH).GetPrim()
+    UsdPhysics.RigidBodyAPI.Apply(palm_body_prim)
+    UsdPhysics.MassAPI.Apply(palm_body_prim).CreateMassAttr(0.50)
+    palm_physx = PhysxSchema.PhysxRigidBodyAPI.Apply(palm_body_prim)
+    palm_physx.CreateSolverPositionIterationCountAttr(128)
+    palm_physx.CreateSolverVelocityIterationCountAttr(16)
+    PhysxSchema.PhysxContactReportAPI.Apply(palm_body_prim).CreateThresholdAttr(0.0)
+    palm = SingleXFormPrim(GRIPPER_PALM_BODY_PATH)
+    palm.set_world_pose(palm_position, flange_orientation)
+    fixed_joint = UsdPhysics.FixedJoint.Define(stage, GRIPPER_FIXED_JOINT_PATH)
+    fixed_joint.GetBody0Rel().SetTargets([Sdf.Path(END_EFFECTOR_PRIM_PATH)])
+    fixed_joint.GetBody1Rel().SetTargets([Sdf.Path(GRIPPER_PALM_BODY_PATH)])
+    fixed_joint.GetLocalPos0Attr().Set(Gf.Vec3f(0.0, 0.0, 0.165))
+    fixed_joint.GetLocalPos1Attr().Set(Gf.Vec3f(0.0, 0.0, 0.0))
+    fixed_joint.GetExcludeFromArticulationAttr().Set(True)
+
+    drives = []
+    for path, finger_path, lower, upper, target in (
+        (LEFT_SLIDE_PATH, LEFT_FINGER_PATH, 0.021, 0.051, open_center_offset),
+        (RIGHT_SLIDE_PATH, RIGHT_FINGER_PATH, -0.051, -0.021, -open_center_offset),
+    ):
+        joint = UsdPhysics.PrismaticJoint.Define(stage, path)
+        joint.GetBody0Rel().SetTargets([Sdf.Path(GRIPPER_PALM_BODY_PATH)])
+        joint.GetBody1Rel().SetTargets([Sdf.Path(finger_path)])
+        joint.GetAxisAttr().Set(UsdPhysics.Tokens.y)
+        joint.GetLowerLimitAttr().Set(lower)
+        joint.GetUpperLimitAttr().Set(upper)
+        joint.GetLocalPos0Attr().Set(Gf.Vec3f(0.0, 0.0, 0.035))
+        joint.GetLocalPos1Attr().Set(Gf.Vec3f(0.0, 0.0, 0.0))
+        joint.GetExcludeFromArticulationAttr().Set(True)
+        drive = UsdPhysics.DriveAPI.Apply(joint.GetPrim(), "linear")
+        drive.GetTypeAttr().Set("force")
+        drive.GetStiffnessAttr().Set(5000.0)
+        drive.GetDampingAttr().Set(200.0)
+        drive.GetMaxForceAttr().Set(200.0)
+        drive.GetTargetPositionAttr().Set(target)
+        drives.append(drive)
+    gripper = PhysicalRobotiqGripper(left_finger, right_finger, stem, palm, drives[0], drives[1])
+    for battery_path in ("/World/OldBattery", "/World/NewBattery"):
+        battery_physx = PhysxSchema.PhysxRigidBodyAPI.Apply(get_current_stage().GetPrimAtPath(battery_path))
+        battery_physx.CreateAngularDampingAttr(10.0)
+        battery_physx.CreateLinearDampingAttr(0.5)
+        battery_physx.CreateSolverPositionIterationCountAttr(128)
+        battery_physx.CreateSolverVelocityIterationCountAttr(16)
+    for finger_path in (LEFT_FINGER_PATH, RIGHT_FINGER_PATH):
+        finger_prim = get_current_stage().GetPrimAtPath(finger_path)
+        finger_physx = PhysxSchema.PhysxRigidBodyAPI.Apply(finger_prim)
+        finger_physx.CreateSolverPositionIterationCountAttr(128)
+        finger_physx.CreateSolverVelocityIterationCountAttr(16)
+        PhysxSchema.PhysxContactReportAPI.Apply(finger_prim).CreateThresholdAttr(0.0)
+    world.reset()
+    bay_contact_view.initialize()
+    old_bay_contact_view.initialize()
+    gripper_bay_contact_view.initialize()
+    gripper.set_collisions_enabled(False)
+    if not ARGS.headless:
+        set_camera_view(
+            eye=np.array([1.05, 0.80, 0.58]),
+            target=np.array([0.48, 0.00, 0.16]),
+            camera_prim_path="/OmniverseKit_Persp",
+        )
+    return (
+        world,
+        robot,
+        gripper,
+        old_battery,
+        new_battery,
+        old_bay_contact_view,
+        bay_contact_view,
+        gripper_bay_contact_view,
+    )
+
+
+def main() -> int:
+    try:
+        print_regression_configuration()
+        (
+            world,
+            robot,
+            gripper,
+            old_battery,
+            new_battery,
+            old_bay_contact_view,
+            bay_contact_view,
+            gripper_bay_contact_view,
+        ) = build_world()
+        controller = BatterySwapController(
+            robot,
+            gripper,
+            old_battery,
+            new_battery,
+            old_bay_contact_view,
+            bay_contact_view,
+            gripper_bay_contact_view,
+        )
+
+        for _ in range(ARGS.max_steps):
+            if not simulation_app.is_running():
+                break
+            gripper.sync_to_flange()
+            world.step(render=not ARGS.headless)
+            if ARGS.step_delay > 0.0:
+                time.sleep(ARGS.step_delay)
+            if world.is_playing():
+                controller.step()
+            if controller.done or controller.failed:
+                # Let both released batteries settle before measuring results.
+                for _ in range(120):
+                    gripper.sync_to_flange()
+                    world.step(render=not ARGS.headless)
+                break
+
+        if ARGS.trace_axial_force is not None:
+            controller.write_axial_trace(ARGS.trace_axial_force)
+            print(f"Axial force trace CSV: {ARGS.trace_axial_force}")
+
+        if controller.failed:
+            print(f"RESULT: FAILED - {controller.failure_reason}")
+            return 1
+        if not controller.done:
+            print(f"RESULT: FAILED - global step limit ({ARGS.max_steps}) reached")
+            return 1
+
+        old_final_position, old_final_orientation = old_battery.get_world_pose()
+        new_final_position, new_final_orientation = new_battery.get_world_pose()
+        _, old_final_angle = limited_upright_correction(old_final_orientation, np.pi)
+        _, new_final_angle = limited_upright_correction(new_final_orientation, np.pi)
+        flange_position, flange_orientation = get_world_pose(END_EFFECTOR_PRIM_PATH)
+        rotation = quats_to_rot_matrices(flange_orientation)
+        expected_tool_center = flange_position + rotation @ np.array([0.0, 0.0, FLANGE_TO_GRIP_POINT_OFFSET])
+        left_position, _ = gripper.left_finger.get_world_pose()
+        right_position, _ = gripper.right_finger.get_world_pose()
+        mount_error = float(np.linalg.norm((left_position + right_position) / 2.0 - expected_tool_center))
+        old_xy_error = float(np.linalg.norm(old_final_position[:2] - RECYCLE_POSITION[:2]))
+        old_z_error = abs(float(old_final_position[2] - RECYCLE_POSITION[2]))
+        new_xy_error = float(np.linalg.norm(new_final_position[:2] - BATTERY_BAY_POSITION[:2]))
+        new_z_error = abs(float(new_final_position[2] - BATTERY_BAY_POSITION[2]))
+        print(f"Final old battery position: {np.round(old_final_position, 5)}")
+        print(f"Final new battery position: {np.round(new_final_position, 5)}")
+        print(
+            f"Final battery 3D angle error: old={np.rad2deg(old_final_angle):.2f} deg, "
+            f"new={np.rad2deg(new_final_angle):.2f} deg"
+        )
+        print(f"Final finger-center error: {mount_error * 1000.0:.2f} mm")
+        print(f"Maximum finger-center deflection: {gripper.max_mount_error * 1000.0:.2f} mm")
+        print(f"Maximum palm-to-flange mount error: {gripper.max_base_mount_error * 1000.0:.2f} mm")
+        print(f"Old battery recycle error: xy={old_xy_error * 1000.0:.2f} mm, z={old_z_error * 1000.0:.2f} mm")
+        print(f"New battery insertion error: xy={new_xy_error * 1000.0:.2f} mm, z={new_z_error * 1000.0:.2f} mm")
+        print(f"Maximum lateral battery-bay contact force: {controller.max_lateral_bay_force:.2f} N")
+        print(
+            "Maximum old-battery extraction lateral force: "
+            f"{controller.max_old_extraction_lateral_force:.2f} N"
+        )
+        print(f"Maximum gripper-bay contact force: {controller.max_gripper_bay_force:.2f} N")
+        print(
+            "Minimum old-battery extraction side clearance: "
+            f"{controller.min_old_extraction_clearance * 1000.0:.2f} mm"
+        )
+        print(
+            "Minimum new-battery insertion side clearance: "
+            f"{controller.min_new_insertion_clearance * 1000.0:.2f} mm"
+        )
+        print(f"Maximum axial battery-bay contact force: {controller.max_axial_bay_force:.2f} N")
+        print(
+            "RESULT_METRICS "
+            f"old_xy_error_mm={old_xy_error * 1000.0:.2f} "
+            f"old_z_error_mm={old_z_error * 1000.0:.2f} "
+            f"new_xy_error_mm={new_xy_error * 1000.0:.2f} "
+            f"new_z_error_mm={new_z_error * 1000.0:.2f} "
+            f"old_angle_deg={np.rad2deg(old_final_angle):.2f} "
+            f"new_angle_deg={np.rad2deg(new_final_angle):.2f} "
+            f"max_lateral_force_n={controller.max_lateral_bay_force:.2f} "
+            f"max_old_extraction_lateral_force_n={controller.max_old_extraction_lateral_force:.2f} "
+            f"max_gripper_bay_force_n={controller.max_gripper_bay_force:.2f} "
+            f"min_old_clearance_mm={controller.min_old_extraction_clearance * 1000.0:.2f} "
+            f"min_new_clearance_mm={controller.min_new_insertion_clearance * 1000.0:.2f} "
+            f"max_axial_force_n={controller.max_axial_bay_force:.2f}"
+        )
+        if mount_error > 0.005:
+            print("RESULT: FAILED - final finger-center error exceeded 5 mm")
+            return 1
+        if gripper.max_base_mount_error > 0.002:
+            print("RESULT: FAILED - palm-to-flange mount error exceeded 2 mm")
+            return 1
+        if gripper.max_mount_error > 0.015:
+            print("RESULT: FAILED - moving gripper mount error exceeded 15 mm")
+            return 1
+        if max(old_xy_error, old_z_error, new_xy_error, new_z_error) > 0.03:
+            print("RESULT: FAILED - a battery is outside the 30 mm acceptance region")
+            return 1
+        if old_final_angle > np.deg2rad(2.0):
+            print("RESULT: FAILED - old battery recycle orientation exceeded 2 deg")
+            return 1
+        if new_final_angle > np.deg2rad(2.0):
+            print("RESULT: FAILED - new battery insertion orientation exceeded 2 deg")
+            return 1
+        if controller.max_gripper_bay_force > GRIPPER_BAY_CONTACT_MAX_SAFE:
+            print("RESULT: FAILED - gripper contacted the battery bay")
+            return 1
+        if controller.max_lateral_bay_force > 1.0:
+            print("RESULT: FAILED - insertion side force exceeded 1 N")
+            return 1
+        if controller.min_new_insertion_clearance < -0.0001:
+            print("RESULT: FAILED - new battery geometrically penetrated side guide clearance")
+            return 1
+
+        print("RESULT: SUCCESS")
+        if ARGS.keep_open and not ARGS.headless:
+            print("Demo complete. Close the Isaac Sim window to exit.")
+            while simulation_app.is_running():
+                gripper.sync_to_flange()
+                world.step(render=True)
+                time.sleep(max(ARGS.step_delay, 1.0 / 60.0))
+        return 0
+    except Exception as exc:
+        carb.log_error(f"Fatal error: {exc}")
+        print(f"RESULT: FAILED - {exc}", file=sys.stderr)
+        return 1
+    finally:
+        simulation_app.close()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
