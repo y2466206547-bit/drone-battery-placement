@@ -9,7 +9,7 @@
 | [wood_block/](wood_block/) | 桌面木块抓取、对位和入槽试验；同时保留闭爪滑移后的撤回和重新对准记录 | [入槽代码快照](wood_block/20261128_wood_block_insertion/README.md) · [复测摘要](wood_block/evidence/20261128_wood_block_insertion/summary.json) |
 | [air3s/](air3s/) | DJI Air 3S 旧电池的工位视觉对准、卡扣确认、分段拔出、承托换抓和取出后的放置；不是完整实机换电 | [离线几何准备入口](air3s/prepare_old_battery.py) · [双侧接触试验记录](air3s/20261208_bilateral_contact_extraction/README.md) |
 
-GitHub 版保留源码、JSON 配置和实验说明，不含原始工位图像、录像、完整实机日志或示教数据。下文指向 `PROJECT_STATUS.md`、`results/`、`real_robot_data/`、`real_robot/` 的历史引用是原工程的本地路径。归档的机器人编号和内网地址在 GitHub 版使用占位值；本地原件没有改动。不要直接执行现场运动脚本：其中的姿态、工装尺寸和安全阈值只适用于记录的试验设置，不适用其他设备或工位。手眼标定的来源见 [Flexiv 标定归档](../new%20hand-eye-calibration/README.md)。
+GitHub 版保留源码、JSON 配置和实验说明，不含原始工位图像、录像、完整实机日志或示教数据。下文指向 `PROJECT_STATUS.md`、`results/`、`real_robot_data/`、`real_robot/` 的历史引用是原工程的本地路径。归档的机器人编号和内网地址在 GitHub 版使用占位值；本地原件没有改动。不要直接执行现场运动脚本：其中的姿态、工装尺寸和安全阈值只适用于记录的试验设置，不适用其他设备或工位。手眼标定的来源见 [Flexiv 标定归档](../hand-eye-calibration-new/README.md)。
 
 ## 木块抓取与入槽
 
