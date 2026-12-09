@@ -1,0 +1,319 @@
+"""Take a right lower-side RGB-D view from the rear without a large wrist swing."""
+from contextlib import closing
+from dataclasses import replace
+from importlib.util import module_from_spec, spec_from_file_location
+from itertools import product
+import json
+from pathlib import Path
+import signal
+import time
+
+import cv2
+from flexivrdk import Mode, Model
+import numpy as np
+from scipy.spatial import cKDTree
+from scipy.spatial.transform import Rotation, Slerp
+
+from air3s_bilateral_latch_photo_20261208 import pose
+from air3s_exposed_battery_side_photo_20261208 import HD, scene, margins_at
+from air3s_modelbased_adjust_a2_20261207 import open_status
+from air3s_new_station_align_20261208 import ARCHIVE, LIMITS, agreement, read, records
+from air3s_prepare_for_guided_insertion_plan import observe
+from air3s_regrasp_observation_20261208 import LEFT, SUPPORT, HAND, UP
+from air3s_regrasp_right_recover_20261208 import jacobian_metrics
+from policy.deployment.hand_eye import from_wxyz, inverse
+from policy.deployment.live_approach import motion_mode, robot_sample
+from policy.deployment.pick_place import TaskConfig, differences, within
+from teaching.camera_snapshot import PROFILE, check_camera, save_snapshot
+from teaching.check_table_depth import NativeDepthRegion, camera_model
+from teaching.devices import Flexiv, Orbbec
+from teaching.probe_robotiq_2f_status import serial_port
+from teaching.record import new_directory
+
+REFERENCE=ARCHIVE/'20261208T055051.452333Z'
+PRIOR_RIGHT=ARCHIVE/'20261208T054515.062054Z/halt_hd'
+OUT=Path('/tmp/air3s-regrasp-right-oblique-20261208')
+SERIAL='CV28460000FJ'
+MIN_SIGMA=.083
+MAX_CONDITION=13.5
+TOOL_MARGIN_MM=22.
+ARM_MARGIN_MM=24.
+TARGETS=np.array([[x,-.668,z] for x,z in product((.155,.168,.182,.197),(.048,.059,.073))])
+FEATURE_CENTER=np.median(TARGETS,axis=0)
+
+
+def sample_path(a,b):
+    distance,angle=differences(a,b)
+    n=max(3,1+int(np.ceil(max(distance/.005,angle/.026))))
+    t=np.linspace(0.,1.,n)
+    rot=Slerp([0.,1.],Rotation.from_quat(np.array([a,b])[:,[4,5,6,3]]))(t)
+    return np.c_[(1.-t[:,None])*a[:3]+t[:,None]*b[:3],rot.as_quat()[:,[3,0,1,2]]]
+
+
+def camera_view(center,roll,aim):
+    direction=aim-center
+    direction/=np.linalg.norm(direction)
+    vertical=-UP+direction*(direction@UP)
+    vertical/=np.linalg.norm(vertical)
+    cam=np.eye(4)
+    cam[:3,:3]=np.column_stack((np.cross(vertical,direction),vertical,direction))
+    cam[:3,:3]=cam[:3,:3]@Rotation.from_euler('z',roll,degrees=True).as_matrix()
+    cam[:3,3]=center
+    return cam
+
+
+def wait_id(robot):
+    s=robot_sample(robot,Mode.IDLE)
+    if not robot.stopped() or robot.busy() or robot.recovery():
+        raise RuntimeError('Expected stationary ready IDLE')
+    return s
+
+
+def make_plan(arm):
+    robot=arm.robot
+    start=wait_id(robot)['tcp_pose_m_wxyz']
+    q0=np.array(robot.states().q)
+    ref=read(REFERENCE/'result.json')
+    ref_tool=read(SUPPORT/'device_readback.json')['robot_after']
+    if (not within(start,np.array(ref['tcp']),.0007,.008)
+            or np.max(abs(q0-ref['q']))>np.deg2rad(.3)
+            or arm.metadata['tool_readback']!=ref_tool['tool']):
+        raise RuntimeError('Arm or active tool differs from the recorded rear observation pose')
+    _,_,_,_,rough,geometry,links,offset,bias,boxes=scene(
+        arm,np.array(ref_tool['tcp_pose_m_wxyz']),np.array(ref_tool['q_rad']))
+    last=observe(PRIOR_RIGHT,HAND)
+    local=(last-bias[:3,3])@bias[:3,:3]
+    pedestal=(np.linalg.norm(local[:,:2],axis=1)<=.080)&(local[:,2]>=-.003)&(local[:,2]<=.150)
+    cloud=np.vstack([rough.data,observe(REFERENCE/'rear_return',HAND),observe(LEFT,HAND),last[~pedestal]])
+    tree=cKDTree(cloud)
+    model=Model(robot)
+    qlim=np.array(robot.info().q_min),np.array(robot.info().q_max)
+    optics=camera_model(read(PRIOR_RIGHT/'manifest.json')['devices']['camera']['rgb'])
+    reject={}
+    conditioning_failures=[]
+
+    def checked(a,b,q):
+        minima=np.full(3,np.inf)
+        min_sigma=np.inf
+        max_cond=0.
+        joint_path=[]
+        for i,p in enumerate(sample_path(np.asarray(a),np.asarray(b))):
+            q=np.asarray(q)
+            if i:
+                ok,qn=model.reachable(p.tolist(),q.tolist(),False)
+                if not ok or max(abs(np.asarray(qn)-q))>np.deg2rad(3.8):
+                    return None,'ik_or_branch'
+                q=np.asarray(qn)
+            sigma,cond=jacobian_metrics(q,geometry)
+            if sigma<MIN_SIGMA or cond>MAX_CONDITION:
+                if len(conditioning_failures)<24:
+                    conditioning_failures.append(dict(sample=i,tcp=p.tolist(),q_deg=np.rad2deg(q).tolist(),
+                                                       sigma=sigma,condition=cond))
+                return None,'jacobian'
+            margins=margins_at(q,geometry,links,offset,bias,boxes,tree,qlim)
+            if np.any(margins<[TOOL_MARGIN_MM,ARM_MARGIN_MM,5.4]):
+                return None,'clearance'
+            minima=np.minimum(minima,margins)
+            min_sigma=min(sigma,min_sigma)
+            max_cond=max(cond,max_cond)
+            joint_path.append(q.tolist())
+        return dict(goal=np.asarray(b).tolist(),goal_q=q.tolist(),joint_path=joint_path,
+                    minimum_margins=minima.tolist(),minimum_scaled_sigma=min_sigma,maximum_condition=max_cond),None
+
+    renders=[]
+    for x,y,z,roll,raise_aim in product((-.060,-.075,-.092,-.105),(-.731,-.752,-.775,-.798),
+                                         (.154,.174,.198,.222),(-8.,0.,8.),(.035,.058,.080,.105)):
+        center=np.array([x,y,z])
+        cam=camera_view(center,roll,FEATURE_CENTER+np.array([.010,.012,raise_aim]))
+        target=pose(cam@inverse(HAND))
+        if target[2]<.087 or np.linalg.norm(target[:3]-start[:3])>.155:
+            continue
+        projected=(TARGETS-center)@cam[:3,:3]
+        uv=cv2.projectPoints(projected,np.zeros(3),np.zeros(3),*optics)[0].reshape(-1,2)
+        # At 3/255 the nearer open fingertips occupy the bottom of both archived
+        # HD images, beginning at row 632. Leave a margin above that silhouette.
+        if (projected[:,2].min()<.180 or np.any(uv[:,0]<200) or np.any(uv[:,0]>1080)
+                or np.any(uv[:,1]<155) or np.any(uv[:,1]>575)):
+            continue
+        bearing=float(np.rad2deg(np.arctan2(-.668-y,FEATURE_CENTER[0]-x)))
+        elevation=float(np.rad2deg(np.arctan2(z-FEATURE_CENTER[2],np.linalg.norm(center[:2]-FEATURE_CENTER[:2]))))
+        if bearing<12.5 or elevation>32.:
+            continue
+        pose_delta=Rotation.from_matrix(from_wxyz(start)[:3,:3].T@from_wxyz(target)[:3,:3]).magnitude()
+        score=min(bearing,24.)-(elevation-23.)*.22-np.linalg.norm(target[:3]-start[:3])*36.-pose_delta*18.
+        renders.append(dict(goal=target.tolist(),camera_center=center.tolist(),bearing_deg=bearing,
+                            elevation_deg=elevation,projected_right_patch_pixels=np.round(uv,1).tolist(),score=score))
+
+    candidates=[]
+    lifts={}
+    for view in sorted(renders,key=lambda entry:-entry['score']):
+        end=np.asarray(view['goal'])
+        for dz in (.047,.070,.027):
+            if dz not in lifts:
+                lifted=start.copy()
+                lifted[2]+=dz
+                lifts[dz]=checked(start,lifted,q0)
+            lift,reason=lifts[dz]
+            if not lift:
+                reject['lift_'+reason]=reject.get('lift_'+reason,0)+1
+                continue
+            excursion,reason=checked(lift['goal'],end,lift['goal_q'])
+            if not excursion:
+                reject['view_'+reason]=reject.get('view_'+reason,0)+1
+                continue
+            back,reason=checked(end,lift['goal'],excursion['goal_q'])
+            if not back:
+                reject['return_'+reason]=reject.get('return_'+reason,0)+1
+                continue
+            lower,reason=checked(lift['goal'],start,back['goal_q'])
+            if not lower:
+                reject['lower_'+reason]=reject.get('lower_'+reason,0)+1
+                continue
+            candidates.append(dict(view=view,lift=lift,move=excursion,back=back,lower=lower))
+            break
+        if len(candidates)==3:
+            break
+    report=dict(start=start.tolist(),start_q=q0.tolist(),tool=arm.metadata['tool_readback'],
+                projected_pose_candidates=len(renders),rejected=reject,conditioning_failures=conditioning_failures,
+                selected=candidates[0] if candidates else None,settings=read(LIMITS),
+                previous_rgb=str(REFERENCE/'rear_return/rgb/002.png'))
+    return report,checked,geometry
+
+
+def estimate_patch(folder):
+    meta=read(folder/'manifest.json')['devices']['camera']
+    intr=camera_model(meta['rgb'])
+    counts=[]
+    midpoints=[]
+    sampled=[]
+    for row in records(folder):
+        tcp=from_wxyz(row['tcp_pose_m_wxyz'])
+        cam=tcp@HAND
+        cp=(TARGETS-cam[:3,3])@cam[:3,:3]
+        uv=cv2.projectPoints(cp,np.zeros(3),np.zeros(3),*intr)[0].reshape(-1,2)
+        bounds=np.r_[np.floor(uv.min(axis=0)-23),np.ceil(uv.max(axis=0)-uv.min(axis=0)+46)]
+        depth=cv2.imread(str(folder/row['depth_file']),cv2.IMREAD_UNCHANGED)*row['depth_mm_per_unit']
+        cloud=NativeDepthRegion(meta,intr,tuple(bounds.astype(int))).points(depth)[0]
+        pts=cloud@cam[:3,:3].T+1000.*cam[:3,3]
+        kept=pts[np.all((pts>=[155.,-680.,46.])&(pts<=[197.,-658.,74.]),axis=1)]
+        counts.append(len(kept))
+        if len(kept)>25:
+            midpoints.append(np.median(kept,axis=0).tolist())
+            detail=[]
+            for lo,hi in ((155.,169.),(169.,183.),(183.,197.)):
+                data=kept[(kept[:,0]>=lo)&(kept[:,0]<hi)]
+                detail.append(int(len(data)))
+            sampled.append(detail)
+    return dict(estimated_surface_window_points=counts,estimated_surface_centers_world_mm=midpoints,
+                axial_bin_point_counts=sampled,
+                scope='Depth support inside the predicted exterior side region. Visual review is needed to confirm the photographed face and fixture.')
+
+
+def execute(arm,plan,checked,geometry,out):
+    robot=arm.robot
+    limits=plan['settings']
+    qmin,qmax=np.array(robot.info().q_min),np.array(robot.info().q_max)
+    source=ARCHIVE/'20261203T105700.291854Z/take_side_photo.py'
+    spec=spec_from_file_location('motion_runner',source)
+    runner=module_from_spec(spec)
+    spec.loader.exec_module(runner)
+    runner.guard_jaws=lambda port,reconnect_idle=False:open_status(port,startup=reconnect_idle)
+    runner.GATE_POSITION=.00105
+    runner.GATE_ANGLE=.012
+    controls=replace(TaskConfig(**read(runner.CONFIG)).motion,max_angular_rad_s=.072,
+                     max_force_change_n=limits['force_change_stop_n'],
+                     contact_wrench_limit_n_nm=[limits['absolute_axis_force_stop_n']]*3+
+                                                  [limits['absolute_axis_torque_stop_nm']]*3)
+    for sig in (signal.SIGTERM,signal.SIGHUP):
+        signal.signal(sig,runner.interrupted)
+    check_camera()
+    measured=[]
+
+    with (out/'motion_events.jsonl').open('x',buffering=1) as stream:
+        def log(event,**fields):
+            stream.write(json.dumps(dict(event=event,t_ns=time.monotonic_ns(),**fields),allow_nan=False)+'\n')
+            if event!='feedback':
+                print(event,fields,flush=True)
+        try:
+            with serial_port('/dev/ttyUSB0') as port:
+                with closing(Orbbec(PROFILE[2],exact_rgb=PROFILE,exact_depth=PROFILE)) as camera:
+                    if camera.metadata['serial']!=SERIAL:
+                        raise RuntimeError('Unexpected wrist camera')
+                    match=agreement(camera,Path(plan['previous_rgb']),(282,279,124,174))
+                base=runner.baseline(robot,Mode.IDLE,np.array(plan['start']),port)
+                log('preflight',wrench_world=base.tolist(),scene_agreement=match,jaw=open_status(port))
+                def guard(device,mode):
+                    s=robot_sample(device,mode)
+                    q=np.array(device.states().q)
+                    w=s['wrench']
+                    d=w-base
+                    values=[np.max(abs(w[:3])),np.linalg.norm(d[:3]),np.max(abs(w[3:])),np.linalg.norm(d[3:])]
+                    caps=[limits[key] for key in ('absolute_axis_force_stop_n','force_change_stop_n',
+                                                'absolute_axis_torque_stop_nm','torque_change_stop_nm')]
+                    sigma,cond=jacobian_metrics(q,geometry)
+                    measured.append((sigma,cond,*map(float,values)))
+                    if any(a>=b for a,b in zip(values,caps)):
+                        log('wrench_stop',wrench_world=w.tolist(),magnitudes=list(map(float,values)))
+                        raise RuntimeError('Configured external force or torque protection reached')
+                    if min(np.minimum(q-qmin,qmax-q))<np.deg2rad(4.8) or sigma<MIN_SIGMA or cond>MAX_CONDITION:
+                        log('joint_stop',sigma=sigma,condition=cond,q_rad=q.tolist())
+                        raise RuntimeError('Measured joint configuration left checked conditioning')
+                    return s
+                runner.robot_sample=guard
+
+                def move(item,name,speed):
+                    actual=guard(robot,Mode.IDLE)['tcp_pose_m_wxyz']
+                    q=np.array(robot.states().q)
+                    end=np.array(item['goal'])
+                    review,reason=checked(actual,end,q)
+                    if not review:
+                        raise RuntimeError(f'Actual route for {name} failed: {reason}')
+                    log('rechecked_leg',segment=name,minimum_margins=review['minimum_margins'],
+                        minimum_sigma=review['minimum_scaled_sigma'],maximum_condition=review['maximum_condition'])
+                    with motion_mode(robot,Mode,True,controls,log) as mode:
+                        guard(robot,mode)
+                        robot.SetNullSpacePosture(q.tolist())
+                        robot.SetNullSpaceObjectives(0.,0.,1.)
+                        runner.LINEAR_SPEED=speed
+                        runner.execute(robot,actual,end,name,base,controls,port,log)
+
+                selection=plan['selected']
+                move(selection['lift'],'raise_behind_battery',.013)
+                move(selection['move'],'small_right_oblique',.012)
+                wait_id(robot)
+                with closing(Orbbec(HD[2],exact_rgb=HD,exact_depth=HD)) as camera:
+                    if camera.metadata['serial']!=SERIAL:
+                        raise RuntimeError('Unexpected wrist camera')
+                    folder=out/'right'
+                    folder.mkdir()
+                    save_snapshot(camera,folder,robot=arm,timeout_s=12)
+                # The images are already saved. Return through the checked branch
+                # before detailed processing so a vision error cannot strand the arm.
+                move(selection['back'],'return_above_rear',.012)
+                move(selection['lower'],'return_to_rear_observation',.013)
+                wait_id(robot)
+                stats=np.asarray(measured)
+                result=dict(tcp=list(robot.states().tcp_pose),q=list(robot.states().q),stopped=robot.stopped(),
+                            mode=robot.mode().name,wrench=list(robot.states().ext_wrench_in_world),
+                            jaw=open_status(port,startup=True),view=selection['view'],
+                            live_minimum_scaled_sigma=float(stats[:,0].min()),
+                            live_maximum_condition=float(stats[:,1].max()),
+                            live_peak_wrench_magnitudes=stats[:,2:].max(axis=0).tolist(),
+                            right_depth_review=estimate_patch(folder))
+                (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
+                log('finished',**result)
+        except BaseException as e:
+            log('aborted',detail=str(e))
+            raise
+
+
+if __name__=='__main__':
+    arm=Flexiv('Rizon4-REPLACE-ME',['192.0.2.10'],capture_tool=True)
+    report,verify,geometry=make_plan(arm)
+    work=new_directory(OUT)
+    print('OUTPUT',work.resolve(),flush=True)
+    (work/'plan.json').write_text(json.dumps(report,indent=2)+'\n')
+    if not report['selected']:
+        raise RuntimeError(f'No right-view route passed: {report["projected_pose_candidates"]} candidates, {report["rejected"]}')
+    print('RIGHT_OBLIQUE',json.dumps(report['selected']['view']),flush=True)
+    execute(arm,report,verify,geometry,work)

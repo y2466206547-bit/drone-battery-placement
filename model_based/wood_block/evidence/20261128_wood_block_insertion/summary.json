@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-28",
+  "purpose": "桌面木块入槽实机联调",
+  "scope": "本次复测的两次尝试；历史木块调试和正式电池试验不计入",
+  "equipment": [
+    "Flexiv Rizon 4",
+    "Robotiq 2F-85",
+    "Orbbec Gemini 305"
+  ],
+  "calibration": {
+    "commit": "fe3b10716befdbc3a6915233a83bf1b6b721c179",
+    "session": "flexiv-checker-grid-20261127T082744Z",
+    "field": "T_camera_to_gripper"
+  },
+  "attempts": [
+    {
+      "result": "grasp_aborted_before_lift",
+      "maximum_closing_shift_mm": 1.2648291502798399,
+      "action": "松爪并撤回"
+    },
+    {
+      "result": "wood_block_inserted_released_and_retracted",
+      "pickup_descents": 1,
+      "slot_hover_corrections": 1,
+      "predescent_estimated_minimum_left_right_clearance_mm": [
+        1.8922089215117135,
+        1.8518444179826554
+      ],
+      "descent_trace_samples": 393,
+      "peak_lateral_travel_mm": 0.2808957068110885,
+      "peak_lateral_force_change_n": 1.1252909746120359,
+      "lateral_stop_triggered": false,
+      "release_contact": "录像中槽架未见明显移动，轻微擦碰仍难确认"
+    }
+  ],
+  "files_sha256": {
+    "first-attempt-closed-at-pickup-contour-1.json": "af6bbc228089b4236a147124e8f5415c3abdd48e7b242d166c7c93e50bf6530f",
+    "first-attempt-closed-at-pickup-contour-2.json": "6028ffd294d25981fff7002a98a2f68a54269df130563f1cf31cf70f549f0c1d",
+    "first-attempt-closed-at-pickup-contour-3.json": "1ff8c15b84dac89ee8a4bfec9bfad7a4260e6157699fc9308e959ba383b25e7c",
+    "insertion-lateral-trace.json": "adebe106097cade4bd294d321390e7626b3d87a6ab1c31d5b5632aa28d129b07",
+    "placed-in-slot.png": "4f55ce2e64e9a83c716e62d4feffb88028c4b90acc4174b862ea65914c2b6d27",
+    "slot-verified-1-1.json": "c76bd0b4a41ccd2006596750c7c9902526248ec9a787e0265f21b0df152fa05d",
+    "slot-verified-1-2.json": "ef7425b571e15e49560eb6c590a686f30460fca9ba5a12a68894c6a5f23c5093",
+    "slot-verified-1-3.json": "9b841c772ff2c70320793a0839bdddf1c31c82f2f3bacc43b89fbc56166edce3"
+  }
+}

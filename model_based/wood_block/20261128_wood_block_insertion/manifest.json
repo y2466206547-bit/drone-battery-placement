@@ -1,0 +1,293 @@
+{
+  "session": "20261128_wood_block_insertion",
+  "status": "commissioning_source_snapshot",
+  "historical_runs": [
+    {
+      "entry_point": "source/scripts/flexiv_wood_slot_record_n28.py",
+      "parameters": [
+        "--wood-demo",
+        "--execute"
+      ],
+      "inputs": "inputs/first-attempt",
+      "outcome": "grasp_aborted_before_lift"
+    },
+    {
+      "entry_point": "source/scripts/flexiv_wood_slot_record_n28.py",
+      "parameters": [
+        "--resume-hover",
+        "--wood-demo",
+        "--execute"
+      ],
+      "inputs": "inputs/second-attempt",
+      "outcome": "wood_block_inserted_released_and_retracted"
+    }
+  ],
+  "hand_eye_commit": "fe3b10716befdbc3a6915233a83bf1b6b721c179",
+  "results": {
+    "project_path": "model_based/wood_block/evidence/20261128_wood_block_insertion/summary.json",
+    "sha256": "c0dca5c8daf03b27976c127507acade4c2017031e1f85163be972c0969187bb7"
+  },
+  "runtime_at_archival": {
+    "python": "3.12.2",
+    "packages": {
+      "flexivrdk": "1.7.0",
+      "numpy": "2.0.1",
+      "opencv-python": "4.10.0.84",
+      "opencv-python-headless": "4.10.0.84",
+      "pyorbbecsdk2": "2.1.3",
+      "scipy": "1.14.0"
+    }
+  },
+  "files": {
+    "source/scripts/flexiv_wood_slot_record_n28.py": {
+      "bytes": 35880,
+      "sha256": "e790dc4d1a5c650e930899c28ad4fd6073615d4a30c48084f822e32340e0aa7e",
+      "source": "/tmp/flexiv_wood_slot_record_n28.py",
+      "source_mtime": "2026-11-28T17:05:20.958506+08:00"
+    },
+    "source/scripts/slot_insertion_record_n28.py": {
+      "bytes": 2055,
+      "sha256": "822c26a81babb768d5e77e5c738566b31ae72d9ca28bb027210b6f3b43a42c9f",
+      "source": "/tmp/slot_insertion_record_n28.py",
+      "source_mtime": "2026-11-28T17:05:20.946507+08:00"
+    },
+    "source/scripts/slot_multiview_align_n28.py": {
+      "bytes": 11078,
+      "sha256": "30bc2c3b8ec19929881ffea9f96f69edc1151e94e4b7df597a76edfa863246a8",
+      "source": "/tmp/slot_multiview_align_n28.py",
+      "source_mtime": "2026-11-28T16:44:34.938641+08:00"
+    },
+    "source/scripts/slot_rim_alignment_n28.py": {
+      "bytes": 4863,
+      "sha256": "b7656ab9d0981352ca0574b4caf5727992b404f858b38ba5bb4880dbb35060da",
+      "source": "/tmp/slot_rim_alignment_n28.py",
+      "source_mtime": "2026-11-28T16:57:17.301208+08:00"
+    },
+    "source/scripts/flexiv_yellow_pick_control_n27.py": {
+      "bytes": 10607,
+      "sha256": "c8a689fa8219bf67ed5bf6511869db68a1f0b77477aeff50df08bb26e95f42b5",
+      "source": "/tmp/flexiv_yellow_pick_control_n27.py",
+      "source_mtime": "2026-11-28T16:06:32.712104+08:00"
+    },
+    "source/scripts/checker_camera_n27.py": {
+      "bytes": 6170,
+      "sha256": "4d1bd144ecabb139cf883d3973a0c5bf25587e2bf0fd5f2262214f07d89e430e",
+      "source": "/tmp/checker_camera_n27.py",
+      "source_mtime": "2026-11-27T17:02:33.988149+08:00"
+    },
+    "source/scripts/measure_yellow_pick_n27.py": {
+      "bytes": 6541,
+      "sha256": "21bb6838a5b64ba8d3d610b5c7e96c89c60b01f351ecaf32203536854981abcf",
+      "source": "/tmp/measure_yellow_pick_n27.py",
+      "source_mtime": "2026-11-27T19:38:53.322359+08:00"
+    },
+    "source/scripts/flexiv_wood_slot_multiview_n28.py": {
+      "bytes": 35517,
+      "sha256": "664ef7932869388ec8719ce9a46c059ee01e46b0e7abad9772a9e97038d2aa61",
+      "source": "/tmp/flexiv_wood_slot_multiview_n28.py",
+      "source_mtime": "2026-11-28T16:49:29.592063+08:00"
+    },
+    "source/scripts/flexiv_slot_repeat_scene_n28.py": {
+      "bytes": 1012,
+      "sha256": "9f7cbb5a14feec43546d143058ea934d8b441b60c53cbe92649a180ebe2a3c82",
+      "source": "/tmp/flexiv_slot_repeat_scene_n28.py",
+      "source_mtime": "2026-11-28T17:03:42.400045+08:00"
+    },
+    "source/scripts/flexiv_plan_slot_repeat_n28.py": {
+      "bytes": 2631,
+      "sha256": "a3814580fe53c52452c40ab05f52b61a3333c84b6bceaebb704d1cd5eca198e2",
+      "source": "/tmp/flexiv_plan_slot_repeat_n28.py",
+      "source_mtime": "2026-11-28T17:04:58.293410+08:00"
+    },
+    "source/scripts/flexiv_plan_pick_retry_n28.py": {
+      "bytes": 3280,
+      "sha256": "50f9b51a8b26cc26304125503638ed592e99780da7d79e009227b57f07c0a67f",
+      "source": "/tmp/flexiv_plan_pick_retry_n28.py",
+      "source_mtime": "2026-11-28T17:07:08.622199+08:00"
+    },
+    "source/LFD/teaching/wood_slot_geometry.py": {
+      "bytes": 10287,
+      "sha256": "53058ae9a6ef8bf541f07f9cb552ae1a585d60fbabc2fbf38f3ae2c86e9ebe6c",
+      "source": "LFD/teaching/wood_slot_geometry.py",
+      "source_mtime": "2026-11-28T16:06:32.680104+08:00"
+    },
+    "source/LFD/teaching/devices.py": {
+      "bytes": 10596,
+      "sha256": "fcc3a0c009cafc8f32879c67bf66ca02f077f1ef7d2663e13328fde7077d58e6",
+      "source": "LFD/teaching/devices.py",
+      "source_mtime": "2026-11-25T14:52:27.614030+08:00"
+    },
+    "source/LFD/teaching/probe_robotiq_2f_status.py": {
+      "bytes": 5064,
+      "sha256": "ae0ba3d1fbf2148856b3578e95e4f0e75fcc62fbc704dabea5128933bff2ccce",
+      "source": "LFD/teaching/probe_robotiq_2f_status.py",
+      "source_mtime": "2026-11-25T14:41:10.800825+08:00"
+    },
+    "source/LFD/teaching/return_to_start.py": {
+      "bytes": 8510,
+      "sha256": "aa40e55354ee3579157c5d12b7714501b54854d1e2afbe6d9bf458a0b43b7219",
+      "source": "LFD/teaching/return_to_start.py",
+      "source_mtime": "2026-11-26T16:59:52.165009+08:00"
+    },
+    "source/LFD/teaching/check_table_depth.py": {
+      "bytes": 9559,
+      "sha256": "f27b6437a1c703d2d021bddb5b66b2fb010e24713b141dd6cb85a3a5bd2eab32",
+      "source": "LFD/teaching/check_table_depth.py",
+      "source_mtime": "2026-11-26T14:24:47.976436+08:00"
+    },
+    "source/LFD/teaching/check_yellow_cube.py": {
+      "bytes": 7791,
+      "sha256": "2105e1dba2c625daaf89980084fe18a9bcaccd5789d2bb4e557116ab46c2a892",
+      "source": "LFD/teaching/check_yellow_cube.py",
+      "source_mtime": "2026-11-26T13:28:37.770486+08:00"
+    },
+    "source/LFD/teaching/record.py": {
+      "bytes": 18703,
+      "sha256": "7e23c85d1b51facc3b94c8900b2a884ef96548a056941c6cb09096b3cb8f3bf2",
+      "source": "LFD/teaching/record.py",
+      "source_mtime": "2026-11-26T14:20:47.911799+08:00"
+    },
+    "source/LFD/teaching/check_timing.py": {
+      "bytes": 4728,
+      "sha256": "28b9e8ea37657c1698767a94f09b8b42bcca4ddf635bffe6d1abb68f49359e82",
+      "source": "LFD/teaching/check_timing.py",
+      "source_mtime": "2026-11-26T15:11:20.784741+08:00"
+    },
+    "source/tools/control_robotiq_2f.py": {
+      "bytes": 5033,
+      "sha256": "bacf4c6af25013ba76d951c0254d2b73ae36d5e1ee50ead486923397a22c9769",
+      "source": "tools/control_robotiq_2f.py",
+      "source_mtime": "2026-11-23T21:50:24.483158+08:00"
+    },
+    "source/tools/probe_robotiq_2f_status.py": {
+      "bytes": 5064,
+      "sha256": "ae0ba3d1fbf2148856b3578e95e4f0e75fcc62fbc704dabea5128933bff2ccce",
+      "source": "tools/probe_robotiq_2f_status.py",
+      "source_mtime": "2026-11-23T16:54:00.350422+08:00"
+    },
+    "source/drone-battery-placement/hand-eye-calibration/capture.py": {
+      "bytes": 17731,
+      "sha256": "ec9a59f3d4eaf1ebbe7d78f0463d80b3717de78fd7b8e154af5c75eb11662712",
+      "source": "drone-battery-placement/hand-eye-calibration/capture.py",
+      "source_mtime": "2026-11-27T16:27:13.147407+08:00"
+    },
+    "source/drone-battery-placement/hand-eye-calibration/camera_interface.py": {
+      "bytes": 30124,
+      "sha256": "f5a81347cc117c1808cd10825b488441f2dadc33392ebd3e984309b59373bd40",
+      "source": "drone-battery-placement/hand-eye-calibration/camera_interface.py",
+      "source_mtime": "2026-11-27T14:37:30.947524+08:00"
+    },
+    "source/drone-battery-placement/hand-eye-calibration/utils.py": {
+      "bytes": 1400,
+      "sha256": "9ba4a03af0f097da48169678e12dca2c6e6e50ad7140e93548c8f97d7a2e6d3f",
+      "source": "drone-battery-placement/hand-eye-calibration/utils.py",
+      "source_mtime": "2026-11-27T14:37:31.387554+08:00"
+    },
+    "source/drone-battery-placement/hand-eye-calibration/hand-eye-info/calibration_board.json": {
+      "bytes": 1163,
+      "sha256": "96d89600c3bb5c9b42e4e4e287c433a9e50d20480a000b46ad3bc6297a1d3c57",
+      "source": "drone-battery-placement/hand-eye-calibration/hand-eye-info/calibration_board.json",
+      "source_mtime": "2026-11-27T16:27:13.147407+08:00"
+    },
+    "source/drone-battery-placement/hand-eye-calibration/captures/flexiv-checker-grid-20261127T082744Z/hand-eye-candidate.json": {
+      "bytes": 20280,
+      "sha256": "f0ad766900ed5625f3f30af32f2584363eac010cc752e6788ad6fb7712d1ef02",
+      "source": "drone-battery-placement/hand-eye-calibration/captures/flexiv-checker-grid-20261127T082744Z/hand-eye-candidate.json",
+      "source_mtime": "2026-11-27T17:10:43.906740+08:00"
+    },
+    "inputs/first-attempt/hd.png": {
+      "bytes": 1389498,
+      "sha256": "50872a3593dea26c0e4e9d94ee917f8f12f83682a7701398b140503851095ca8",
+      "source": "/tmp/flexiv-slot-repeat-record-n28/hd.png",
+      "source_mtime": "2026-11-28T17:04:58.773348+08:00"
+    },
+    "inputs/first-attempt/hd_intrinsics.json": {
+      "bytes": 423,
+      "sha256": "38df5a631dee2b572191c7922497490a7cd0943e89f56a65c80faa8b555b1ca9",
+      "source": "/tmp/flexiv-slot-repeat-record-n28/hd_intrinsics.json",
+      "source_mtime": "2026-11-28T17:04:58.737352+08:00"
+    },
+    "inputs/first-attempt/plan_geometry.json": {
+      "bytes": 2125,
+      "sha256": "a9a7d73a07bbf41573bec28a970eb937d7c628e35aa5973c5d0d8e2f1c68665b",
+      "source": "/tmp/flexiv-slot-repeat-record-n28/plan_geometry.json",
+      "source_mtime": "2026-11-28T17:04:58.737352+08:00"
+    },
+    "inputs/second-attempt/hd.png": {
+      "bytes": 1367915,
+      "sha256": "a5da12a98925b5f6ef400c36b41cb919a9e0815381d9369b5b590734f1222eb1",
+      "source": "/tmp/flexiv-slot-repeat-video-n28/hd.png",
+      "source_mtime": "2026-11-28T17:07:09.050154+08:00"
+    },
+    "inputs/second-attempt/hd_intrinsics.json": {
+      "bytes": 423,
+      "sha256": "38df5a631dee2b572191c7922497490a7cd0943e89f56a65c80faa8b555b1ca9",
+      "source": "/tmp/flexiv-slot-repeat-video-n28/hd_intrinsics.json",
+      "source_mtime": "2026-11-28T17:07:09.014158+08:00"
+    },
+    "inputs/second-attempt/plan_geometry.json": {
+      "bytes": 2128,
+      "sha256": "87a559ff8ed4aedd1f34d2dc940e098b7ebb0550aa5ae9a5b8ba96ebc0b0437a",
+      "source": "/tmp/flexiv-slot-repeat-video-n28/plan_geometry.json",
+      "source_mtime": "2026-11-28T17:07:09.014158+08:00"
+    },
+    "inputs/second-attempt/pickup-texture-reference.json": {
+      "bytes": 992,
+      "sha256": "b0641421ffeef6010fa161c1686adcd5ec8662869da43910ecbfa4d0243ae1d4",
+      "source": "/tmp/flexiv-slot-repeat-video-n28/pickup-texture-reference.json",
+      "source_mtime": "2026-11-28T17:07:09.086150+08:00"
+    },
+    "inputs/second-attempt/aperture-reference.json": {
+      "bytes": 264,
+      "sha256": "daaed52f02a0fca99313102ccbd034081cc082ff1f098e7a98618c612ad1b451",
+      "source": "/tmp/flexiv-slot-repeat-video-n28/aperture-reference.json",
+      "source_mtime": "2026-11-28T17:07:29.700050+08:00"
+    },
+    "inputs/second-attempt/slot-survey-3.json": {
+      "bytes": 1049,
+      "sha256": "672b9913c424903a53beb9f0a82b9cae5b52834f8a9a81422137a62d569ffc54",
+      "source": "/tmp/flexiv-slot-repeat-video-n28/slot-survey-3.json",
+      "source_mtime": "2026-11-28T17:07:29.700050+08:00"
+    },
+    "inputs/second-attempt/slot-survey-3-raw.png": {
+      "bytes": 1413836,
+      "sha256": "da807f3bbd9a51ee3af8f37990d08b4e4463fc983c49801bdbe36a53b386f678",
+      "source": "/tmp/flexiv-slot-repeat-video-n28/slot-survey-3-raw.png",
+      "source_mtime": "2026-11-28T17:07:29.700050+08:00"
+    },
+    "inputs/second-attempt/slot-verified-1-1-raw.png": {
+      "bytes": 1370868,
+      "sha256": "5f8ad8a77eb6aebc98010bb07b8e473469738f2bf1a6711a01d331d31ddf8b02",
+      "source": "/tmp/flexiv-slot-repeat-video-n28/slot-verified-1-1-raw.png",
+      "source_mtime": "2026-11-28T17:08:09.160234+08:00"
+    },
+    "inputs/second-attempt/slot-verified-1-2-raw.png": {
+      "bytes": 1370606,
+      "sha256": "5f3c6a77529d300379a620b4d9b2a4e5bcf242fc0b866214052f9c1f7d8e9067",
+      "source": "/tmp/flexiv-slot-repeat-video-n28/slot-verified-1-2-raw.png",
+      "source_mtime": "2026-11-28T17:08:09.460207+08:00"
+    },
+    "inputs/second-attempt/slot-verified-1-3-raw.png": {
+      "bytes": 1370270,
+      "sha256": "7cada6f0a8259f1a617285de861ceaf5b5988e7faac4cc8e433529937bab25bc",
+      "source": "/tmp/flexiv-slot-repeat-video-n28/slot-verified-1-3-raw.png",
+      "source_mtime": "2026-11-28T17:08:09.760178+08:00"
+    },
+    "inputs/second-attempt/pre-close-1-3.json": {
+      "bytes": 1031,
+      "sha256": "3b13e57292efee58ffe2e92cebfe1a869bf204de5dfe3cbf2be82e2c5efb02da",
+      "source": "/tmp/flexiv-slot-repeat-video-n28/pre-close-1-3.json",
+      "source_mtime": "2026-11-28T17:07:44.734565+08:00"
+    },
+    "README.md": {
+      "bytes": 1739,
+      "sha256": "d5981459e61e2a5e9298c6f3ec7c452aa2767def1e40c5df83dd911874b0c3b2",
+      "source": "added for archival and offline verification"
+    },
+    "verify_offline.py": {
+      "bytes": 3475,
+      "sha256": "660e5545beed534694175a61ebaffa651838dae1d299c37858348816ea55b617",
+      "source": "added for archival and offline verification"
+    }
+  }
+}

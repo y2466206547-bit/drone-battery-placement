@@ -1,0 +1,10 @@
+{
+  "scope": "Air 3S model-based live approach, jaw closure, extraction and return",
+  "force_change_stop_n": 20.0,
+  "absolute_axis_force_stop_n": 20.0,
+  "torque_change_stop_nm": 5.0,
+  "absolute_axis_torque_stop_nm": 5.0,
+  "horizontal_approach_axis_tolerance_deg": 0.5,
+  "horizontal_guide_yaw_tolerance_deg": 1.0,
+  "horizontal_guide_center_tolerance_mm": 1.0
+}

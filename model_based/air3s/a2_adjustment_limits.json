@@ -1,0 +1,7 @@
+{
+  "scope": "Air 3S model-based in-fixture open-jaw A2 adjustment",
+  "force_change_stop_n": 20.0,
+  "absolute_axis_force_stop_n": 20.0,
+  "torque_change_stop_nm": 5.0,
+  "absolute_axis_torque_stop_nm": 5.0
+}
